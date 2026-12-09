@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>龍龍曲譜編輯｜多軌五線譜・簡譜・六線譜互動工作站</title>
+  <title>龍龍曲譜編輯｜多軌和弦 TAB 引擎</title>
   <script src="https://cdn.jsdelivr.net/npm/@tonejs/midi@2.0.28/build/Midi.min.js"></script>
   <style>
     :root {
-      --bg-app: #0f172a;
-      --bg-panel: #1e293b;
-      --bg-panel-soft: #0f172a;
-      --bg-card: #162032;
-      --border-color: #334155;
-      --text-primary: #f8fafc;
+      --bg-app: #0b1120;
+      --bg-panel: #131c2e;
+      --bg-panel-soft: #0d1526;
+      --bg-card: #162238;
+      --border-color: #26354f;
+      --text-primary: #f1f5f9;
       --text-secondary: #94a3b8;
       --accent-sky: #38bdf8;
+      --accent-blue: #2563eb;
       --accent-amber: #f59e0b;
       --accent-emerald: #10b981;
-      --accent-purple: #a78bfa;
+      --accent-purple: #8b5cf6;
       --accent-rose: #fb7185;
     }
 
@@ -43,42 +44,77 @@
 
     .hidden { display: none !important; }
 
-    /* CLASSIC TOP HEADER BAR */
+    /* TOP HEADER BAR (MATCHING IMAGE 2) */
     .app-header {
-      background: var(--bg-panel);
+      background: #0f172a;
       border-bottom: 1px solid var(--border-color);
-      padding: 10px 16px;
+      padding: 10px 18px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
+    body.theme-light .app-header { background: #ffffff; }
 
-    .header-row {
+    .header-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
-    .brand-title {
-      font-size: 17px;
-      font-weight: 900;
-      color: var(--accent-sky);
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 36px; height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 19px; color: #fff; font-weight: 900;
+      box-shadow: 0 2px 10px rgba(59, 130, 246, 0.35);
+    }
+    .brand-title-line {
       display: flex;
       align-items: center;
       gap: 8px;
     }
-
-    .title-input {
-      background: var(--bg-panel-soft);
+    .brand-name {
+      font-size: 16.5px;
+      font-weight: 900;
       color: var(--text-primary);
-      border: 1px solid var(--border-color);
+      letter-spacing: 0.3px;
+    }
+    .engine-badge {
+      padding: 2px 8px;
       border-radius: 6px;
-      padding: 5px 10px;
-      font-size: 13.5px;
-      font-weight: 700;
-      width: 240px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #38bdf8;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    .transport-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .header-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .btn-group {
@@ -94,26 +130,37 @@
       justify-content: center;
       gap: 5px;
       padding: 6px 11px;
-      border-radius: 6px;
+      border-radius: 7px;
       border: 1px solid var(--border-color);
-      background: var(--bg-panel-soft);
-      color: var(--text-primary);
+      background: #1e293b;
+      color: #f8fafc;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.14s, border-color 0.14s;
+      text-decoration: none;
+      transition: all 0.15s ease;
     }
-    .btn:hover:not(:disabled) { border-color: var(--accent-sky); }
+    body.theme-light .btn { background: #f1f5f9; color: #0f172a; }
+    .btn:hover:not(:disabled) { border-color: var(--accent-sky); transform: translateY(-0.5px); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-sm { padding: 4px 8px; font-size: 11.5px; }
-    .btn-primary { background: #0284c7; border-color: #38bdf8; color: #ffffff; }
-    .btn-emerald { background: #059669; border-color: #10b981; color: #ffffff; }
-    .btn-amber { background: #d97706; border-color: #f59e0b; color: #ffffff; }
-    .btn-danger { background: rgba(225, 29, 72, 0.18); border-color: rgba(251, 113, 133, 0.5); color: #fda4af; }
-    body.theme-light .btn-danger { color: #be123c; }
+    .btn-sm { padding: 4px 9px; font-size: 11.5px; }
 
-    .ctrl-select, .ctrl-num {
+    .btn-emerald { background: #059669; border-color: #10b981; color: #ffffff !important; }
+    .btn-blue { background: #2563eb; border-color: #3b82f6; color: #ffffff !important; }
+    .btn-cyan { background: #0891b2; border-color: #06b6d4; color: #ffffff !important; }
+    .btn-purple { background: #6d28d9; border-color: #8b5cf6; color: #ffffff !important; }
+    .btn-orange { background: #ea580c; border-color: #f97316; color: #ffffff !important; }
+    .btn-indigo-soft { background: rgba(99, 102, 241, 0.2); border-color: rgba(129, 140, 248, 0.5); color: #c7d2fe !important; }
+    body.theme-light .btn-indigo-soft { color: #3730a3 !important; }
+    .btn-sky-soft { background: rgba(14, 165, 233, 0.18); border-color: rgba(56, 189, 248, 0.45); color: #7dd3fc !important; }
+    body.theme-light .btn-sky-soft { color: #0369a1 !important; }
+    .btn-amber-soft { background: rgba(217, 119, 6, 0.2); border-color: rgba(245, 158, 11, 0.45); color: #fde68a !important; }
+    body.theme-light .btn-amber-soft { color: #92400e !important; }
+    .btn-danger { background: rgba(225, 29, 72, 0.2); border-color: rgba(251, 113, 133, 0.5); color: #fda4af !important; }
+    body.theme-light .btn-danger { color: #be123c !important; }
+
+    .ctrl-select, .ctrl-num, .text-input {
       background: var(--bg-panel-soft);
       color: var(--text-primary);
       border: 1px solid var(--border-color);
@@ -123,74 +170,11 @@
       font-weight: 600;
     }
 
-    /* CLASSIC TRACK TABS & VOLUME STRIP */
-    .track-strip {
-      background: var(--bg-card);
-      border-bottom: 1px solid var(--border-color);
-      padding: 8px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .track-tabs-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .track-tab {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-panel);
-      color: var(--text-secondary);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .track-tab.active {
-      border-color: var(--accent-sky);
-      background: rgba(56, 189, 248, 0.16);
-      color: var(--text-primary);
-    }
-
-    .ms-btn {
-      padding: 1px 5px;
-      font-size: 10px;
-      font-weight: 900;
-      border-radius: 4px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-panel-soft);
-      color: var(--text-secondary);
-      cursor: pointer;
-    }
-    .ms-btn.muted-on { background: #e11d48; border-color: #fb7185; color: #fff; }
-    .ms-btn.solo-on { background: #d97706; border-color: #fbbf24; color: #fff; }
-
-    .vol-channel {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-color);
-      font-size: 11.5px;
-    }
-    .vol-channel.active-ch { border-color: var(--accent-sky); }
-    .vol-channel-name { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
-    .vol-slider { width: 70px; accent-color: var(--accent-emerald); }
-
-    /* PLAYBACK PROGRESS BAR */
+    /* STICKY PLAYBACK TIMELINE STRIP */
     .progress-strip {
-      background: var(--bg-panel);
+      background: #0d1526;
       border-bottom: 1px solid var(--border-color);
-      padding: 6px 16px;
+      padding: 6px 18px;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -198,53 +182,117 @@
       top: 0;
       z-index: 45;
     }
-    .timeline-slider { flex: 1; accent-color: var(--accent-sky); cursor: pointer; height: 5px; }
+    body.theme-light .progress-strip { background: #f8fafc; }
+    .timeline-slider { flex: 1; accent-color: var(--accent-emerald); cursor: pointer; height: 5px; }
     .mono-badge {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11.5px;
       font-weight: 700;
-      color: var(--accent-sky);
-      background: rgba(56, 189, 248, 0.12);
+      color: var(--text-primary);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.28);
       padding: 2px 8px;
       border-radius: 5px;
     }
 
-    /* CLASSIC TWO-COLUMN MAIN LAYOUT */
+    /* TWO-COLUMN WORKSPACE (MATCHING IMAGE 2) */
     .main-container {
-      max-width: 1460px;
+      max-width: 1560px;
       margin: 0 auto;
-      padding: 14px 16px 120px;
+      padding: 14px 18px 130px;
       display: grid;
-      grid-template-columns: 340px 1fr;
-      gap: 14px;
+      grid-template-columns: 350px 1fr;
+      gap: 16px;
       align-items: start;
     }
-
-    @media (max-width: 960px) {
+    @media (max-width: 980px) {
       .main-container { grid-template-columns: 1fr; }
     }
 
     .control-column {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .card-box {
       background: var(--bg-panel);
       border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 11px 12px;
+      border-radius: 12px;
+      padding: 13px 14px;
     }
 
     .card-title {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 800;
-      color: var(--accent-sky);
-      margin-bottom: 8px;
+      color: var(--text-primary);
+      margin-bottom: 9px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
+    }
+    .dot-sky { color: #38bdf8; }
+    .dot-emerald { color: #10b981; }
+    .dot-amber { color: #f59e0b; }
+
+    .sample-grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .sample-btn {
+      padding: 6px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-panel-soft);
+      color: var(--text-primary);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .sample-btn:hover { border-color: var(--accent-sky); background: rgba(56, 189, 248, 0.14); }
+
+    .drop-zone {
+      border: 1.5px dashed var(--border-color);
+      border-radius: 9px;
+      padding: 13px 10px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 12px;
+      cursor: pointer;
+      background: var(--bg-panel-soft);
+    }
+    .drop-zone:hover, .drop-zone.dragover {
+      border-color: var(--accent-sky);
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--text-primary);
+    }
+
+    .helper-subcard {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 9px;
+      background: rgba(88, 28, 135, 0.18);
+      border: 1px solid rgba(139, 92, 246, 0.4);
+    }
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .field-label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-weight: 700;
     }
 
     .pill-row { display: flex; gap: 4px; flex-wrap: wrap; }
@@ -262,9 +310,9 @@
       text-align: center;
     }
     .seg-btn.active {
-      background: rgba(56, 189, 248, 0.22);
-      border-color: var(--accent-sky);
-      color: var(--text-primary);
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #ffffff;
     }
     .seg-btn.active-amber {
       background: rgba(245, 158, 11, 0.24);
@@ -273,7 +321,7 @@
     }
     .seg-btn.active-purple {
       background: rgba(167, 139, 250, 0.24);
-      border-color: var(--accent-purple);
+      border-color: #a78bfa;
       color: #ddd6fe;
     }
 
@@ -283,13 +331,13 @@
       gap: 5px;
     }
     .deg-btn {
-      padding: 8px 4px;
+      padding: 7px 4px;
       border-radius: 6px;
       border: 1px solid var(--border-color);
       background: var(--bg-panel-soft);
       color: var(--text-primary);
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13.5px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -298,56 +346,195 @@
     .deg-btn small { font-size: 10px; color: var(--text-secondary); font-weight: 600; }
     .deg-btn:hover { border-color: var(--accent-sky); background: rgba(56, 189, 248, 0.16); }
 
-    .drop-zone {
-      border: 1.5px dashed var(--border-color);
-      border-radius: 8px;
-      padding: 12px 10px;
-      text-align: center;
-      color: var(--text-secondary);
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .drop-zone:hover, .drop-zone.dragover {
-      border-color: var(--accent-sky);
-      background: rgba(56, 189, 248, 0.08);
-      color: var(--text-primary);
+    /* RIGHT COLUMN: COLLAPSIBLE MIXER + WHITE SHEET PAPER */
+    .right-column {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    /* RIGHT SHEET CARD */
-    .sheet-column {
-      min-width: 0;
+    .mixer-panel {
       background: var(--bg-panel);
       border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 12px 14px;
+      border-radius: 12px;
+      padding: 10px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
     }
 
-    .sheet-toolbar {
+    .collapse-toggle-wrap {
+      display: flex;
+      justify-content: center;
+    }
+    .collapse-pill-btn {
+      padding: 4px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: #1e293b;
+      color: #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    body.theme-light .collapse-pill-btn { background: #e2e8f0; color: #0f172a; }
+    .collapse-pill-btn:hover { border-color: var(--accent-sky); color: var(--accent-sky); }
+
+    .mixer-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      padding-bottom: 10px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--border-color);
     }
 
-    .meta-pill {
-      padding: 2px 8px;
-      border-radius: 999px;
+    .track-tabs-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .track-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-panel-soft);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .track-tab.active {
+      border-color: #38bdf8;
+      background: rgba(14, 165, 233, 0.22);
+      color: var(--text-primary);
+    }
+
+    .ms-btn {
+      padding: 1px 5px;
+      font-size: 10px;
+      font-weight: 900;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-panel);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .ms-btn.muted-on { background: #e11d48; border-color: #fb7185; color: #fff; }
+    .ms-btn.solo-on { background: #d97706; border-color: #fbbf24; color: #fff; }
+
+    .vol-strip-box {
       background: var(--bg-panel-soft);
       border: 1px solid var(--border-color);
-      font-size: 11.5px;
-      font-weight: 700;
+      border-radius: 8px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
+    .vol-channel {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      font-size: 11.5px;
+    }
+    .vol-channel.active-ch { border-color: var(--accent-sky); }
+    .vol-channel-name { max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+    .vol-slider { width: 72px; accent-color: var(--accent-emerald); }
 
+    .tip-banner-amber {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fbbf24;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    body.theme-light .tip-banner-amber { color: #92400e; background: #fef3c7; }
+
+    /* WHITE SHEET PAPER (PRINT & EXPORT SAFE) */
     .score-paper-wrap {
-      overflow-x: auto;
       background: #ffffff;
       color: #0f172a;
-      border-radius: 8px;
-      padding: 10px 4px;
+      border-radius: 10px;
+      padding: 18px 22px 24px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      overflow-x: auto;
+    }
+
+    .paper-sheet-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      margin-bottom: 10px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+    .paper-title-input {
+      font-size: 19px;
+      font-weight: 900;
+      color: #0f172a;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 6px;
+      padding: 2px 4px;
+      width: 100%;
+      max-width: 540px;
+    }
+    .paper-title-input:hover, .paper-title-input:focus {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+      outline: none;
+    }
+    .paper-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+    }
+    .paper-track-pill {
+      padding: 2px 9px;
+      border-radius: 5px;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 800;
+      font-size: 11.5px;
+    }
+    .paper-right-meta {
+      text-align: right;
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .score-systems-host {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      width: 100%;
+    }
+    .score-system-svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
     }
 
     /* SVG INTERACTIVE ELEMENTS */
@@ -386,7 +573,6 @@
       max-height: 56vh;
       overflow-y: auto;
     }
-
     .tab-dur-pill, .tab-str-pill {
       padding: 5px 9px;
       border-radius: 6px;
@@ -516,147 +702,103 @@
     .toast-success { border-left-color: var(--accent-emerald); }
     .toast-error { border-left-color: var(--accent-rose); }
 
+    /* FIXED A4 PRINT & PDF EXPORT STYLES (NO CLIPPING, NO BLANK PAGE 1) */
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
     @media print {
-      .app-header, .track-strip, .progress-strip, .control-column, .sheet-toolbar, .tab-keypad-drawer, .toast-container {
+      html, body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .app-header, .progress-strip, .control-column, .mixer-panel, .tip-banner-amber, .tab-keypad-drawer, .toast-container {
         display: none !important;
       }
-      .main-container { display: block !important; padding: 0 !important; }
-      .sheet-column { border: none !important; padding: 0 !important; }
+      .main-container, .right-column {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .score-paper-wrap {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        overflow: visible !important;
+      }
+      .paper-sheet-header {
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+      }
+      .score-system-svg {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        margin-bottom: 4px !important;
+      }
     }
   </style>
 </head>
 <body>
-  <!-- CLASSIC TOP HEADER -->
+  <!-- TOP HEADER BAR (EXACT IMAGE 2 LAYOUT) -->
   <header class="app-header">
-    <div class="header-row">
-      <div class="brand-title">
-        <span>🎸 龍龍曲譜編輯</span>
-        <input id="inputScoreTitle" class="title-input" type="text" value="吉他全音階與技巧完整練習曲" oninput="scoreIR.title = this.value" />
-        <select class="ctrl-select" onchange="if(this.value) loadSample(this.value); this.value='';">
-          <option value="">📚 載入 16 小節示範曲...</option>
-          <option value="guitar_scale">1. 吉他全音階與技巧練習曲 (16小節)</option>
-          <option value="twinkle">2. 《小星星》雙軌演奏曲 (16小節)</option>
-          <option value="canon">3. 《卡農旋律》D大調變奏 (16小節)</option>
-          <option value="jpop">4. 《J-Pop 強力五度與主奏》 (16小節)</option>
-        </select>
+    <div class="header-top-row">
+      <div class="brand-block">
+        <div class="brand-logo">🎵</div>
+        <div>
+          <div class="brand-title-line">
+            <span class="brand-name">龍龍曲譜編輯</span>
+            <span class="engine-badge">多軌和弦 TAB 引擎</span>
+          </div>
+          <div class="brand-sub">MIDI 多音軌獨立編輯・五線譜 ↔ 簡譜 ↔ 吉他六線譜智慧互轉</div>
+        </div>
       </div>
 
-      <div class="btn-group">
-        <button type="button" id="btnUndoHistory" class="btn btn-sm" onclick="undoHistoryStep()" disabled title="Ctrl+Z">↩ 復原</button>
-        <button type="button" id="btnRedoHistory" class="btn btn-sm" onclick="redoHistoryStep()" disabled title="Ctrl+Y">↪ 重做</button>
+      <div class="transport-group">
         <button type="button" class="btn btn-emerald" onclick="togglePlay()">
           <span id="iconPlay">▶</span>
           <span id="iconPauseIcon" class="hidden">⏸</span>
           <span id="playBtnText">多軌試聽</span>
         </button>
-        <button type="button" class="btn btn-sm" onclick="playFromSelectedNote()">⏭ 從選取拍試聽</button>
-        <button type="button" class="btn btn-sm" onclick="stopPlayback()">⏹ 停止</button>
-        <button type="button" class="btn btn-sm" onclick="exportMIDI()">💾 匯出 MIDI</button>
-        <button type="button" class="btn btn-sm" onclick="exportMusicXML()">📄 匯出 XML</button>
-        <button type="button" class="btn btn-sm" onclick="exportPDF()">🖨 列印 / PDF</button>
-        <button type="button" id="btnThemeToggle" class="btn btn-sm" onclick="toggleColorTheme()">☀️ 亮白風格</button>
+        <button type="button" class="btn" onclick="stopPlayback()">⏹ 停止歸零</button>
+        <button type="button" class="btn" onclick="playFromSelectedNote()">▶ 從選取拍播放</button>
+        <label class="btn btn-purple" style="cursor:pointer;">
+          🎵 <span id="mp3BtnLabel">載入 MP3 伴奏</span>
+          <input type="file" accept="audio/*" class="hidden" onchange="handleMp3Upload(event)" />
+        </label>
+        <span style="display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; color:var(--text-secondary);">
+          BPM
+          <input id="sliderTempo" type="range" min="40" max="240" value="108" style="width:74px; accent-color:#38bdf8;" oninput="updateTempo(this.value)" />
+          <input id="inputTempo" class="ctrl-num" type="number" min="40" max="240" value="108" style="width:52px; text-align:center;" oninput="updateTempo(this.value)" />
+        </span>
+        <button type="button" class="btn btn-orange" onclick="resetAudioPitchTempoDefaults()">🎛️ 音量/音高/曲速復歸</button>
       </div>
     </div>
 
-    <div class="header-row" style="font-size:12px;">
+    <div class="header-action-row">
       <div class="btn-group">
-        <label>調性：
-          <select id="selectKey" class="ctrl-select" onchange="onKeySignatureChange(this.value)">
-            <option value="C">C 大調 (1=C)</option>
-            <option value="G">G 大調 (1=G)</option>
-            <option value="D">D 大調 (1=D)</option>
-            <option value="A">A 大調 (1=A)</option>
-            <option value="E">E 大調 (1=E)</option>
-            <option value="F">F 大調 (1=F)</option>
-            <option value="Bb">Bb 大調 (1=Bb)</option>
-            <option value="Eb">Eb 大調 (1=Eb)</option>
-            <option value="Am">A 小調 (1=C / 6=A)</option>
-            <option value="Em">E 小調 (1=G / 6=E)</option>
-            <option value="Dm">D 小調 (1=F / 6=D)</option>
-          </select>
-        </label>
-        <label>拍號：
-          <select id="selectTime" class="ctrl-select" onchange="onTimeSignatureChange(this.value)">
-            <option value="4/4">4/4 拍</option>
-            <option value="3/4">3/4 拍</option>
-            <option value="6/8">6/8 拍</option>
-            <option value="2/4">2/4 拍</option>
-          </select>
-        </label>
-        <label>速度 BPM：
-          <input id="sliderTempo" type="range" min="40" max="240" value="108" style="width:85px;" oninput="updateTempo(this.value)" />
-          <input id="inputTempo" class="ctrl-num" type="number" min="40" max="240" value="108" style="width:58px;" oninput="updateTempo(this.value)" />
-        </label>
-        <label>移調夾 Capo：
-          <select id="selectCapo" class="ctrl-select" onchange="onCapoChange(this.value)">
-            <option value="0">無</option>
-            <option value="1">1 格</option>
-            <option value="2">2 格</option>
-            <option value="3">3 格</option>
-            <option value="4">4 格</option>
-            <option value="5">5 格</option>
-            <option value="7">7 格</option>
-          </select>
-        </label>
-        <label>指法把位：
-          <select id="selectStrategy" class="ctrl-select" onchange="onStrategyChange(this.value)">
-            <option value="open">開放低把位 (0~4格)</option>
-            <option value="mid">中高把位 (5~9格)</option>
-            <option value="smooth">就近連貫指法</option>
-          </select>
-        </label>
-        <label class="btn btn-sm" style="cursor:pointer;">
-          🎧 <span id="mp3BtnLabel">載入 MP3 伴奏</span>
-          <input type="file" accept="audio/*" class="hidden" onchange="handleMp3Upload(event)" />
-        </label>
+        <a href="https://neuralnote.github.io/" target="_blank" rel="noopener" class="btn btn-indigo-soft">⚡ NeuralNote ↗</a>
+        <button type="button" class="btn btn-sky-soft" onclick="exportMusicXML()">⬇ MusicXML</button>
+        <button type="button" class="btn btn-amber-soft" onclick="exportMIDI()">🎵 匯出 MIDI</button>
+        <button type="button" class="btn btn-emerald" onclick="exportScorePNG()">🖼 匯出圖檔 (PNG)</button>
+        <button type="button" class="btn btn-blue" onclick="exportPDF()">🖨 匯出 PDF</button>
+        <button type="button" id="btnThemeToggle" class="btn" onclick="toggleColorTheme()">☀️ 亮白風格</button>
+      </div>
+      <div class="btn-group">
+        <button type="button" id="btnUndoHistory" class="btn btn-sm" onclick="undoHistoryStep()" disabled title="Ctrl+Z">↩ 復原</button>
+        <button type="button" id="btnRedoHistory" class="btn btn-sm" onclick="redoHistoryStep()" disabled title="Ctrl+Y">↪ 重做</button>
       </div>
     </div>
   </header>
-
-  <!-- CLASSIC MULTI-TRACK & MIXER STRIP -->
-  <section class="track-strip">
-    <div class="track-tabs-row">
-      <div id="trackTabsHost" class="track-tabs-row"></div>
-      <button type="button" class="btn btn-primary btn-sm" onclick="addNewTrack()">＋ 新增音軌</button>
-      <button type="button" id="btnDeleteTrack" class="btn btn-danger btn-sm" onclick="deleteActiveTrack()">🗑 刪除此軌</button>
-      <span style="margin-left:auto; display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:12px;">
-        <label>軌名：<input id="inputActiveTrackName" class="title-input" style="width:145px;" type="text" oninput="renameActiveTrack(this.value)" /></label>
-        <label>音色：
-          <select id="selectActiveTrackTone" class="ctrl-select" onchange="changeActiveTrackTone(this.value)">
-            <option value="acoustic">🎸 木吉他 Acoustic</option>
-            <option value="clean">⚡ 清音電吉他 Clean</option>
-            <option value="distortion">🔥 失真電吉他 Distortion</option>
-            <option value="piano">🎹 鋼琴 Piano</option>
-            <option value="bass">🎸 電貝斯 Bass</option>
-            <option value="drums">🥁 爵士鼓 Drums</option>
-          </select>
-        </label>
-        <label>譜號：
-          <select id="selectActiveTrackClef" class="ctrl-select" onchange="changeActiveTrackClef(this.value)">
-            <option value="auto">自動依樂器切換</option>
-            <option value="treble8vb">𝄞₈ 吉他高音 (低八度)</option>
-            <option value="treble">𝄞 標準高音譜號</option>
-            <option value="alto">𝄡 中音譜號 (3線C)</option>
-            <option value="tenor">𝄡 次中音譜號 (4線C)</option>
-            <option value="bass">𝄢 低音譜號 (貝斯)</option>
-            <option value="percussion">𝄩 打擊樂譜號 (鼓組)</option>
-          </select>
-        </label>
-        <label>調弦：
-          <select id="selectActiveTrackTuning" class="ctrl-select" onchange="changeActiveTrackTuning(this.value)">
-            <option value="standard">標準 E A D G B E</option>
-            <option value="dropD">Drop D</option>
-            <option value="halfStepDown">降半音 Eb</option>
-            <option value="openG">Open G</option>
-            <option value="dadgad">DADGAD</option>
-          </select>
-        </label>
-        <button type="button" class="btn btn-sm" onclick="shiftActiveTrackPitch(-1)">半音 -1</button>
-        <button type="button" class="btn btn-sm" onclick="shiftActiveTrackPitch(1)">半音 +1</button>
-      </span>
-    </div>
-    <div id="trackVolumeHost" class="track-tabs-row"></div>
-  </section>
 
   <!-- STICKY TIMELINE SCRUBBER -->
   <div class="progress-strip">
@@ -667,69 +809,141 @@
     <span id="timelineMeasureBadge" class="mono-badge">小節 1 / 16</span>
   </div>
 
-  <!-- CLASSIC TWO-COLUMN MAIN WORKSPACE -->
+  <!-- TWO-COLUMN MAIN WORKSPACE -->
   <div class="main-container">
-    <!-- LEFT EDITOR COLUMN -->
+    <!-- LEFT COLUMN -->
     <aside class="control-column">
+      <!-- CARD 1: IMPORT MIDI & SAMPLE SONGS -->
       <div class="card-box">
         <div class="card-title">
-          <span>📥 匯入 MIDI 檔案 (.mid)</span>
-          <span id="selectedBadge" class="mono-badge">尾端追加</span>
+          <span><span class="dot-sky">●</span> 匯入多軌 MIDI 與內建示範曲</span>
         </div>
+        <div style="font-size:11px; color:var(--text-secondary); margin-bottom:6px; font-weight:700;">內建示範曲 ( 16 小節加長完整編曲 )</div>
+        <div class="sample-grid-2x2">
+          <button type="button" class="sample-btn" onclick="loadSample('guitar_scale')">🎸 吉他全音階示範</button>
+          <button type="button" class="sample-btn" onclick="loadSample('twinkle')">《小星星》雙軌伴奏</button>
+          <button type="button" class="sample-btn" onclick="loadSample('canon')">《卡農旋律》D大調</button>
+          <button type="button" class="sample-btn" onclick="loadSample('jpop')">《J-Pop 強力五度和弦》</button>
+        </div>
+
         <div id="dropZone" class="drop-zone" onclick="document.getElementById('midiFileInput').click()">
-          點擊選擇或拖曳 <strong>.mid / .midi</strong> 檔案至此<br/>
-          <small>自動分軌轉換五線譜・簡譜・六線譜</small>
+          <div style="font-size:18px; margin-bottom:3px;">📤</div>
+          <div style="font-weight:800; color:var(--text-primary);">點擊開啟資料夾或拖曳上傳 MIDI 檔 (.mid / .midi)</div>
+          <div style="font-size:11px; margin-top:3px;">支援從手機「檔案 / 資料夾」瀏覽選擇 .mid 檔，自動拆分為獨立樂器音軌</div>
           <input id="midiFileInput" type="file" accept=".mid,.midi" class="hidden" onchange="handleFileInput(event)" />
+        </div>
+
+        <div class="helper-subcard">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+            <span style="font-weight:800; font-size:11.5px; color:#c4b5fd;">⚡ 音訊轉 MIDI 輔助工具</span>
+            <span class="mono-badge" style="font-size:10px;">只支援匯入 .mid</span>
+          </div>
+          <div style="font-size:11px; color:var(--text-secondary); margin-bottom:7px;">
+            若您手邊是 MP3 / WAV 音訊檔，請先使用下方免費工具轉為 .mid 後再拖入上方匯入框：
+          </div>
+          <div class="grid-2col" style="margin-bottom:6px;">
+            <a href="https://github.com/DamRsn/NeuralNote/releases" target="_blank" rel="noopener" class="btn btn-emerald btn-sm">⬇ NeuralNote (Win)</a>
+            <a href="https://github.com/DamRsn/NeuralNote/releases" target="_blank" rel="noopener" class="btn btn-cyan btn-sm">⬇ NeuralNote (Mac)</a>
+          </div>
+          <a href="https://huggingface.co/spaces/kyutai/muscriptor" target="_blank" rel="noopener" class="btn btn-purple btn-sm" style="width:100%;">🌐 開啟 Kyutai MuScriptor 線上轉 MIDI 官網 ↗</a>
         </div>
       </div>
 
+      <!-- CARD 2: KEY, TIME SIG & FINGERING ALGORITHM -->
       <div class="card-box">
         <div class="card-title">
-          <span>✏️ 輸入模式與八度音域</span>
-          <button type="button" class="btn btn-sm" onclick="openJianpuKeypad()">🔢 開啟簡譜鍵盤</button>
+          <span><span class="dot-emerald">●</span> 調性、拍號與把位演算法</span>
         </div>
-        <div class="pill-row" style="margin-bottom:6px;">
+        <div class="grid-2col">
+          <label class="field-label">樂曲調性 (移調)
+            <select id="selectKey" class="ctrl-select" onchange="onKeySignatureChange(this.value)">
+              <option value="C">1 = C (C 大調)</option>
+              <option value="G">1 = G (G 大調)</option>
+              <option value="D">1 = D (D 大調)</option>
+              <option value="A">1 = A (A 大調)</option>
+              <option value="E">1 = E (E 大調)</option>
+              <option value="F">1 = F (F 大調)</option>
+              <option value="Bb">1 = Bb (Bb 大調)</option>
+              <option value="Eb">1 = Eb (Eb 大調)</option>
+              <option value="Am">1 = C / 6 = A (A 小調)</option>
+              <option value="Em">1 = G / 6 = E (E 小調)</option>
+              <option value="Dm">1 = F / 6 = D (D 小調)</option>
+            </select>
+          </label>
+          <label class="field-label">拍號 (Time Sig)
+            <select id="selectTime" class="ctrl-select" onchange="onTimeSignatureChange(this.value)">
+              <option value="4/4">4/4 拍 (四四拍)</option>
+              <option value="3/4">3/4 拍 (三四拍)</option>
+              <option value="6/8">6/8 拍 (六八拍)</option>
+              <option value="2/4">2/4 拍 (二四拍)</option>
+            </select>
+          </label>
+          <label class="field-label">指法把位偏好
+            <select id="selectStrategy" class="ctrl-select" onchange="onStrategyChange(this.value)">
+              <option value="open">開放低把位 (0~4格)</option>
+              <option value="mid">中高把位 (5~9格)</option>
+              <option value="smooth">就近連貫指法</option>
+            </select>
+          </label>
+          <label class="field-label">移調夾 (Capo)
+            <select id="selectCapo" class="ctrl-select" onchange="onCapoChange(this.value)">
+              <option value="0">無移調夾 (0 格)</option>
+              <option value="1">Capo 1 格</option>
+              <option value="2">Capo 2 格</option>
+              <option value="3">Capo 3 格</option>
+              <option value="4">Capo 4 格</option>
+              <option value="5">Capo 5 格</option>
+              <option value="7">Capo 7 格</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- CARD 3: CHORD & GUITAR TECHNIQUE EDITOR -->
+      <div class="card-box">
+        <div class="card-title">
+          <span><span class="dot-amber">●</span> 龍龍和弦與吉他技巧編輯器</span>
+          <span id="selectedBadge" class="mono-badge">尾端追加</span>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+          <span style="font-size:11px; color:var(--text-secondary); font-weight:700;">輸入模式</span>
+          <button type="button" class="btn btn-sky-soft btn-sm" onclick="openJianpuKeypad()">🔢 開啟簡譜鍵盤</button>
+        </div>
+        <div class="pill-row" style="margin-bottom:7px;">
           <button type="button" class="seg-btn active" data-editmode="append" onclick="setPadEditMode('append')">尾端追加</button>
-          <button type="button" class="seg-btn" data-editmode="replace" onclick="setPadEditMode('replace')">覆寫選取</button>
           <button type="button" class="seg-btn" data-editmode="insert" onclick="setPadEditMode('insert')">前方插入</button>
-          <button type="button" class="seg-btn" data-editmode="stack" onclick="setPadEditMode('stack')">疊加和弦</button>
+          <button type="button" class="seg-btn" data-editmode="stack" onclick="setPadEditMode('stack')">+ 疊加和弦</button>
+          <button type="button" class="seg-btn" data-editmode="replace" onclick="setPadEditMode('replace')">替換</button>
         </div>
+
         <div class="pill-row" style="margin-bottom:6px;">
           <button type="button" class="seg-btn" data-oct="2" onclick="setPadOctave(2)">低八度(.)</button>
           <button type="button" class="seg-btn active" data-oct="3" onclick="setPadOctave(3)">中音(無點)</button>
           <button type="button" class="seg-btn" data-oct="4" onclick="setPadOctave(4)">高八度(˙)</button>
           <button type="button" class="seg-btn" data-oct="5" onclick="setPadOctave(5)">倍高(˙˙)</button>
         </div>
-        <div class="pill-row">
+        <div class="pill-row" style="margin-bottom:7px;">
           <button type="button" class="seg-btn active" data-acc="" onclick="setPadAccidental('')">♮ 還原</button>
           <button type="button" class="seg-btn" data-acc="#" onclick="setPadAccidental('#')">♯ 升號</button>
           <button type="button" class="seg-btn" data-acc="b" onclick="setPadAccidental('b')">♭ 降號</button>
         </div>
-      </div>
 
-      <div class="card-box">
-        <div class="card-title"><span>⏱ 音符時值與附點</span></div>
-        <div class="pill-row" style="margin-bottom:6px;">
+        <div class="pill-row" style="margin-bottom:5px;">
           <button type="button" class="seg-btn" data-dur="4" onclick="setPadDuration(4)">全音</button>
           <button type="button" class="seg-btn" data-dur="2" onclick="setPadDuration(2)">二分</button>
           <button type="button" class="seg-btn active" data-dur="1" onclick="setPadDuration(1)">四分</button>
           <button type="button" class="seg-btn" data-dur="0.5" onclick="setPadDuration(0.5)">八分</button>
           <button type="button" class="seg-btn" data-dur="0.25" onclick="setPadDuration(0.25)">十六分</button>
         </div>
-        <div class="pill-row">
+        <div class="pill-row" style="margin-bottom:8px;">
           <button type="button" id="btnModDot" class="seg-btn" onclick="toggleModifier('dotted')">· 附點</button>
           <button type="button" id="btnModTriplet" class="seg-btn" onclick="toggleModifier('triplet')">3 三連音</button>
           <button type="button" id="btnModTie" class="seg-btn" onclick="toggleModifier('tie')">⌒ 延音線</button>
           <button type="button" id="btnModGhost" class="seg-btn" onclick="toggleModifier('ghost')">( ) 鬼音</button>
           <button type="button" id="btnModStrum" class="seg-btn" onclick="cycleStrumModifier()">↑↓ 刷弦</button>
         </div>
-      </div>
 
-      <div class="card-box">
-        <div class="card-title">
-          <span>🎹 音級快鍵 (1~7 / 休止)</span>
-          <button type="button" id="btnDeleteSelected" class="btn btn-danger btn-sm" onclick="deleteSelectedNote()" disabled>🗑 刪選取拍</button>
-        </div>
         <div class="degree-pad" style="margin-bottom:7px;">
           <button type="button" class="deg-btn" onclick="quickEnterDegree(1)">1<small>Do</small></button>
           <button type="button" class="deg-btn" onclick="quickEnterDegree(2)">2<small>Re</small></button>
@@ -740,16 +954,15 @@
           <button type="button" class="deg-btn" onclick="quickEnterDegree(7)">7<small>Si</small></button>
           <button type="button" class="deg-btn" onclick="quickEnterDegree(0)">0<small>休止</small></button>
         </div>
-        <div class="pill-row">
+        <div class="pill-row" style="margin-bottom:9px;">
           <button type="button" class="btn btn-sm" style="flex:1;" onclick="prolongSelectedOrLastNote()">＋ 延長 1 拍</button>
-          <button type="button" class="btn btn-danger btn-sm" onclick="clearActiveTrackNotes()">清空音軌</button>
+          <button type="button" id="btnDeleteSelected" class="btn btn-danger btn-sm" onclick="deleteSelectedNote()" disabled>🗑 刪選取拍</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="clearActiveTrackNotes()">清空</button>
         </div>
-      </div>
 
-      <div class="card-box">
-        <div class="card-title">
-          <span>🔥 電/木吉他演奏技巧</span>
-          <button type="button" class="btn btn-sm" onclick="clearSelectedNoteTechniques()">清除技巧</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+          <span style="font-size:11px; color:var(--text-secondary); font-weight:700;">電/木吉他演奏技巧</span>
+          <button type="button" class="btn btn-sm" style="padding:2px 7px; font-size:10.5px;" onclick="clearSelectedNoteTechniques()">清除技巧</button>
         </div>
         <div class="pill-row" style="margin-bottom:5px;">
           <button type="button" id="btnTechBend" class="seg-btn" onclick="cycleBendModifier()">⤴ <span id="lblTechBend">推弦</span></button>
@@ -757,22 +970,14 @@
           <button type="button" id="btnTechLegato" class="seg-btn" onclick="toggleGuitarTech('legato')">⌒ 垂/勾弦</button>
           <button type="button" id="btnTechVibrato" class="seg-btn" onclick="toggleGuitarTech('vibrato')">〰 揉弦</button>
         </div>
-        <div class="pill-row" style="margin-bottom:5px;">
+        <div class="pill-row" style="margin-bottom:8px;">
           <button type="button" id="btnTechPM" class="seg-btn" onclick="toggleGuitarTech('palmMute')">P.M. 悶音</button>
           <button type="button" id="btnTechLetRing" class="seg-btn" onclick="toggleGuitarTech('letRing')">let ring</button>
           <button type="button" id="btnTechHarm" class="seg-btn" onclick="toggleGuitarTech('harmonic')">&lt;&gt; 泛音</button>
           <button type="button" id="btnTechTap" class="seg-btn" onclick="toggleGuitarTech('tap')">TAP 點弦</button>
         </div>
-        <div class="pill-row">
-          <button type="button" id="btnTechAccent" class="seg-btn" onclick="toggleGuitarTech('accent')">&gt; 重音</button>
-          <button type="button" id="btnTechStaccato" class="seg-btn" onclick="toggleGuitarTech('staccato')">· 斷音</button>
-          <button type="button" id="btnTechTrill" class="seg-btn" onclick="toggleGuitarTech('trill')">tr 顫音</button>
-          <button type="button" id="btnTechPick" class="seg-btn" onclick="cyclePickStrokeModifier()"><span id="lblTechPick">撥片方向</span></button>
-        </div>
-      </div>
 
-      <div class="card-box">
-        <div class="card-title"><span>🎸 常用開放／封閉和弦速插</span></div>
+        <div style="font-size:11px; color:var(--text-secondary); font-weight:700; margin-bottom:5px;">常用開放／強力五度和弦速插</div>
         <div class="pill-row">
           <button type="button" class="btn btn-sm" onclick="insertPresetGuitarChord('C')">C</button>
           <button type="button" class="btn btn-sm" onclick="insertPresetGuitarChord('G')">G</button>
@@ -781,8 +986,6 @@
           <button type="button" class="btn btn-sm" onclick="insertPresetGuitarChord('F')">F</button>
           <button type="button" class="btn btn-sm" onclick="insertPresetGuitarChord('D')">D</button>
           <button type="button" class="btn btn-sm" onclick="insertPresetGuitarChord('Dm')">Dm</button>
-          <button type="button" class="btn btn-sm" onclick="insertPresetGuitarChord('E')">E</button>
-          <button type="button" class="btn btn-sm" onclick="insertPresetGuitarChord('A')">A</button>
           <button type="button" class="btn btn-sm" onclick="insertPresetGuitarChord('F5')">F5</button>
           <button type="button" class="btn btn-sm" onclick="insertPresetGuitarChord('G5')">G5</button>
           <button type="button" class="btn btn-sm" onclick="insertPresetGuitarChord('C5')">C5</button>
@@ -790,42 +993,122 @@
       </div>
     </aside>
 
-    <!-- RIGHT SHEET MUSIC COLUMN -->
-    <main class="sheet-column">
-      <div class="sheet-toolbar">
-        <div class="btn-group">
-          <span id="metaTrackBadge" class="mono-badge">音軌 1</span>
-          <span id="metaKeyText" class="meta-pill">1=C (C 大調)</span>
-          <span id="metaTimeText" class="meta-pill">拍號：4/4</span>
-          <span id="metaTempoText" class="meta-pill">♩ = 108 BPM</span>
-          <span id="metaCapoText" class="meta-pill hidden">Capo: 0 格</span>
-          <span id="metaCountText" class="meta-pill">共 0 拍</span>
+    <!-- RIGHT COLUMN -->
+    <main class="right-column">
+      <!-- COLLAPSIBLE MIXER & TOOLBAR PANEL (MATCHING IMAGE 2) -->
+      <section class="mixer-panel">
+        <div class="collapse-toggle-wrap">
+          <button type="button" id="btnToggleMixerPanel" class="collapse-pill-btn" onclick="toggleMixerPanelCollapse()">^ 收起混音與工具列</button>
         </div>
 
-        <div class="btn-group" style="font-size:12px; font-weight:700;">
-          <label><input id="chkStaff" type="checkbox" checked onchange="renderSheetMusic()" /> 五線譜</label>
-          <label><input id="chkJianpu" type="checkbox" checked onchange="renderSheetMusic()" /> 簡譜</label>
-          <label><input id="chkTab" type="checkbox" checked onchange="renderSheetMusic()" /> 六線譜</label>
-          <label><input id="chkNoteFollow" type="checkbox" checked /> 自動跟隨</label>
-          <select id="selectZoom" class="ctrl-select" onchange="onZoomChange(this.value)">
-            <option value="85">縮放 85%</option>
-            <option value="100" selected>縮放 100%</option>
-            <option value="115">縮放 115%</option>
-            <option value="130">縮放 130%</option>
-          </select>
+        <div id="mixerCollapsibleBody" style="display:flex; flex-direction:column; gap:8px;">
+          <div class="mixer-row">
+            <div id="trackTabsHost" class="track-tabs-row"></div>
+            <div class="btn-group">
+              <button type="button" class="btn btn-blue btn-sm" onclick="addNewTrack()">+ 新增獨立音軌</button>
+              <button type="button" id="btnDeleteTrack" class="btn btn-danger btn-sm" onclick="deleteActiveTrack()">刪除目前音軌</button>
+            </div>
+          </div>
+
+          <div id="trackVolumeHost" class="vol-strip-box"></div>
+
+          <div class="mixer-row" style="font-size:12px;">
+            <div class="btn-group">
+              <label>音軌名稱：<input id="inputActiveTrackName" class="text-input" style="width:155px;" type="text" oninput="renameActiveTrack(this.value)" /></label>
+              <label>音色：
+                <select id="selectActiveTrackTone" class="ctrl-select" onchange="changeActiveTrackTone(this.value)">
+                  <option value="acoustic">🎸 木吉他 (Acoustic)</option>
+                  <option value="clean">⚡ 清音電吉他 (Clean)</option>
+                  <option value="distortion">🔥 失真電吉他 (Distortion)</option>
+                  <option value="piano">🎹 鋼琴 (Piano)</option>
+                  <option value="bass">🎸 電貝斯 (Bass)</option>
+                  <option value="drums">🥁 爵士鼓 (Drums)</option>
+                </select>
+              </label>
+              <label>吉他調音：
+                <select id="selectActiveTrackTuning" class="ctrl-select" onchange="changeActiveTrackTuning(this.value)">
+                  <option value="standard">標準調弦 (E A D G B E)</option>
+                  <option value="dropD">Drop D (D A D G B E)</option>
+                  <option value="halfStepDown">降半音 Eb</option>
+                  <option value="openG">Open G</option>
+                  <option value="dadgad">DADGAD</option>
+                </select>
+              </label>
+              <label>譜號：
+                <select id="selectActiveTrackClef" class="ctrl-select" onchange="changeActiveTrackClef(this.value)">
+                  <option value="auto">自動依樂器</option>
+                  <option value="treble8vb">𝄞₈ 吉他高音</option>
+                  <option value="treble">𝄞 高音譜號</option>
+                  <option value="alto">𝄡 中音譜號</option>
+                  <option value="tenor">𝄡 次中音譜號</option>
+                  <option value="bass">𝄢 低音譜號</option>
+                  <option value="percussion">𝄩 打擊樂譜號</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="btn-group">
+              <button type="button" class="btn btn-sm" onclick="shiftActiveTrackPitch(-12)">低八度 (-8va)</button>
+              <button type="button" class="btn btn-sm" onclick="shiftActiveTrackPitch(12)">高八度 (+8va)</button>
+              <button type="button" class="btn btn-sm" onclick="shiftActiveTrackPitch(-1)">-1半音</button>
+              <button type="button" class="btn btn-sm" onclick="shiftActiveTrackPitch(1)">+1半音</button>
+            </div>
+          </div>
+
+          <div style="font-size:11.5px; color:#38bdf8; font-weight:700;">
+            TAB 游標：點擊六線譜任意琴弦格子可直接輸入格數 0~22；點擊簡譜數字可直接開啟五階八度點／音級編輯器
+          </div>
+
+          <div class="mixer-row" style="font-size:12px; font-weight:700;">
+            <div class="btn-group">
+              <span style="color:var(--text-secondary);">輸出顯示譜表：</span>
+              <label><input id="chkStaff" type="checkbox" checked onchange="renderSheetMusic()" /> 五線譜 (Staff)</label>
+              <label><input id="chkJianpu" type="checkbox" checked onchange="renderSheetMusic()" /> 簡譜 (Jianpu)</label>
+              <label><input id="chkTab" type="checkbox" checked onchange="renderSheetMusic()" /> 吉他六線譜 (TAB)</label>
+            </div>
+            <div class="btn-group">
+              <label><input id="chkNoteFollow" type="checkbox" checked /> 🎯 樂譜音符跟隨</label>
+              <label>譜面縮放：
+                <select id="selectZoom" class="ctrl-select" onchange="onZoomChange(this.value)">
+                  <option value="85">85%</option>
+                  <option value="100" selected>100% (標準)</option>
+                  <option value="115">115%</option>
+                  <option value="130">130%</option>
+                </select>
+              </label>
+            </div>
+          </div>
         </div>
+      </section>
+
+      <div class="tip-banner-amber">
+        ⓘ 操作提示：點選上方「^ 收起混音與工具列」可將混音器完整收納，讓下方白底樂譜空間最大化！
       </div>
 
-      <div style="font-size:11.5px; color:var(--text-secondary); margin-bottom:8px;">
-        💡 點擊樂譜中的「簡譜數字」可直接開啟五階八度點／音級編輯器；點擊「六線譜琴弦」可直接輸入格數 0~22
-      </div>
+      <!-- WHITE SHEET PAPER (WITH BUILT-IN HEADER + PER-SYSTEM SVGS FOR CLEAN PNG & A4 PDF) -->
+      <div id="scorePaperWrap" class="score-paper-wrap">
+        <div class="paper-sheet-header">
+          <div>
+            <input id="inputScoreTitle" class="paper-title-input" type="text" value="吉他全音階與技巧完整練習曲 (16小節)" oninput="scoreIR.title = this.value" />
+            <div class="paper-meta-row">
+              <span id="metaTrackBadge" class="paper-track-pill">音軌 1：木吉他主奏 (含推弦/滑音/垂勾/揉弦)</span>
+              <span id="metaKeyText">1 = C (C 大調)</span>
+              <span id="metaTimeText">拍號：4/4</span>
+              <span id="metaTempoText">♩ = 108 BPM</span>
+              <span id="metaCapoText" class="hidden">Capo: 0 格</span>
+            </div>
+          </div>
+          <div class="paper-right-meta">
+            <div>龍龍曲譜編輯 · 多軌引擎</div>
+            <div id="metaCountText">共 60 拍 · 16 小節</div>
+          </div>
+        </div>
 
-      <div id="emptyState" class="hidden" style="padding:20px; text-align:center; color:var(--text-secondary);">
-        目前音軌尚無音符，請點擊左側音級按鈕、匯入 MIDI，或直接點擊下方六線譜虛線圓圈輸入！
-      </div>
+        <div id="emptyState" class="hidden" style="padding:24px; text-align:center; color:#64748b; font-weight:700;">
+          目前音軌尚無音符，請點擊左側音級按鈕、匯入 MIDI，或直接點擊下方六線譜虛線圓圈輸入！
+        </div>
 
-      <div class="score-paper-wrap">
-        <svg id="scoreSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div id="scoreSystemsHost" class="score-systems-host"></div>
       </div>
     </main>
   </div>
@@ -913,25 +1196,25 @@
     const STANDARD_TUNING = [40, 45, 50, 55, 59, 64];
 
     const TUNING_DEFS = {
-      standard:     { name: '標準 E A D G B E', midis: [40, 45, 50, 55, 59, 64] },
-      dropD:        { name: 'Drop D',         midis: [38, 45, 50, 55, 59, 64] },
-      halfStepDown: { name: '降半音 Eb',       midis: [39, 44, 49, 54, 58, 63] },
-      openG:        { name: 'Open G',         midis: [38, 43, 50, 55, 59, 62] },
-      dadgad:       { name: 'DADGAD',         midis: [38, 45, 50, 55, 57, 62] }
+      standard:     { name: '標準調弦 (E A D G B E)', midis: [40, 45, 50, 55, 59, 64] },
+      dropD:        { name: 'Drop D (D A D G B E)',   midis: [38, 45, 50, 55, 59, 64] },
+      halfStepDown: { name: '降半音 Eb',               midis: [39, 44, 49, 54, 58, 63] },
+      openG:        { name: 'Open G',                 midis: [38, 43, 50, 55, 59, 62] },
+      dadgad:       { name: 'DADGAD',                 midis: [38, 45, 50, 55, 57, 62] }
     };
 
     const KEY_DEFS = {
-      C:  { name: 'C 大調',  jianpu: '1=C',  tonicMidi: 24, scalePCs: [0, 2, 4, 5, 7, 9, 11], fifths: 0,  preferFlat: false },
-      G:  { name: 'G 大調',  jianpu: '1=G',  tonicMidi: 31, scalePCs: [7, 9, 11, 0, 2, 4, 6], fifths: 1,  preferFlat: false },
-      D:  { name: 'D 大調',  jianpu: '1=D',  tonicMidi: 26, scalePCs: [2, 4, 6, 7, 9, 11, 1], fifths: 2,  preferFlat: false },
-      A:  { name: 'A 大調',  jianpu: '1=A',  tonicMidi: 33, scalePCs: [9, 11, 1, 2, 4, 6, 8], fifths: 3,  preferFlat: false },
-      E:  { name: 'E 大調',  jianpu: '1=E',  tonicMidi: 28, scalePCs: [4, 6, 8, 9, 11, 1, 3], fifths: 4,  preferFlat: false },
-      F:  { name: 'F 大調',  jianpu: '1=F',  tonicMidi: 29, scalePCs: [5, 7, 9, 10, 0, 2, 4], fifths: -1, preferFlat: true },
-      Bb: { name: 'Bb 大調', jianpu: '1=Bb', tonicMidi: 34, scalePCs: [10, 0, 2, 3, 5, 7, 9], fifths: -2, preferFlat: true },
-      Eb: { name: 'Eb 大調', jianpu: '1=Eb', tonicMidi: 27, scalePCs: [3, 5, 7, 8, 10, 0, 2], fifths: -3, preferFlat: true },
-      Am: { name: 'A 小調',  jianpu: '1=C',  tonicMidi: 24, scalePCs: [0, 2, 4, 5, 7, 9, 11], fifths: 0,  preferFlat: false },
-      Em: { name: 'E 小調',  jianpu: '1=G',  tonicMidi: 31, scalePCs: [7, 9, 11, 0, 2, 4, 6], fifths: 1,  preferFlat: false },
-      Dm: { name: 'D 小調',  jianpu: '1=F',  tonicMidi: 29, scalePCs: [5, 7, 9, 10, 0, 2, 4], fifths: -1, preferFlat: true }
+      C:  { name: 'C 大調',  jianpu: '1 = C',  tonicMidi: 24, scalePCs: [0, 2, 4, 5, 7, 9, 11], fifths: 0,  preferFlat: false },
+      G:  { name: 'G 大調',  jianpu: '1 = G',  tonicMidi: 31, scalePCs: [7, 9, 11, 0, 2, 4, 6], fifths: 1,  preferFlat: false },
+      D:  { name: 'D 大調',  jianpu: '1 = D',  tonicMidi: 26, scalePCs: [2, 4, 6, 7, 9, 11, 1], fifths: 2,  preferFlat: false },
+      A:  { name: 'A 大調',  jianpu: '1 = A',  tonicMidi: 33, scalePCs: [9, 11, 1, 2, 4, 6, 8], fifths: 3,  preferFlat: false },
+      E:  { name: 'E 大調',  jianpu: '1 = E',  tonicMidi: 28, scalePCs: [4, 6, 8, 9, 11, 1, 3], fifths: 4,  preferFlat: false },
+      F:  { name: 'F 大調',  jianpu: '1 = F',  tonicMidi: 29, scalePCs: [5, 7, 9, 10, 0, 2, 4], fifths: -1, preferFlat: true },
+      Bb: { name: 'Bb 大調', jianpu: '1 = Bb', tonicMidi: 34, scalePCs: [10, 0, 2, 3, 5, 7, 9], fifths: -2, preferFlat: true },
+      Eb: { name: 'Eb 大調', jianpu: '1 = Eb', tonicMidi: 27, scalePCs: [3, 5, 7, 8, 10, 0, 2], fifths: -3, preferFlat: true },
+      Am: { name: 'A 小調',  jianpu: '1 = C',  tonicMidi: 24, scalePCs: [0, 2, 4, 5, 7, 9, 11], fifths: 0,  preferFlat: false },
+      Em: { name: 'E 小調',  jianpu: '1 = G',  tonicMidi: 31, scalePCs: [7, 9, 11, 0, 2, 4, 6], fifths: 1,  preferFlat: false },
+      Dm: { name: 'D 小調',  jianpu: '1 = F',  tonicMidi: 29, scalePCs: [5, 7, 9, 10, 0, 2, 4], fifths: -1, preferFlat: true }
     };
 
     const GUITAR_CHORD_PRESETS = {
@@ -942,14 +1225,12 @@
       F:  { midis: [41, 48, 53, 57, 60, 65], frets: [{string:6,fret:1,midi:41},{string:5,fret:3,midi:48},{string:4,fret:3,midi:53},{string:3,fret:2,midi:57},{string:2,fret:1,midi:60},{string:1,fret:1,midi:65}] },
       D:  { midis: [50, 57, 62, 66],         frets: [{string:4,fret:0,midi:50},{string:3,fret:2,midi:57},{string:2,fret:3,midi:62},{string:1,fret:2,midi:66}] },
       Dm: { midis: [50, 57, 62, 65],         frets: [{string:4,fret:0,midi:50},{string:3,fret:2,midi:57},{string:2,fret:3,midi:62},{string:1,fret:1,midi:65}] },
-      E:  { midis: [40, 47, 52, 56, 59, 64], frets: [{string:6,fret:0,midi:40},{string:5,fret:2,midi:47},{string:4,fret:2,midi:52},{string:3,fret:1,midi:56},{string:2,fret:0,midi:59},{string:1,fret:0,midi:64}] },
-      A:  { midis: [45, 52, 57, 61, 64],     frets: [{string:5,fret:0,midi:45},{string:4,fret:2,midi:52},{string:3,fret:2,midi:57},{string:2,fret:2,midi:61},{string:1,fret:0,midi:64}] },
       F5: { midis: [41, 48, 53],             frets: [{string:6,fret:1,midi:41},{string:5,fret:3,midi:48},{string:4,fret:3,midi:53}] },
       G5: { midis: [43, 50, 55],             frets: [{string:6,fret:3,midi:43},{string:5,fret:5,midi:50},{string:4,fret:5,midi:55}] },
       C5: { midis: [48, 55, 60],             frets: [{string:5,fret:3,midi:48},{string:4,fret:5,midi:55},{string:3,fret:5,midi:60}] }
     };
 
-    function createEmptyTrack(name = '音軌 1 · 主奏吉他', tone = 'acoustic', tuning = 'standard') {
+    function createEmptyTrack(name = '木吉他主奏 (含推弦/滑音/垂勾/揉弦)', tone = 'acoustic', tuning = 'standard') {
       return {
         id: 'trk_' + Math.random().toString(36).slice(2, 9),
         name,
@@ -965,7 +1246,7 @@
     }
 
     const scoreIR = {
-      title: '吉他全音階與技巧完整練習曲',
+      title: '吉他全音階與技巧完整練習曲 (16小節)',
       keySignature: 'C',
       timeSignature: [4, 4],
       tempo: 108,
@@ -1009,6 +1290,7 @@
     let jianpuAutoAdvance = true;
     let selectedChordLayerIdx = 0;
     let activeJianpuOctaveShift = 0;
+    let isMixerCollapsed = false;
 
     let fretInputBuffer = '';
     let fretBufferTimer = null;
@@ -1043,7 +1325,7 @@
       scoreIR.tracks.forEach(t => { t.pitchShiftTotal = 0; });
     }
 /**
-     * 2. THEME & UNDO / REDO HISTORY STACK
+     * 2. THEME, MIXER COLLAPSE, AUDIO RESET & UNDO / REDO HISTORY STACK
      */
     function toggleColorTheme() {
       const isLight = document.body.classList.toggle('theme-light');
@@ -1051,9 +1333,48 @@
       if (btn) btn.textContent = isLight ? '🌙 深黑風格' : '☀️ 亮白風格';
     }
 
+    function toggleMixerPanelCollapse() {
+      isMixerCollapsed = !isMixerCollapsed;
+      const body = document.getElementById('mixerCollapsibleBody');
+      const btn = document.getElementById('btnToggleMixerPanel');
+      if (body) body.classList.toggle('hidden', isMixerCollapsed);
+      if (btn) btn.textContent = isMixerCollapsed ? 'v 展開混音與工具列' : '^ 收起混音與工具列';
+    }
+
+    function resetAudioPitchTempoDefaults() {
+      pushUndoSnapshot();
+      scoreIR.tempo = 108;
+      scoreIR.tracks.forEach(trk => {
+        trk.volume = 100;
+        trk.muted = false;
+        trk.solo = false;
+        const shiftBack = -(trk.pitchShiftTotal || 0);
+        if (shiftBack !== 0) {
+          (trk.notes || []).forEach(ev => {
+            if (!ev || ev.isRest) return;
+            const shifted = (ev.chordMidis || [ev.midi]).map(m => Math.max(24, Math.min(108, m + shiftBack)));
+            ev.chordMidis = shifted;
+            ev.midi = shifted[shifted.length - 1];
+            ev.manual = false;
+          });
+        }
+        trk.pitchShiftTotal = 0;
+      });
+      if (mp3State.audioEl) {
+        updateMp3Volume(100);
+      }
+      updateAllTrackGainNodes();
+      recalculateAllTracksFingering();
+      syncAllControlUI();
+      renderTrackBar();
+      renderSheetMusic();
+      updateTimelineUI(getCurrentPlaybackSec());
+      showToast('已將所有音軌音量、音高與曲速復歸為預設值', 'success');
+    }
+
     function getActiveTrack() {
       if (!scoreIR.tracks || scoreIR.tracks.length === 0) {
-        scoreIR.tracks = [createEmptyTrack('音軌 1 · 主奏吉他', 'acoustic', 'standard')];
+        scoreIR.tracks = [createEmptyTrack()];
         scoreIR.activeTrackIdx = 0;
       }
       if (scoreIR.activeTrackIdx < 0 || scoreIR.activeTrackIdx >= scoreIR.tracks.length) {
@@ -1542,18 +1863,6 @@
       }
     }
 
-    function cyclePickStrokeModifier() {
-      const order = ['', 'down', 'up'];
-      const trk = getActiveTrack();
-      const target = (selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length) ? trk.notes[selectedNoteIdx] : padState;
-      if (target !== padState) pushUndoSnapshot();
-      const next = order[(order.indexOf(target.pickStroke || '') + 1) % order.length];
-      target.pickStroke = next;
-      padState.pickStroke = next;
-      updateModifierButtonsUI();
-      renderSheetMusic();
-    }
-
     function clearSelectedNoteTechniques() {
       const trk = getActiveTrack();
       const techKeys = ['bend', 'slide', 'legato', 'vibrato', 'palmMute', 'letRing', 'harmonic', 'tap', 'accent', 'staccato', 'trill', 'pickStroke', 'ghost', 'strum'];
@@ -1607,16 +1916,6 @@
       document.getElementById('btnTechLetRing')?.classList.toggle('active', !!src.letRing);
       document.getElementById('btnTechHarm')?.classList.toggle('active-purple', !!src.harmonic);
       document.getElementById('btnTechTap')?.classList.toggle('active', !!src.tap);
-      document.getElementById('btnTechAccent')?.classList.toggle('active-amber', !!src.accent);
-      document.getElementById('btnTechStaccato')?.classList.toggle('active', !!src.staccato);
-      document.getElementById('btnTechTrill')?.classList.toggle('active', !!src.trill);
-
-      const pickBtn = document.getElementById('btnTechPick');
-      const pickLbl = document.getElementById('lblTechPick');
-      if (pickBtn && pickLbl) {
-        pickBtn.classList.toggle('active', !!src.pickStroke);
-        pickLbl.textContent = src.pickStroke === 'down' ? '∏ 下撥' : (src.pickStroke === 'up' ? 'V 上撥' : '撥片方向');
-      }
     }
 
     function buildNoteEventFromPad(midis, isRest = false) {
@@ -2495,7 +2794,7 @@
             ]
           },
           {
-            name: '電貝斯根音進行 (低音譜號)',
+            name: '電貝斯根音進行 (Bass)',
             tone: 'bass',
             tuning: 'standard',
             notes: [
@@ -2812,7 +3111,7 @@
     }
 
     /**
-     * 8. SVG MULTI-SYSTEM SHEET MUSIC RENDERER (ALL CLEFS + POLYPHONIC JIANPU + NO OVERLAP)
+     * 8. PER-SYSTEM RESPONSIVE SVG SHEET MUSIC RENDERER (NO CLIPPING / CLEAN PAGE BREAKS)
      */
     function svgEl(tag, attrs = {}, textContent = null) {
       const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
@@ -2939,9 +3238,9 @@
     }
 
     function renderSheetMusic() {
-      const svg = document.getElementById('scoreSvg');
+      const host = document.getElementById('scoreSystemsHost');
       const emptyState = document.getElementById('emptyState');
-      if (!svg) return;
+      if (!host) return;
 
       const showStaff = document.getElementById('chkStaff')?.checked !== false;
       const showJianpu = document.getElementById('chkJianpu')?.checked !== false;
@@ -2971,7 +3270,7 @@
         metaCapo.classList.toggle('hidden', !(scoreIR.capo > 0));
       }
 
-      svg.innerHTML = '';
+      host.innerHTML = '';
       if (emptyState) emptyState.classList.toggle('hidden', notes.length > 0);
 
       const measures = [];
@@ -2997,8 +3296,8 @@
       }
 
       const scale = (scoreIR.zoom || 100) / 100;
-      const baseWidth = 1060;
-      const marginX = 36;
+      const baseWidth = 1040;
+      const marginX = 24;
       const measuresPerRow = 2;
       const usableRowWidth = baseWidth - marginX * 2;
       const measureWidth = usableRowWidth / measuresPerRow;
@@ -3006,7 +3305,6 @@
       const jpStackStepY = 22;
 
       const totalRows = Math.ceil(measures.length / measuresPerRow);
-      let currentSysY = 16;
 
       for (let row = 0; row < totalRows; row++) {
         let extraTopStaffPad = 0;
@@ -3050,26 +3348,33 @@
           });
         }
 
-        const sysY = currentSysY;
-        const sysGroup = svgEl('g', { class: 'score-system', 'data-system-idx': row });
-
-        let cursorY = sysY + 22 + extraTopStaffPad;
+        let cursorY = 20 + extraTopStaffPad;
         const staffTopY = cursorY;
 
         if (showStaff) {
-          cursorY += maxStaffBottomExtent + 22;
+          cursorY += maxStaffBottomExtent + 20;
         }
 
-        const jianpuTopY = cursorY + 16;
+        const jianpuTopY = cursorY + 15;
         if (showJianpu) {
-          const jpBlockHeight = maxChordNotesInRow * jpStackStepY + 16;
+          const jpBlockHeight = maxChordNotesInRow * jpStackStepY + 15;
           cursorY = jianpuTopY + jpBlockHeight;
         }
 
         const tabTopY = cursorY + (hasTopTabTechniques ? 24 : 14);
-        const tabHeight = showTab ? (tabLineGap * 5 + 28) : 0;
-        const rowTotalHeight = Math.max(104, (tabTopY - sysY) + tabHeight + 16);
-        currentSysY += rowTotalHeight;
+        const tabHeight = showTab ? (tabLineGap * 5 + 26) : 0;
+        const rowTotalHeight = Math.max(96, tabTopY + tabHeight + 12);
+
+        const sysSvg = svgEl('svg', {
+          xmlns: 'http://www.w3.org/2000/svg',
+          class: 'score-system-svg',
+          'data-system-idx': row,
+          width: Math.round(baseWidth * scale),
+          height: Math.round(rowTotalHeight * scale),
+          viewBox: `0 0 ${baseWidth} ${rowTotalHeight}`
+        });
+
+        const sysGroup = svgEl('g', { class: 'score-system', 'data-system-idx': row });
 
         const firstLineY = showStaff ? staffTopY : (showJianpu ? jianpuTopY - 12 : tabTopY);
         const lastLineY = showTab ? (tabTopY + tabLineGap * 5) : (showJianpu ? (jianpuTopY + maxChordNotesInRow * jpStackStepY) : staffTopY + 36);
@@ -3478,18 +3783,14 @@
           });
         }
 
-        svg.appendChild(sysGroup);
+        sysSvg.appendChild(sysGroup);
+        host.appendChild(sysSvg);
       }
-
-      const totalHeight = Math.max(240, currentSysY + 24);
-      svg.setAttribute('width', Math.round(baseWidth * scale));
-      svg.setAttribute('height', Math.round(totalHeight * scale));
-      svg.setAttribute('viewBox', `0 0 ${baseWidth} ${totalHeight}`);
     }
 
     function scrollToFollowNoteElement(noteEl, forceCenter = false) {
       if (!noteEl) return;
-      const sysEl = noteEl.closest('.score-system') || noteEl;
+      const sysEl = noteEl.closest('.score-system-svg') || noteEl;
       const rect = sysEl.getBoundingClientRect();
       const drawerH = ((isTabKeypadOpen || isJianpuKeypadOpen)) ? 320 : 64;
       const safeTop = 70;
@@ -3953,7 +4254,7 @@
               if (noteEl) {
                 noteEl.classList.add('playing');
                 if (document.getElementById('chkNoteFollow')?.checked) {
-                  const sysEl = noteEl.closest('.score-system');
+                  const sysEl = noteEl.closest('.score-system-svg');
                   const sysIdx = sysEl ? parseInt(sysEl.dataset.systemIdx, 10) : -1;
                   if (sysIdx !== lastFollowedSystemIdx) {
                     lastFollowedSystemIdx = sysIdx;
@@ -4067,7 +4368,7 @@
     }
 
     /**
-     * 11. EXPORT FUNCTIONS (MusicXML, Standard Multi-Track MIDI, Print PDF)
+     * 11. EXPORT FUNCTIONS (HIGH-RES PNG IMAGE, CLEAN A4 PDF, MusicXML, Multi-Track MIDI)
      */
     function triggerBlobDownload(blob, filename) {
       const url = URL.createObjectURL(blob);
@@ -4078,6 +4379,96 @@
       a.click();
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    async function exportScorePNG() {
+      const sysSvgs = [...document.querySelectorAll('#scoreSystemsHost .score-system-svg')];
+      if (sysSvgs.length === 0) {
+        showToast('目前無樂譜內容可匯出圖檔', 'error');
+        return;
+      }
+
+      showToast('正在產生高解析完整樂譜圖檔 (PNG)...', 'info');
+      const trk = getActiveTrack();
+      const keyObj = KEY_DEFS[scoreIR.keySignature] || KEY_DEFS['C'];
+      const [tsNum, tsDen] = scoreIR.timeSignature || [4, 4];
+
+      const logicalW = 1088;
+      const headerH = 92;
+      const padX = 24;
+      const sysMetrics = sysSvgs.map(svg => {
+        const vb = (svg.getAttribute('viewBox') || '0 0 1040 160').split(' ').map(Number);
+        return { svg, w: vb[2] || 1040, h: vb[3] || 160 };
+      });
+      const totalH = headerH + sysMetrics.reduce((acc, m) => acc + m.h + 4, 28);
+
+      const dpr = 2;
+      const canvas = document.createElement('canvas');
+      canvas.width = logicalW * dpr;
+      canvas.height = totalH * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      // White paper background
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, logicalW, totalH);
+
+      // Header text
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 21px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+      ctx.fillText(scoreIR.title || '龍龍曲譜編輯樂譜', padX, 36);
+
+      ctx.fillStyle = '#0369a1';
+      ctx.font = 'bold 13px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+      const subMeta = `音軌 ${scoreIR.activeTrackIdx + 1}：${trk.name}   |   ${keyObj.jianpu} (${keyObj.name})   |   拍號：${tsNum}/${tsDen}   |   ♩ = ${scoreIR.tempo} BPM` + (scoreIR.capo > 0 ? `   |   Capo: ${scoreIR.capo} 格` : '');
+      ctx.fillText(subMeta, padX, 62);
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = '12px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('龍龍曲譜編輯 · 多軌引擎', logicalW - padX, 36);
+      ctx.textAlign = 'left';
+
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(padX, 76);
+      ctx.lineTo(logicalW - padX, 76);
+      ctx.stroke();
+
+      let curY = headerH;
+      const serializer = new XMLSerializer();
+
+      for (const item of sysMetrics) {
+        const clone = item.svg.cloneNode(true);
+        clone.setAttribute('width', String(item.w));
+        clone.setAttribute('height', String(item.h));
+        const svgStr = serializer.serializeToString(clone);
+        const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+
+        await new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            ctx.drawImage(img, padX, curY, item.w, item.h);
+            URL.revokeObjectURL(url);
+            resolve();
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(url);
+            resolve();
+          };
+          img.src = url;
+        });
+        curY += item.h + 4;
+      }
+
+      canvas.toBlob((pngBlob) => {
+        if (pngBlob) {
+          triggerBlobDownload(pngBlob, `${scoreIR.title || '龍龍曲譜'}.png`);
+          showToast('已匯出完整無裁切樂譜圖檔 (.png)！', 'success');
+        }
+      }, 'image/png');
     }
 
     function exportMusicXML() {
@@ -4191,7 +4582,9 @@
     }
 
     function exportPDF() {
-      showToast('正在開啟系統列印 / 另存 PDF 視窗...', 'info');
+      closeTabFretKeypad();
+      closeJianpuKeypad();
+      showToast('正在開啟 A4 滿版列印 / 另存 PDF 視窗...', 'info');
       setTimeout(() => window.print(), 180);
     }
 
