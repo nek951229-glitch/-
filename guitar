@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>龍龍曲譜編輯｜MIDI 多軌樂譜互轉與吉他技巧工作站</title>
+  <title>龍龍曲譜編輯｜多軌和弦 TAB 引擎 · 五線譜 ↔ 多音簡譜 ↔ 六線譜</title>
   <!-- UMD Script for MIDI parsing -->
   <script src="https://cdn.jsdelivr.net/npm/@tonejs/midi@2.0.28/build/Midi.js"></script>
 
@@ -34,7 +34,7 @@
       --tip-bg: rgba(245, 158, 11, 0.14);
       --tip-border: rgba(245, 158, 11, 0.32);
       --tip-text: #fcd34d;
-      --muscriptor-bg: rgba(109, 40, 217, 0.12);
+      --muscriptor-bg: rgba(109, 40, 217, 0.14);
       --muscriptor-text: #ede9fe;
       --muscriptor-sub: #cbd5e1;
       --scrollbar-track: #0f172a;
@@ -44,7 +44,7 @@
       --radius-lg: 14px;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
       --font-mono: Consolas, "JetBrains Mono", "Cascadia Code", "Courier New", monospace;
-      --topbar-offset: 108px;
+      --topbar-offset: 98px;
     }
 
     body.theme-light {
@@ -93,8 +93,8 @@
     }
 
     svg.icon {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       flex-shrink: 0;
       display: inline-block;
       vertical-align: middle;
@@ -122,7 +122,7 @@
     }
 
     /* =========================================================================
-       2. TOP HEADER & TRANSPORT BAR (SOLID STICKY TOP - ZERO SEAM)
+       2. TOP HEADER & TRANSPORT BAR (ZERO-GAP STICKY TOP)
        ========================================================================= */
     .topbar {
       position: sticky;
@@ -131,17 +131,24 @@
       background-color: var(--topbar-bg);
       border-bottom: 1px solid var(--border-subtle);
       padding: 8px 16px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
     }
 
     .topbar-inner {
-      max-width: 1720px;
+      max-width: 1740px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+    }
+
+    .topbar-left-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
     }
 
     .brand-group {
@@ -194,6 +201,13 @@
       margin: 1px 0 0 0;
       font-size: 11px;
       color: var(--text-secondary);
+    }
+
+    .export-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
     }
 
     .transport-bar {
@@ -251,7 +265,7 @@
       background: var(--bg-input);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 5px 12px;
+      padding: 4px 12px;
     }
 
     .timeline-time {
@@ -286,13 +300,6 @@
       user-select: none;
     }
 
-    .export-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
     /* =========================================================================
        3. BUTTONS & FORM CONTROLS
        ========================================================================= */
@@ -301,7 +308,7 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: var(--radius-sm);
       font-family: var(--font-sans);
       font-size: 12px;
@@ -388,7 +395,7 @@
       font-size: 12px;
       font-weight: 500;
       color: var(--text-secondary);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .form-select, .form-input {
@@ -399,7 +406,7 @@
       color: var(--text-primary);
       font-family: var(--font-sans);
       font-size: 12px;
-      padding: 6px 9px;
+      padding: 6px 8px;
       outline: none;
     }
 
@@ -411,7 +418,7 @@
        4. MAIN WORKSPACE GRID & SIDEBAR
        ========================================================================= */
     .workspace {
-      max-width: 1720px;
+      max-width: 1740px;
       width: 100%;
       margin: 0 auto;
       padding: 0 16px 32px 16px;
@@ -424,16 +431,16 @@
     @media (max-width: 980px) {
       .workspace {
         grid-template-columns: 1fr;
-        padding-top: 10px;
+        padding-top: 8px;
       }
     }
 
     .sidebar {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
       min-width: 0;
-      padding-top: 10px;
+      padding-top: 8px;
     }
 
     @media (min-width: 981px) {
@@ -462,7 +469,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .card-title {
@@ -502,7 +509,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .preset-btn {
@@ -530,7 +537,7 @@
       border: 2px dashed var(--border-strong);
       border-radius: var(--radius-md);
       background: rgba(13, 19, 31, 0.7);
-      padding: 12px 10px;
+      padding: 11px 10px;
       text-align: center;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -543,9 +550,9 @@
       background: rgba(56, 189, 248, 0.08);
     }
     .dropzone-icon {
-      width: 32px;
-      height: 32px;
-      margin: 0 auto 5px auto;
+      width: 30px;
+      height: 30px;
+      margin: 0 auto 4px auto;
       border-radius: var(--radius-sm);
       background: var(--bg-hover);
       color: var(--accent-sky);
@@ -579,14 +586,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .muscriptor-status-pill {
       font-family: var(--font-mono);
       font-size: 10px;
       padding: 2px 7px;
       border-radius: 999px;
-      background: rgba(139, 92, 246, 0.22);
+      background: rgba(139, 92, 246, 0.24);
       color: var(--muscriptor-text);
     }
 
@@ -692,22 +699,6 @@
     .gp-tech-btn.active-amber .tech-lbl {
       color: #fef3c7;
     }
-    .gp-tech-btn.active-purple {
-      background: #6d28d9;
-      border-color: #a78bfa;
-      color: #ffffff;
-    }
-    .gp-tech-btn.active-purple .tech-lbl {
-      color: #ede9fe;
-    }
-    .gp-tech-btn.active-rose {
-      background: #be123c;
-      border-color: #fb7185;
-      color: #ffffff;
-    }
-    .gp-tech-btn.active-rose .tech-lbl {
-      color: #ffe4e6;
-    }
 
     .keypad-btn {
       background: var(--bg-card);
@@ -785,22 +776,23 @@
     }
 
     /* =========================================================================
-       5. RIGHT WORKSPACE: SEAMLESS MINIMALIST DRAWER & SHEET MUSIC CANVAS
+       5. RIGHT WORKSPACE: ZERO-SEAM STICKY DRAWER & SHEET MUSIC CANVAS
        ========================================================================= */
     .main-stage {
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .right-sticky-header {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       background-color: var(--bg-app);
       padding-top: 8px;
       padding-bottom: 6px;
+      margin-top: 0;
     }
 
     @media (min-width: 981px) {
@@ -819,7 +811,7 @@
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       padding: 5px 12px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
     }
 
     .drawer-handle-pill {
@@ -846,7 +838,7 @@
 
     .drawer-chevron {
       display: inline-block;
-      font-size: 13px;
+      font-size: 12px;
       line-height: 1;
       color: var(--accent-sky);
     }
@@ -854,7 +846,7 @@
     .drawer-collapsible-body {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .drawer-collapsible-body.collapsed {
@@ -865,10 +857,10 @@
       background: var(--bg-panel);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 10px 14px;
+      padding: 9px 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
     }
 
@@ -931,7 +923,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      padding: 6px 10px;
+      padding: 5px 9px;
       background: var(--bg-input);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
@@ -944,7 +936,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
       border-radius: 6px;
-      padding: 4px 8px;
+      padding: 3px 8px;
       font-size: 11px;
     }
 
@@ -968,7 +960,7 @@
     }
 
     .vol-slider {
-      width: 74px;
+      width: 72px;
       accent-color: var(--accent-emerald);
       cursor: pointer;
     }
@@ -988,7 +980,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-top: 8px;
+      padding-top: 7px;
       border-top: 1px solid var(--border-subtle);
       font-size: 12px;
     }
@@ -997,7 +989,7 @@
       background: var(--bg-panel);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 8px 14px;
+      padding: 7px 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -1010,7 +1002,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       font-size: 12px;
       color: var(--text-primary);
     }
@@ -1032,23 +1024,12 @@
     .zoom-group {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-size: 12px;
       color: var(--text-secondary);
     }
 
-    .tip-banner {
-      background: var(--tip-bg);
-      border: 1px solid var(--tip-border);
-      color: var(--tip-text);
-      border-radius: var(--radius-sm);
-      padding: 6px 10px;
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
+    /* White Paper Sheet Music Canvas */
     .score-scroll-container {
       width: 100%;
       overflow-x: auto;
@@ -1074,7 +1055,7 @@
 
     .sheet-title-input {
       width: 100%;
-      max-width: 620px;
+      max-width: 640px;
       font-family: var(--font-sans);
       font-size: 19px;
       font-weight: 700;
@@ -1093,7 +1074,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       margin-top: 5px;
       font-size: 13px;
       font-weight: 600;
@@ -1125,19 +1106,28 @@
       color: #64748b;
     }
 
+    /* Per-system SVG container so A4 print never blanks out Page 1 */
+    .score-system-svg {
+      display: block;
+      height: auto;
+      margin-bottom: 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
     .note-group {
       cursor: pointer;
     }
     .note-group:hover .note-highlight-box {
-      fill: rgba(14, 165, 233, 0.14);
+      fill: rgba(14, 165, 233, 0.12);
     }
     .note-group.selected .note-highlight-box {
-      fill: rgba(245, 158, 11, 0.18);
+      fill: rgba(245, 158, 11, 0.16);
       stroke: #d97706;
       stroke-width: 1.3;
     }
     .note-group.playing .note-highlight-box {
-      fill: rgba(16, 185, 129, 0.28);
+      fill: rgba(16, 185, 129, 0.25);
       stroke: #059669;
       stroke-width: 1.8;
     }
@@ -1145,55 +1135,57 @@
       opacity: 1 !important;
     }
 
+    /* Clean Hover-Only Interactive Targets (NO UGLY IDLE DASHED CIRCLES!) */
     .tab-fret-btn {
       cursor: pointer;
     }
     .tab-fret-btn:hover circle.fret-bg {
       fill: #e0f2fe;
       stroke: #0284c7;
-      stroke-width: 1.5;
+      stroke-width: 1.4;
     }
 
     .tab-empty-slot {
       cursor: pointer;
     }
     .tab-empty-slot circle.empty-slot-ring {
-      fill: rgba(2, 132, 199, 0.04);
-      stroke: #94a3b8;
-      stroke-width: 1;
-      stroke-dasharray: 2 2;
-      transition: all 0.12s ease;
+      fill: transparent;
+      stroke: none;
+      transition: fill 0.1s ease;
     }
     .tab-empty-slot:hover circle.empty-slot-ring {
-      fill: #e0f2fe;
+      fill: rgba(2, 132, 199, 0.22);
       stroke: #0284c7;
-      stroke-width: 1.5;
-      stroke-dasharray: none;
+      stroke-width: 1.2;
     }
 
-    /* Jianpu Interactive Hover & Polyphonic Editor Styles */
     .jianpu-note-btn {
       cursor: pointer;
     }
     .jianpu-note-btn:hover rect.jp-hover-bg {
-      fill: rgba(16, 185, 129, 0.18);
+      fill: rgba(16, 185, 129, 0.16);
       stroke: #059669;
       stroke-width: 1;
     }
+
     .jianpu-empty-slot {
       cursor: pointer;
     }
     .jianpu-empty-slot rect.jp-empty-box {
-      fill: rgba(16, 185, 129, 0.06);
-      stroke: #94a3b8;
-      stroke-width: 1;
-      stroke-dasharray: 2 2;
-      transition: all 0.12s ease;
+      fill: transparent;
+      stroke: none;
+    }
+    .jianpu-empty-slot text.jp-plus-hint {
+      opacity: 0;
+      transition: opacity 0.1s ease;
     }
     .jianpu-empty-slot:hover rect.jp-empty-box {
       fill: #d1fae5;
       stroke: #059669;
-      stroke-dasharray: none;
+      stroke-width: 1;
+    }
+    .jianpu-empty-slot:hover text.jp-plus-hint {
+      opacity: 1;
     }
 
     .jianpu-voices-row {
@@ -1232,12 +1224,6 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 5px;
-    }
-
-    .empty-state {
-      padding: 36px 20px;
-      text-align: center;
-      color: #64748b;
     }
 
     .hidden {
@@ -1281,7 +1267,7 @@
     }
 
     /* =========================================================================
-       MOBILE RESPONSIVE ADAPTATION & FLOATING TRANSPORT BAR (<= 768px)
+       MOBILE RESPONSIVE ADAPTATION (<= 768px)
        ========================================================================= */
     .mobile-bottom-bar {
       display: none;
@@ -1291,116 +1277,18 @@
       body {
         padding-bottom: 68px;
       }
-
       .topbar {
         position: relative;
         padding: 10px 12px;
       }
-
-      .topbar-inner {
-        gap: 8px;
-      }
-
-      .brand-title {
-        font-size: 15px;
-      }
-
-      .brand-subtitle {
-        font-size: 11px;
-      }
-
-      .transport-bar {
-        width: 100%;
-        padding: 6px 8px;
-        gap: 6px;
-      }
-
-      .transport-bar .btn,
-      .export-group .btn {
-        min-height: 36px;
-        padding: 7px 10px;
-        font-size: 12px;
-      }
-
-      .export-group {
-        width: 100%;
-        gap: 6px;
-      }
-
-      .timeline-bar-row {
-        padding: 6px 8px;
-        gap: 6px;
-      }
-
       .workspace {
         padding: 10px 10px 24px 10px;
         gap: 12px;
       }
-
-      .card {
-        padding: 12px;
-      }
-
-      .gp8-track-bar {
-        padding: 10px;
-      }
-
-      .gp8-track-inspector > div {
-        width: 100%;
-      }
-
-      #inputActiveTrackName {
-        width: 100% !important;
-        flex: 1;
-      }
-
-      .vol-channel {
-        width: 100%;
-        justify-content: space-between;
-      }
-
-      .vol-channel-name {
-        max-width: 130px;
-      }
-
-      .vol-slider {
-        flex: 1;
-        min-width: 80px;
-      }
-
-      .view-toolbar {
-        padding: 8px 10px;
-        gap: 8px;
-      }
-
-      .check-group {
-        gap: 8px;
-      }
-
       .score-scroll-container {
         padding: 12px 10px;
         min-height: 360px;
       }
-
-      .sheet-title-input {
-        font-size: 17px;
-      }
-
-      .sheet-meta-row {
-        gap: 8px;
-        font-size: 12px;
-      }
-
-      .keypad-btn {
-        min-height: 44px;
-        padding: 8px 4px;
-      }
-
-      .chord-chip {
-        min-height: 34px;
-        padding: 7px 2px;
-      }
-
       .mobile-bottom-bar {
         position: fixed;
         bottom: 0;
@@ -1416,14 +1304,12 @@
         border-top: 1px solid var(--border-strong);
         box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.35);
       }
-
       .mobile-bottom-bar .btn {
         flex: 1;
         min-height: 38px;
         padding: 6px 8px;
         font-size: 12px;
       }
-
       .toast-container {
         bottom: 68px;
         right: 10px;
@@ -1433,7 +1319,7 @@
     }
 
     /* =========================================================================
-       MOBILE / TOUCH GUITAR TAB & JIANPU NUMERIC KEYPAD DRAWER
+       TOUCH GUITAR TAB & POLYPHONIC JIANPU KEYPAD DRAWER
        ========================================================================= */
     .tab-keypad-drawer {
       position: fixed;
@@ -1516,12 +1402,6 @@
       color: #ffffff;
     }
 
-    .tab-dur-pill.active-rose {
-      background: #be123c;
-      border-color: #fb7185;
-      color: #ffffff;
-    }
-
     .tab-str-row {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -1590,10 +1470,13 @@
       font-size: 11px;
     }
 
+    /* =========================================================================
+       PRINT / A4 PDF EXPORT (NO BLANK PAGE 1, PER-SYSTEM BREAK-INSIDE AVOID)
+       ========================================================================= */
     @media print {
       @page {
         size: A4 portrait;
-        margin: 12mm 10mm;
+        margin: 10mm 10mm;
       }
       html, body {
         width: 100% !important;
@@ -1625,23 +1508,25 @@
         overflow: visible !important;
         height: auto !important;
         width: 100% !important;
+        min-height: 0 !important;
       }
       .sheet-header {
         break-after: avoid;
         page-break-after: avoid;
-        margin-bottom: 10px !important;
+        margin-bottom: 8px !important;
       }
       #svgHost {
+        display: block !important;
         width: 100% !important;
       }
-      #scoreSvg {
+      .score-system-svg {
+        display: block !important;
         width: 100% !important;
-        height: auto !important;
         max-width: 100% !important;
-      }
-      .score-system {
-        break-inside: avoid;
-        page-break-inside: avoid;
+        height: auto !important;
+        margin-bottom: 6px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
       }
       .note-highlight-box, .playhead-line {
         fill: transparent !important;
@@ -1653,68 +1538,82 @@
 </head>
 <body>
   <!-- =========================================================================
-       TOP STICKY HEADER & TRANSPORT BAR
+       TOP STICKY HEADER & TRANSPORT BAR (RESTORED FIG.1 LAYOUT & LINKS)
        ========================================================================= -->
-  <header class="topbar no-print">
+  <header id="mainTopbar" class="topbar no-print">
     <div class="topbar-inner">
-      <!-- Brand -->
-      <div class="brand-group">
-        <div class="brand-logo" aria-hidden="true">
-          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 18V5l12-2v13"></path>
-            <circle cx="6" cy="18" r="3"></circle>
-            <circle cx="18" cy="16" r="3"></circle>
-          </svg>
-        </div>
-        <div>
-          <div class="brand-title-row">
-            <h1 class="brand-title">龍龍曲譜編輯</h1>
-            <span class="badge-pill">v3.2 多音簡譜 · 譜號 · 消音叉</span>
+      <!-- Left Cluster: Brand + Export & External Tool Links -->
+      <div class="topbar-left-cluster">
+        <div class="brand-group">
+          <div class="brand-logo" aria-hidden="true">
+            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
           </div>
-          <p class="brand-subtitle">五線譜 ↔ 多音簡譜 ↔ 吉他六線譜 TAB 雙向同步工作站</p>
+          <div>
+            <div class="brand-title-row">
+              <h1 class="brand-title">龍龍曲譜編輯</h1>
+              <span class="badge-pill">多軌和弦 TAB 引擎</span>
+            </div>
+            <p class="brand-subtitle">MIDI 多音軌獨立編輯 · 五線譜 ↔ 多音簡譜 ↔ 吉他六線譜智慧互轉</p>
+          </div>
+        </div>
+
+        <div class="export-group">
+          <a href="https://github.com/Drakirus/NeuralNote" target="_blank" rel="noopener noreferrer" class="btn btn-purple" title="開啟 NeuralNote 音訊轉 MIDI 專案">
+            ⚡ NeuralNote ↗
+          </a>
+          <button id="btnExportXml" type="button" class="btn btn-dark" onclick="exportMusicXML()" title="匯出標準多軌 MusicXML 樂譜檔">
+            ⬇ MusicXML
+          </button>
+          <button id="btnExportMidi" type="button" class="btn btn-dark" onclick="exportMidi()" title="匯出標準多軌 MIDI 檔">
+            📥 匯出 MIDI
+          </button>
+          <button id="btnPrintPdf" type="button" class="btn btn-sky" onclick="printScorePdf()" title="列印或輸出 A4 滿版 PDF 樂譜">
+            🖨 匯出 PDF
+          </button>
+          <button id="btnThemeToggle" type="button" class="btn btn-dark" onclick="toggleTheme()" title="切換深色 / 亮白介面風格">
+            ☀ 亮白風格
+          </button>
         </div>
       </div>
 
-      <!-- Transport Controls -->
+      <!-- Right Cluster: Multi-Track Playback Transport & MP3 Backing -->
       <div class="transport-bar">
         <button id="btnPlayPause" type="button" class="btn btn-emerald" onclick="togglePlay()">
           <span id="playIcon">▶</span>
-          <span id="playText">播放試聽</span>
+          <span id="playText">多軌試聽</span>
         </button>
         <button id="btnStop" type="button" class="btn btn-dark" onclick="stopPlayback()">
-          ■ 停止
+          ■ 停止歸零
         </button>
+        <button id="btnPlayFromSelected" type="button" class="btn btn-dark" onclick="playFromSelectedBeat()">
+          ▶ 從選取拍播放
+        </button>
+        <button type="button" class="btn btn-purple" onclick="document.getElementById('mp3BackingInput').click()">
+          🎵 載入 MP3 伴奏
+        </button>
+        <input id="mp3BackingInput" type="file" accept="audio/*" class="hidden" onchange="handleMp3BackingUpload(event)" />
+
         <div class="divider-v"></div>
         <div class="bpm-control">
           <span>BPM</span>
-          <input id="bpmSlider" type="range" min="40" max="240" value="110" oninput="setBpm(this.value)" />
-          <input id="bpmInput" type="number" class="bpm-number" min="40" max="240" value="110" onchange="setBpm(this.value)" />
+          <input id="bpmSlider" type="range" min="40" max="240" value="108" oninput="setBpm(this.value)" />
+          <input id="bpmInput" type="number" class="bpm-number" min="40" max="240" value="108" onchange="setBpm(this.value)" />
         </div>
-        <div class="divider-v"></div>
-        <button id="btnThemeToggle" type="button" class="btn btn-dark btn-sm" onclick="toggleTheme()" title="切換深色 / 淺色介面主題">
-          🌗 主題
-        </button>
-      </div>
-
-      <!-- Export Controls -->
-      <div class="export-group">
-        <button id="btnExportMidi" type="button" class="btn btn-sky" onclick="exportMidi()">
-          ⬇ 匯出 MIDI
-        </button>
-        <button id="btnExportXml" type="button" class="btn btn-purple" onclick="exportMusicXML()">
-          🎼 匯出 MusicXML
-        </button>
-        <button id="btnPrintPdf" type="button" class="btn btn-amber" onclick="printScorePdf()">
-          🖨 列印 / PDF
+        <button type="button" class="btn btn-amber" onclick="resetMixerAndTempo()" title="將全部音軌音量、曲速與移調重設為預設值">
+          🔁 音量/音高/曲速復歸
         </button>
       </div>
 
       <!-- Playback Timeline Scrub Bar -->
       <div class="timeline-bar-row">
-        <span id="timelineTimeCurrent" class="timeline-time">0:00</span>
+        <span id="timelineTimeCurrent" class="timeline-time">00:00</span>
         <input id="timelineSlider" type="range" class="timeline-slider" min="0" max="1000" value="0" oninput="scrubTimeline(this.value)" />
-        <span id="timelineTimeTotal" class="timeline-time">0:00</span>
-        <span id="timelineMeasureBadge" class="timeline-measure-badge">第 1 小節 · 拍 1</span>
+        <span id="timelineTimeTotal" class="timeline-time">00:35</span>
+        <span id="timelineMeasureBadge" class="timeline-measure-badge">小節 1 / 16</span>
       </div>
     </div>
   </header>
@@ -1724,89 +1623,116 @@
        ========================================================================= -->
   <div class="workspace">
     <!-- =======================================================================
-         LEFT SIDEBAR: IMPORT, TUNING, GUITAR TECH, KEYPAD
+         LEFT SIDEBAR: MIDI IMPORT, PRESETS, KEY/POSITION, CHORD & TECH EDITOR
          ======================================================================= -->
     <aside class="sidebar no-print">
-      <!-- Card 1: Presets & MIDI Import -->
+      <!-- Card 1: Multi-Track MIDI Import & 16-Measure Presets -->
       <section class="card">
         <div class="card-header">
-          <h2 class="card-title"><span class="dot dot-sky"></span>範例曲譜與 MIDI 匯入</h2>
+          <h2 class="card-title"><span class="dot dot-sky"></span>匯入多軌 MIDI 與內建示範曲</h2>
         </div>
 
+        <label class="form-label">內建示範曲（16 小節加長完整編曲）</label>
         <div class="preset-grid">
-          <button type="button" class="preset-btn" onclick="loadPreset('twinkle')">⭐ 小星星 (C大調入門)</button>
-          <button type="button" class="preset-btn" onclick="loadPreset('canon')">🎻 卡農 (D大調分解和弦)</button>
-          <button type="button" class="preset-btn" onclick="loadPreset('silhouette')">🎸 シルエット (日搖雙音與悶音)</button>
-          <button type="button" class="preset-btn" onclick="loadPreset('skycity')">🌙 天空之城 (Am抒情雙軌)</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('scale16')">🎸 吉他全音階示範</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('twinkle16')">《小星星》雙軌伴奏</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('canon16')">《卡農旋律》D大調</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('jpop16')">《J-Pop 強力五度和弦》</button>
         </div>
 
         <div id="midiDropzone" class="dropzone" onclick="document.getElementById('midiFileInput').click()">
-          <div class="dropzone-icon">🎹</div>
-          <p class="dropzone-title">點擊或拖曳 .mid / .midi 檔案至此</p>
-          <p class="dropzone-desc">自動分軌解析主旋律、電吉他、Bass (自動低音譜號) 與鼓組</p>
-          <input id="midiFileInput" type="file" accept=".mid,.midi" class="hidden" onchange="handleMidiUpload(event, false)" />
-          <input id="midiAppendInput" type="file" accept=".mid,.midi" class="hidden" onchange="handleMidiUpload(event, true)" />
+          <div class="dropzone-icon">📤</div>
+          <p class="dropzone-title">點擊開啟資料夾或拖曳上傳 MIDI 檔 (.mid / .midi)</p>
+          <p class="dropzone-desc">支援從手機「檔案 / 資料夾」瀏覽選擇 .mid 檔，自動拆分為獨立樂器音軌（保留舊音軌不自動移除）</p>
+          <input id="midiFileInput" type="file" accept=".mid,.midi" multiple class="hidden" onchange="handleMidiUpload(event, 'newTracks')" />
+          <input id="midiAppendInput" type="file" accept=".mid,.midi" class="hidden" onchange="handleMidiUpload(event, 'appendTail')" />
         </div>
 
         <div style="display:flex; gap:6px; margin-top:8px;">
-          <button id="btnAppendMidi" type="button" class="btn btn-dark btn-sm" style="flex:1;" onclick="document.getElementById('midiAppendInput').click()">
-            ➕ 接續匯入 MIDI 至曲尾
+          <button type="button" class="btn btn-dark btn-sm" style="flex:1;" onclick="document.getElementById('midiAppendInput').click()">
+            ➕ 接續匯入至目前音軌尾端
           </button>
         </div>
         <p id="midiFileStatus" style="margin:6px 0 0 0; font-size:11px; color:var(--text-secondary);"></p>
 
-        <!-- External AI Audio-to-MIDI Bridge -->
+        <!-- External Audio-to-MIDI Helper Box (Restored Fig.1 Links) -->
         <div class="muscriptor-box">
           <div class="muscriptor-box-header">
-            <span style="font-size:11px; font-weight:700; color:var(--muscriptor-text);">🎙 音訊扒譜轉 MIDI 工具</span>
-            <span class="muscriptor-status-pill">外部免費 AI</span>
+            <span style="font-size:11px; font-weight:700; color:var(--muscriptor-text);">⚡ 音訊轉 MIDI 輔助工具</span>
+            <span class="muscriptor-status-pill">只支援匯入 .mid</span>
           </div>
-          <p style="margin:0 0 7px 0; font-size:11px; color:var(--muscriptor-sub); line-height:1.4;">
-            可先用下方工具將 MP3/WAV 轉為 MIDI 後再匯入本工作站編輯：
+          <p style="margin:0 0 7px 0; font-size:11px; color:var(--muscriptor-sub); line-height:1.45;">
+            若您手邊是 MP3 / WAV 音訊檔，請先使用下方官方工具轉為 .mid 後再拖入上方匯入框：
           </p>
-          <div style="display:flex; flex-wrap:wrap; gap:5px;">
-            <a href="https://basicpitch.spotify.com/" target="_blank" rel="noopener noreferrer" class="btn btn-purple btn-sm" style="flex:1;">Basic Pitch</a>
-            <a href="https://github.com/Drakirus/NeuralNote" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm" style="flex:1;">NeuralNote</a>
+          <div style="display:flex; gap:5px;">
+            <a href="https://github.com/Drakirus/NeuralNote/releases" target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm" style="flex:1;">
+              ⬇ NeuralNote (Win)
+            </a>
+            <a href="https://github.com/Drakirus/NeuralNote/releases" target="_blank" rel="noopener noreferrer" class="btn btn-sky btn-sm" style="flex:1;">
+              ⬇ NeuralNote (Mac)
+            </a>
           </div>
+          <a href="https://muscriptor.kyutai.org/" target="_blank" rel="noopener noreferrer" class="btn btn-purple btn-sm" style="width:100%; margin-top:5px;">
+            🌐 開啟 Kyutai MuScriptor 線上轉 MIDI 官網 ↗
+          </a>
         </div>
       </section>
 
-      <!-- Card 2: Key, Capo & Guitar Tuning -->
+      <!-- Card 2: Key, Time Signature & Fingering Position Algorithm -->
       <section class="card">
         <div class="card-header">
-          <h2 class="card-title"><span class="dot dot-emerald"></span>調號、移調夾與弦律配置</h2>
+          <h2 class="card-title"><span class="dot dot-emerald"></span>調性、拍號與把位演算法</h2>
         </div>
 
         <div class="grid-2" style="margin-bottom:8px;">
           <div>
-            <label class="form-label" for="selectKeySig">曲目調號 (簡譜 1 = ?)</label>
+            <label class="form-label" for="selectKeySig">樂曲調性 (移調)</label>
             <select id="selectKeySig" class="form-select" onchange="setKeySignature(this.value)">
-              <option value="C">1 = C (無升降)</option>
-              <option value="G">1 = G (1個升記號 ♯)</option>
-              <option value="D">1 = D (2個升記號 ♯)</option>
-              <option value="A">1 = A (3個升記號 ♯)</option>
-              <option value="E">1 = E (4個升記號 ♯)</option>
-              <option value="F">1 = F (1個降記號 ♭)</option>
-              <option value="Bb">1 = B♭ (2個降記號 ♭)</option>
-              <option value="Eb">1 = E♭ (3個降記號 ♭)</option>
+              <option value="C">1 = C (C 大調)</option>
+              <option value="G">1 = G (G 大調)</option>
+              <option value="D">1 = D (D 大調)</option>
+              <option value="A">1 = A (A 大調)</option>
+              <option value="E">1 = E (E 大調)</option>
+              <option value="F">1 = F (F 大調)</option>
+              <option value="Bb">1 = B♭ (B♭ 大調)</option>
+              <option value="Eb">1 = E♭ (E♭ 大調)</option>
             </select>
           </div>
           <div>
-            <label class="form-label" for="selectCapo">移調夾 Capo</label>
+            <label class="form-label" for="selectTimeSig">拍號 (Time Sig)</label>
+            <select id="selectTimeSig" class="form-select" onchange="setTimeSignature(this.value)">
+              <option value="4">4/4 拍 (四四拍)</option>
+              <option value="3">3/4 拍 (三四拍)</option>
+              <option value="6">6/8 拍 (六八拍)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div>
+            <label class="form-label" for="selectFretPref">指法把位偏好</label>
+            <select id="selectFretPref" class="form-select" onchange="setFretPreference(this.value)">
+              <option value="open">開放低把位 (0~4格)</option>
+              <option value="mid">中把位演奏 (5~9格)</option>
+              <option value="high">高把位獨奏 (9~15格)</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="selectCapo">移調夾 (Capo)</label>
             <select id="selectCapo" class="form-select" onchange="setCapo(this.value)">
-              <option value="0">Capo 0 (無移調夾)</option>
-              <option value="1">Capo 1</option>
-              <option value="2">Capo 2</option>
-              <option value="3">Capo 3</option>
-              <option value="4">Capo 4</option>
-              <option value="5">Capo 5</option>
-              <option value="7">Capo 7</option>
+              <option value="0">無移調夾 (0 格)</option>
+              <option value="1">Capo 1 (1 格)</option>
+              <option value="2">Capo 2 (2 格)</option>
+              <option value="3">Capo 3 (3 格)</option>
+              <option value="4">Capo 4 (4 格)</option>
+              <option value="5">Capo 5 (5 格)</option>
+              <option value="7">Capo 7 (7 格)</option>
             </select>
           </div>
         </div>
 
         <div>
-          <label class="form-label" for="selectTuning">吉他六線譜調弦 (由第6弦至第1弦)</label>
+          <label class="form-label" for="selectTuning">吉他六線譜調弦 (第6弦至第1弦)</label>
           <select id="selectTuning" class="form-select" onchange="setGuitarTuning(this.value)">
             <option value="standard">標準調弦 Standard (E2 A2 D3 G3 B3 E4)</option>
             <option value="dropD">Drop D (D2 A2 D3 G3 B3 E4)</option>
@@ -1817,13 +1743,23 @@
         </div>
       </section>
 
-      <!-- Card 3: Guitar Pro Articulation, Dead Note & Jianpu Tools -->
+      <!-- Card 3: Longlong Chord & Guitar Technique Editor -->
       <section class="card">
         <div class="card-header">
-          <h2 class="card-title"><span class="dot dot-amber"></span>🎸 吉他技巧、消音叉與簡譜工具</h2>
+          <h2 class="card-title"><span class="dot dot-amber"></span>龍龍和弦與吉他技巧編輯器</h2>
+          <span id="entryModeBadge" class="badge-pill">尾端追加</span>
         </div>
 
-        <div class="gp-palette-grid">
+        <label class="form-label">輸入模式</label>
+        <div class="seg-group" id="entryModeGroup" style="margin-bottom:9px;">
+          <button type="button" class="seg-btn active" data-mode="append" onclick="setEntryMode('append')">尾端追加</button>
+          <button type="button" class="seg-btn" data-mode="insertBefore" onclick="setEntryMode('insertBefore')">前方插入</button>
+          <button type="button" class="seg-btn" data-mode="stack" onclick="setEntryMode('stack')">+疊加和弦</button>
+          <button type="button" class="seg-btn" data-mode="replace" onclick="setEntryMode('replace')">替換</button>
+        </div>
+
+        <!-- Guitar Pro Style Articulations, Dead Note X, Clef & Jianpu -->
+        <div class="gp-palette-grid" style="margin-bottom:9px;">
           <button id="btnTechSlur" type="button" class="gp-tech-btn" onclick="toggleGuitarTech('slur')" title="圓滑線 / 捶勾弦 Hammer-on / Pull-off (H/P)">
             <span class="tech-sym">H/P</span>
             <span class="tech-lbl">捶勾弦</span>
@@ -1889,20 +1825,9 @@
             <span class="tech-lbl">指板編輯</span>
           </button>
         </div>
-      </section>
-
-      <!-- Card 4: Note & Chord Entry Keypad -->
-      <section class="card">
-        <div class="card-header">
-          <h2 class="card-title"><span class="dot dot-purple"></span>音符輸入與快速和弦</h2>
-          <div style="display:flex; gap:4px;">
-            <button type="button" class="btn btn-dark btn-sm" onclick="undoLast()" title="復原上一步 (Ctrl+Z)">↩ 復原</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="deleteSelectedNote()" title="刪除目前選取的拍子 (Delete)">🗑 刪除</button>
-          </div>
-        </div>
 
         <!-- Octave & Accidental -->
-        <div class="grid-2" style="margin-bottom:8px;">
+        <div class="grid-2" style="margin-bottom:7px;">
           <div class="seg-group" id="octaveGroup">
             <button type="button" class="seg-btn" data-oct="-1" onclick="setOctave(-1)">低音</button>
             <button type="button" class="seg-btn active" data-oct="0" onclick="setOctave(0)">中音</button>
@@ -1935,7 +1860,7 @@
         </div>
 
         <!-- 1~7 & 0 Keypad -->
-        <div class="grid-4" style="margin-bottom:10px;">
+        <div class="grid-4" style="margin-bottom:9px;">
           <button type="button" class="keypad-btn" onclick="inputDegree(1)">1<span>Do</span></button>
           <button type="button" class="keypad-btn" onclick="inputDegree(2)">2<span>Re</span></button>
           <button type="button" class="keypad-btn" onclick="inputDegree(3)">3<span>Mi</span></button>
@@ -1948,7 +1873,7 @@
 
         <!-- Quick Guitar Chords -->
         <label class="form-label">一鍵插入吉他多音和弦（五線譜＋多音簡譜＋六線譜同步生成）</label>
-        <div class="chord-chip-grid">
+        <div class="chord-chip-grid" style="margin-bottom:9px;">
           <button type="button" class="chord-chip" onclick="insertQuickChord('C')">C</button>
           <button type="button" class="chord-chip" onclick="insertQuickChord('G')">G</button>
           <button type="button" class="chord-chip" onclick="insertQuickChord('Am')">Am</button>
@@ -1961,44 +1886,47 @@
           <button type="button" class="chord-chip" onclick="insertQuickChord('B7')">B7</button>
         </div>
 
-        <div style="margin-top:10px; display:flex; justify-content:flex-end;">
-          <button type="button" class="btn btn-danger btn-sm" onclick="clearCurrentTrack()">清空目前音軌</button>
+        <div style="display:flex; flex-wrap:wrap; gap:5px; justify-content:space-between;">
+          <button type="button" class="btn btn-dark btn-sm" onclick="undoLast()" title="復原上一步 (Ctrl+Z)">↩ 復原</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteSelectedNote()" title="刪除目前選取的拍子 (Delete)">🗑 刪除拍</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="clearCurrentTrack()">清空此軌</button>
         </div>
       </section>
     </aside>
 
     <!-- =======================================================================
-         RIGHT MAIN STAGE: TRACK INSPECTOR, VIEW TOOLBAR & SVG SCORE CANVAS
+         RIGHT MAIN STAGE: ZERO-GAP COLLAPSIBLE MIXER & SHEET MUSIC CANVAS
          ======================================================================= -->
     <main class="main-stage">
-      <div class="right-sticky-header no-print">
-        <!-- Minimalist Collapse Toggle -->
+      <div id="rightStickyHeader" class="right-sticky-header no-print">
+        <!-- Minimalist Collapse Toggle (Matches Fig.1) -->
         <div class="drawer-minimal-strip">
           <button id="drawerHandlePill" type="button" class="drawer-handle-pill" onclick="toggleRightDrawer()">
-            <span id="drawerChevron" class="drawer-chevron">▲</span>
-            <span id="drawerHandleText">收合音軌混音與顯示設定列</span>
+            <span id="drawerChevron" class="drawer-chevron">▼</span>
+            <span id="drawerHandleText">展開混音與工具列</span>
           </button>
         </div>
 
-        <div id="drawerCollapsibleBody" class="drawer-collapsible-body">
+        <div id="drawerCollapsibleBody" class="drawer-collapsible-body collapsed">
           <!-- Multi-Track Manager & Mixer -->
           <div class="gp8-track-bar">
             <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
               <div id="trackTabsHost" class="gp8-track-tabs"></div>
-              <div style="display:flex; gap:6px;">
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
                 <button type="button" class="btn btn-sky btn-sm" onclick="addNewTrack()">＋ 新增音軌</button>
-                <button type="button" class="btn btn-danger btn-sm" onclick="deleteActiveTrack()">刪除音軌</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteActiveTrack()">刪除目前音軌</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="clearAllTracks()">清空全部音軌</button>
               </div>
             </div>
 
-            <!-- Per-Track Volume Sliders -->
+            <!-- Per-Track & MP3 Backing Volume Sliders -->
             <div id="trackVolumeStrip" class="track-volume-strip"></div>
 
             <!-- Active Track Inspector (Name, Tone, Clef) -->
             <div class="gp8-track-inspector">
               <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
                 <span style="color:var(--text-secondary); font-weight:600;">音軌名稱：</span>
-                <input id="inputActiveTrackName" type="text" class="form-input" style="width:150px; padding:4px 8px;" onchange="renameActiveTrack(this.value)" />
+                <input id="inputActiveTrackName" type="text" class="form-input" style="width:155px; padding:4px 8px;" onchange="renameActiveTrack(this.value)" />
 
                 <span style="color:var(--text-secondary); font-weight:600;">音色：</span>
                 <select id="selectActiveTrackTone" class="form-select" style="width:auto; padding:4px 8px;" onchange="changeActiveTrackTone(this.value)">
@@ -2059,32 +1987,26 @@
         </div>
       </div>
 
-      <!-- Quick Operation Tip -->
-      <div class="tip-banner no-print">
-        <span>💡 操作提示：直接點擊樂譜上的<strong>簡譜數字</strong>（或綠色虛線框）可編輯單音或疊加<strong>多音簡譜和弦</strong>；點擊<strong>六線譜格數</strong>可修改指板與<strong>✕ 消音叉叉</strong>（快捷鍵 <kbd>X</kbd>）。</span>
-      </div>
-
       <!-- White Paper Sheet Music Canvas -->
       <div id="scorePrintArea" class="score-scroll-container">
         <div class="sheet-header">
           <div style="flex:1; min-width:240px;">
-            <input id="sheetTitleInput" type="text" class="sheet-title-input" value="範例樂譜" onchange="updateSongTitle(this.value)" aria-label="樂譜標題" />
+            <input id="sheetTitleInput" type="text" class="sheet-title-input" value="吉他全音階示範" onchange="updateSongTitle(this.value)" aria-label="樂譜標題" />
             <div class="sheet-meta-row">
-              <span id="metaKeyLabel">1 = C</span>
-              <span>4/4 拍</span>
+              <span id="metaKeyLabel">1 = C (C 大調)</span>
+              <span id="metaTimeLabel">4/4 拍</span>
               <span id="metaCapoLabel" class="capo-pill hidden">Capo 0</span>
               <span id="metaTrackLabel" class="track-pill-light">音軌 1</span>
               <span id="metaClefLabel" class="track-pill-light" style="background:#f3e8ff; color:#6b21a8;">𝄞 高音譜號</span>
             </div>
           </div>
           <div id="sheetStatsLabel" class="sheet-stats">
-            共 0 拍 · 0 小節
+            共 0 拍 · 16 小節
           </div>
         </div>
 
-        <div id="svgHost">
-          <svg id="scoreSvg" xmlns="http://www.w3.org/2000/svg"></svg>
-        </div>
+        <!-- Per-System SVG Host (Renders 4 measures per SVG block so A4 PDF prints cleanly from Page 1) -->
+        <div id="svgHost"></div>
       </div>
     </main>
   </div>
@@ -2116,7 +2038,7 @@
       <button type="button" class="btn btn-dark btn-sm" onclick="moveTabDrawerBeat(1)">下一拍 ▶</button>
       <button type="button" class="btn btn-emerald btn-sm" onclick="insertTabBeatAfter()">＋ 新增拍</button>
       <button type="button" class="btn btn-amber btn-sm" onclick="toggleGuitarTech('deadNote')">✕ 消音叉</button>
-      <button type="button" class="btn btn-danger btn-sm" onclick="deleteCurrentBeatFromDrawer()">🗑 刪除此拍</button>
+      <button type="button" class="btn btn-danger btn-sm" onclick="deleteSelectedNote()">🗑 刪除此拍</button>
     </div>
 
     <div id="tabDrawerTechRow" class="tab-keypad-tech-row"></div>
@@ -2187,7 +2109,7 @@
   <div id="toastContainer" class="toast-container no-print"></div>
 <script>
     /* =========================================================================
-       1. CONSTANTS: TUNINGS, KEYS, CLEFS, CHORDS & PRESETS
+       1. CONSTANTS: TUNINGS, KEYS, CLEFS, CHORDS & TECHNIQUE METADATA
        ========================================================================= */
     const TUNINGS = {
       standard:     { name: 'Standard',     openMidi: [64, 59, 55, 50, 45, 40], labels: ['E', 'B', 'G', 'D', 'A', 'E'] },
@@ -2198,14 +2120,14 @@
     };
 
     const KEY_SIGNATURES = {
-      'C':  { rootSemitone: 0,  fifths: 0,  preferFlat: false, label: '1 = C' },
-      'G':  { rootSemitone: 7,  fifths: 1,  preferFlat: false, label: '1 = G' },
-      'D':  { rootSemitone: 2,  fifths: 2,  preferFlat: false, label: '1 = D' },
-      'A':  { rootSemitone: 9,  fifths: 3,  preferFlat: false, label: '1 = A' },
-      'E':  { rootSemitone: 4,  fifths: 4,  preferFlat: false, label: '1 = E' },
-      'F':  { rootSemitone: 5,  fifths: -1, preferFlat: true,  label: '1 = F' },
-      'Bb': { rootSemitone: 10, fifths: -2, preferFlat: true,  label: '1 = B♭' },
-      'Eb': { rootSemitone: 3,  fifths: -3, preferFlat: true,  label: '1 = E♭' }
+      'C':  { rootSemitone: 0,  fifths: 0,  preferFlat: false, label: '1 = C (C 大調)' },
+      'G':  { rootSemitone: 7,  fifths: 1,  preferFlat: false, label: '1 = G (G 大調)' },
+      'D':  { rootSemitone: 2,  fifths: 2,  preferFlat: false, label: '1 = D (D 大調)' },
+      'A':  { rootSemitone: 9,  fifths: 3,  preferFlat: false, label: '1 = A (A 大調)' },
+      'E':  { rootSemitone: 4,  fifths: 4,  preferFlat: false, label: '1 = E (E 大調)' },
+      'F':  { rootSemitone: 5,  fifths: -1, preferFlat: true,  label: '1 = F (F 大調)' },
+      'Bb': { rootSemitone: 10, fifths: -2, preferFlat: true,  label: '1 = B♭ (B♭ 大調)' },
+      'Eb': { rootSemitone: 3,  fifths: -3, preferFlat: true,  label: '1 = E♭ (E♭ 大調)' }
     };
 
     const MAJOR_SCALE_OFFSETS = [0, 2, 4, 5, 7, 9, 11];
@@ -2245,26 +2167,42 @@
       { key: 'deadNote', sym: '✕',    label: '消音叉' }
     ];
 
+    const ENTRY_MODE_LABELS = {
+      append: '尾端追加',
+      insertBefore: '前方插入',
+      stack: '+疊加和弦',
+      replace: '替換'
+    };
+
     /* =========================================================================
        2. GLOBAL APPLICATION STATE
        ========================================================================= */
     const state = {
-      title: '小星星 (C大調入門)',
-      bpm: 110,
+      title: '吉他全音階示範',
+      bpm: 108,
+      defaultBpm: 108,
       keySig: 'C',
+      defaultKeySig: 'C',
       capo: 0,
       tuning: 'standard',
+      fretPref: 'open',       // 'open' (0-4), 'mid' (5-9), 'high' (9-15)
       beatsPerMeasure: 4,
       zoom: 100,
-      drawerCollapsed: false,
+      drawerCollapsed: true,  // Default collapsed like Fig.1
       tracks: [],
       activeTrackId: '',
       selectedBeatIndex: 0,
+      entryMode: 'append',    // 'append' | 'insertBefore' | 'stack' | 'replace'
       entryOctave: 0,
       entryAccidental: '',
       entryDuration: 1,
       entryDotted: false,
       entryTriplet: false,
+      // MP3 Backing Track state
+      mp3Url: null,
+      mp3Name: '',
+      mp3Volume: 0.75,
+      mp3AudioEl: null,
       // TAB Drawer state
       tabDrawerOpen: false,
       tabDrawerString: 1,
@@ -2276,7 +2214,6 @@
       jianpuAcc: '',
       // Playback state
       isPlaying: false,
-      playTimerIds: [],
       playStartCtxTime: 0,
       playStartBeatOffset: 0,
       totalSongBeats: 0,
@@ -2285,6 +2222,7 @@
 
     const undoStack = [];
     let audioCtx = null;
+    let masterCompressor = null;
 
     function uid(prefix = 'id') {
       return prefix + '_' + Math.random().toString(36).slice(2, 9);
@@ -2295,7 +2233,7 @@
         slur: false, slide: false, bend: false, vibrato: false,
         palmMute: false, letRing: false, harmonic: false,
         accent: false, staccato: false, ghost: false,
-        pick: '', deadNote: false
+        pick: '', deadNote: false, bendLabel: ''
       };
     }
 
@@ -2305,6 +2243,8 @@
         keySig: state.keySig,
         capo: state.capo,
         tuning: state.tuning,
+        fretPref: state.fretPref,
+        beatsPerMeasure: state.beatsPerMeasure,
         tracks: state.tracks,
         activeTrackId: state.activeTrackId,
         selectedBeatIndex: state.selectedBeatIndex
@@ -2313,7 +2253,7 @@
 
     function pushUndo() {
       undoStack.push(cloneStateForUndo());
-      if (undoStack.length > 35) undoStack.shift();
+      if (undoStack.length > 40) undoStack.shift();
     }
 
     function undoLast() {
@@ -2326,6 +2266,8 @@
       state.keySig = snap.keySig;
       state.capo = snap.capo;
       state.tuning = snap.tuning;
+      state.fretPref = snap.fretPref || 'open';
+      state.beatsPerMeasure = snap.beatsPerMeasure || 4;
       state.tracks = snap.tracks;
       state.activeTrackId = snap.activeTrackId;
       state.selectedBeatIndex = snap.selectedBeatIndex;
@@ -2346,7 +2288,7 @@
     }
 
     /* =========================================================================
-       3. PITCH, JIANPU, STAFF CLEF & GUITAR TAB CONVERSION ENGINE
+       3. PITCH, JIANPU, STAFF CLEF & FINGERING POSITION ALGORITHM
        ========================================================================= */
     function getOpenStringsMidi() {
       const t = TUNINGS[state.tuning] || TUNINGS.standard;
@@ -2358,12 +2300,18 @@
       let best = null;
       let bestScore = Infinity;
 
+      const prefRange = state.fretPref === 'mid'
+        ? [5, 9]
+        : (state.fretPref === 'high' ? [9, 15] : [0, 4]);
+
       for (let s = 1; s <= 6; s++) {
         if (usedStrings.has(s)) continue;
         const fret = midi - opens[s - 1];
         if (fret >= 0 && fret <= 22) {
-          // Prefer lower frets (0..12) and natural strings
-          const score = fret + (fret > 12 ? 15 : 0) + Math.abs(s - 3) * 0.4;
+          let distPenalty = 0;
+          if (fret < prefRange[0]) distPenalty = (prefRange[0] - fret) * 2.5;
+          else if (fret > prefRange[1]) distPenalty = (fret - prefRange[1]) * 2.2;
+          const score = distPenalty + fret * 0.25 + Math.abs(s - 3) * 0.3;
           if (score < bestScore) {
             bestScore = score;
             best = { string: s, fret };
@@ -2372,10 +2320,10 @@
       }
       if (best) return best;
 
-      // Fallback: clamp to nearest valid string
       for (let s = 1; s <= 6; s++) {
-        const fret = Math.max(0, Math.min(24, midi - opens[s - 1]));
-        if (!usedStrings.has(s)) return { string: s, fret };
+        if (!usedStrings.has(s)) {
+          return { string: s, fret: Math.max(0, Math.min(24, midi - opens[s - 1])) };
+        }
       }
       return { string: 1, fret: Math.max(0, Math.min(24, midi - opens[0])) };
     }
@@ -2423,7 +2371,7 @@
     function midiToStaffPosition(midi, clefId = 'treble') {
       const clef = CLEF_DEFS[clefId] || CLEF_DEFS.treble;
       const keyInfo = KEY_SIGNATURES[state.keySig] || KEY_SIGNATURES.C;
-      const oct = Math.floor(midi / 12) - 1; // MIDI 60 => C4 (oct = 4)
+      const oct = Math.floor(midi / 12) - 1;
       const pc = ((midi % 12) + 12) % 12;
 
       const sharpSteps = [
@@ -2451,8 +2399,7 @@
         halfSpacesFromTop,
         accidental: info.acc,
         diatonicStep,
-        octave: oct,
-        stepName: ['C', 'D', 'E', 'F', 'G', 'A', 'B'][info.step]
+        octave: oct
       };
     }
 
@@ -2471,121 +2418,290 @@
     }
 
     /* =========================================================================
-       4. PRESET SONGS & MIDI FILE IMPORT / EXPORT
+       4. FOUR FULL 16-MEASURE PRESET ARRANGEMENTS (RESTORED FROM FIG.1)
        ========================================================================= */
     function loadPreset(presetKey) {
       stopPlayback();
       pushUndo();
+      state.beatsPerMeasure = 4;
 
-      if (presetKey === 'twinkle') {
-        state.title = '小星星 (C大調入門)';
+      if (presetKey === 'scale16') {
+        state.title = '吉他全音階示範 (16小節完整技巧編曲)';
         state.keySig = 'C';
         state.bpm = 108;
+        state.defaultBpm = 108;
+        state.defaultKeySig = 'C';
         state.capo = 0;
-        const seq = [1,1,5,5,6,6,5, 4,4,3,3,2,2,1];
-        const durs = [1,1,1,1,1,1,2, 1,1,1,1,1,1,2];
-        const chords = ['C','','G','','Am','','C', 'F','','C','','G','','C'];
-        const beats = seq.map((deg, idx) => {
-          const midi = degreeToMidi(deg, 0, '');
+
+        // 16 measures (64 beats total) showcasing scale runs, H/P, 1/2 & Full bends, vibrato, slides
+        const patterns = [
+          // M1-M4: Ascending C Major Scale (16 eighth notes = 8 beats, plus 8 quarter notes = 8 beats)
+          ...[1,2,3,4,5,6,7,1, 2,3,4,5,6,7,1,2].map((d, i) => ({
+            deg: d, oct: i >= 7 ? (i >= 14 ? 2 : 1) : 0, dur: 0.5, tech: i % 4 === 1 ? { slur: true } : {}
+          })),
+          ...[1,7,6,5, 4,3,2,1].map((d, i) => ({
+            deg: d, oct: i < 1 ? 2 : 1, dur: 1, tech: i === 7 ? { vibrato: true } : {}
+          })),
+          // M5-M8 (Matches Fig.1 measures 5-8!)
+          { deg: 1, oct: 0, dur: 0.5 }, { deg: 3, oct: 0, dur: 0.5 },
+          { deg: 2, oct: 0, dur: 0.5 }, { deg: 4, oct: 0, dur: 0.5, tech: { slur: true } },
+          { deg: 3, oct: 0, dur: 0.5 }, { deg: 5, oct: 0, dur: 0.5 },
+          { deg: 4, oct: 0, dur: 0.5 }, { deg: 6, oct: 0, dur: 0.5 },
+
+          { deg: 5, oct: 0, dur: 1, tech: { bend: true, bendLabel: '1/2' } },
+          { deg: 6, oct: 0, dur: 1 },
+          { deg: 7, oct: 0, dur: 2, tech: { vibrato: true } },
+
+          { deg: 1, oct: 1, dur: 0.5 }, { deg: 6, oct: 0, dur: 0.5 },
+          { deg: 7, oct: 0, dur: 0.5, tech: { slur: true } }, { deg: 5, oct: 0, dur: 0.5 },
+          { deg: 6, oct: 0, dur: 0.5 }, { deg: 4, oct: 0, dur: 0.5 },
+          { deg: 5, oct: 0, dur: 0.5 }, { deg: 3, oct: 0, dur: 0.5 },
+
+          { deg: 4, oct: 0, dur: 1 },
+          { deg: 2, oct: 0, dur: 1, tech: { slide: true } },
+          { deg: 3, oct: 0, dur: 2, tech: { vibrato: true } },
+
+          // M9-M12 (Matches Fig.1 measures 9-12!)
+          { deg: 5, oct: 0, dur: 1, tech: { slide: true } },
+          { deg: 1, oct: 1, dur: 1 },
+          { deg: 2, oct: 1, dur: 1, tech: { bend: true, bendLabel: 'Full' } },
+          { deg: 1, oct: 1, dur: 1 },
+
+          { deg: 3, oct: 1, dur: 2, tech: { vibrato: true } },
+          { deg: 2, oct: 1, dur: 1 },
+          { deg: 1, oct: 1, dur: 1, tech: { slur: true } },
+
+          { deg: 6, oct: 0, dur: 0.5 }, { deg: 1, oct: 1, dur: 0.5 },
+          { deg: 2, oct: 1, dur: 0.5 }, { deg: 3, oct: 1, dur: 0.5, tech: { slur: true } },
+          { deg: 5, oct: 1, dur: 1 },
+          { deg: 3, oct: 1, dur: 1 },
+
+          { deg: 2, oct: 1, dur: 1, tech: { bend: true, bendLabel: '1/2' } },
+          { deg: 1, oct: 1, dur: 1 },
+          { deg: 5, oct: 0, dur: 2, tech: { vibrato: true } },
+
+          // M13-M16: Grand Arpeggio & Harmonic Finale
+          { deg: 1, oct: 0, dur: 0.5 }, { deg: 3, oct: 0, dur: 0.5 }, { deg: 5, oct: 0, dur: 0.5 }, { deg: 1, oct: 1, dur: 0.5 },
+          { deg: 3, oct: 1, dur: 0.5 }, { deg: 5, oct: 1, dur: 0.5 }, { deg: 3, oct: 1, dur: 0.5 }, { deg: 1, oct: 1, dur: 0.5 },
+
+          { deg: 6, oct: 0, dur: 0.5 }, { deg: 1, oct: 1, dur: 0.5 }, { deg: 3, oct: 1, dur: 0.5 }, { deg: 6, oct: 1, dur: 0.5 },
+          { deg: 5, oct: 1, dur: 1, tech: { slide: true } }, { deg: 3, oct: 1, dur: 1 },
+
+          { deg: 4, oct: 0, dur: 1 }, { deg: 5, oct: 0, dur: 1 }, { deg: 7, oct: 0, dur: 1 }, { deg: 2, oct: 1, dur: 1 },
+          { deg: 1, oct: 1, dur: 4, tech: { vibrato: true, letRing: true } }
+        ];
+
+        const beats = patterns.map(p => {
+          const midi = degreeToMidi(p.deg, p.oct, '');
           const sf = assignStringFretForMidi(midi);
-          return makeBeatFromNotes([{ midi, ...sf }], durs[idx], { chordName: chords[idx] });
+          return makeBeatFromNotes([{ midi, ...sf }], p.dur, { tech: p.tech || {} });
         });
+
         state.tracks = [{
-          id: uid('trk'), name: '主旋律吉他', tone: 'acoustic', clef: 'treble',
+          id: uid('trk'), name: '主奏木吉他 (全音階技巧)', tone: 'acoustic', clef: 'treble',
           volume: 0.9, muted: false, solo: false, beats
         }];
-      } else if (presetKey === 'canon') {
-        state.title = '卡農 Canon in D (多音簡譜與分解和弦)';
+
+      } else if (presetKey === 'twinkle16') {
+        state.title = '《小星星》雙軌伴奏 (16小節完整版)';
+        state.keySig = 'C';
+        state.bpm = 108;
+        state.defaultBpm = 108;
+        state.defaultKeySig = 'C';
+        state.capo = 0;
+
+        // Full 48-note melody (16 measures in 4/4)
+        const melodyDegs = [
+          1,1,5,5, 6,6,5,  4,4,3,3, 2,2,1,
+          5,5,4,4, 3,3,2,  5,5,4,4, 3,3,2,
+          1,1,5,5, 6,6,5,  4,4,3,3, 2,2,1,
+          1,3,5,1, 5,3,1
+        ];
+        const melodyOcts = [
+          0,0,0,0, 0,0,0,  0,0,0,0, 0,0,0,
+          0,0,0,0, 0,0,0,  0,0,0,0, 0,0,0,
+          0,0,0,0, 0,0,0,  0,0,0,0, 0,0,0,
+          0,0,0,1, 0,0,0
+        ];
+        const melodyDurs = [
+          1,1,1,1, 1,1,2,  1,1,1,1, 1,1,2,
+          1,1,1,1, 1,1,2,  1,1,1,1, 1,1,2,
+          1,1,1,1, 1,1,2,  1,1,1,1, 1,1,2,
+          1,1,1,1, 1,1,2
+        ];
+        const chords = [
+          'C','','G','', 'Am','','C', 'F','','C','', 'G','','C',
+          'C','','F','', 'C','','G',  'C','','F','', 'C','','G',
+          'C','','G','', 'Am','','C', 'F','','C','', 'G','','C',
+          'C','','G','', 'F','G','C'
+        ];
+
+        const leadBeats = melodyDegs.map((deg, i) => {
+          const midi = degreeToMidi(deg, melodyOcts[i], '');
+          const sf = assignStringFretForMidi(midi);
+          return makeBeatFromNotes([{ midi, ...sf }], melodyDurs[i], { chordName: chords[i] || '' });
+        });
+
+        // Track 2: 16-measure Arpeggio Accompaniment
+        const arpProg = [
+          [1,5,1,5], [5,2,5,2], [6,3,6,3], [1,5,1,5],
+          [4,1,4,1], [1,5,1,5], [5,2,5,2], [1,5,1,5],
+          [1,5,1,5], [4,1,4,1], [1,5,1,5], [5,2,5,2],
+          [1,5,1,5], [4,1,4,1], [5,2,5,2], [1,3,5,1]
+        ];
+        const accBeats = [];
+        arpProg.forEach((bar, bIdx) => {
+          bar.forEach((deg, nIdx) => {
+            const oct = (nIdx === 2 || (bIdx === 15 && nIdx === 3)) ? 0 : -1;
+            const midi = degreeToMidi(deg, oct, '');
+            const sf = assignStringFretForMidi(midi);
+            accBeats.push(makeBeatFromNotes([{ midi, ...sf }], 1, { tech: { letRing: true } }));
+          });
+        });
+
+        state.tracks = [
+          { id: uid('trk'), name: '主旋律吉他', tone: 'acoustic', clef: 'treble', volume: 0.9, muted: false, solo: false, beats: leadBeats },
+          { id: uid('trk'), name: '分解和弦伴奏', tone: 'clean', clef: 'treble', volume: 0.72, muted: false, solo: false, beats: accBeats }
+        ];
+
+      } else if (presetKey === 'canon16') {
+        state.title = '《卡農旋律》D大調 (16小節雙音簡譜完整版)';
         state.keySig = 'D';
         state.bpm = 92;
+        state.defaultBpm = 92;
+        state.defaultKeySig = 'D';
         state.capo = 0;
-        const melodyDeg = [3, 2, 1, 7, 6, 5, 6, 7];
-        const melodyOct = [1, 1, 1, 0, 0, 0, 0, 0];
-        const bassDeg   = [1, 5, 6, 3, 4, 1, 4, 5];
-        const chords    = ['D', 'A', 'Bm', 'F#m', 'G', 'D', 'G', 'A'];
-        const beats = melodyDeg.map((mDeg, idx) => {
-          const highMidi = degreeToMidi(mDeg, melodyOct[idx], '');
-          const lowMidi = degreeToMidi(bassDeg[idx], -1, '');
+
+        // 16 measures of Canon in D with polyphonic Jianpu (melody + bass)
+        const bars = [
+          // M1-M4: Half-note polyphonic chords
+          [{ m: [3,1], b: [1,-1], d: 2, c: 'D' },   { m: [2,1], b: [5,-1], d: 2, c: 'A' }],
+          [{ m: [1,1], b: [6,-1], d: 2, c: 'Bm' },  { m: [7,0], b: [3,-1], d: 2, c: 'F#m' }],
+          [{ m: [6,0], b: [4,-1], d: 2, c: 'G' },   { m: [5,0], b: [1,-1], d: 2, c: 'D' }],
+          [{ m: [6,0], b: [4,-1], d: 2, c: 'G' },   { m: [7,0], b: [5,-1], d: 2, c: 'A' }],
+          // M5-M8: Quarter-note polyphonic variation
+          [{ m: [3,1], b: [1,-1], d: 1, c: 'D' }, { m: [5,1], b: null, d: 1 }, { m: [2,1], b: [5,-1], d: 1, c: 'A' }, { m: [7,0], b: null, d: 1 }],
+          [{ m: [1,1], b: [6,-1], d: 1, c: 'Bm' }, { m: [3,1], b: null, d: 1 }, { m: [7,0], b: [3,-1], d: 1, c: 'F#m' }, { m: [5,0], b: null, d: 1 }],
+          [{ m: [6,0], b: [4,-1], d: 1, c: 'G' }, { m: [1,1], b: null, d: 1 }, { m: [5,0], b: [1,-1], d: 1, c: 'D' }, { m: [3,0], b: null, d: 1 }],
+          [{ m: [6,0], b: [4,-1], d: 1, c: 'G' }, { m: [4,1], b: null, d: 1 }, { m: [7,0], b: [5,-1], d: 1, c: 'A' }, { m: [2,1], b: null, d: 1 }],
+          // M9-M12: Eighth-note flowing melody
+          ...[3,2,1,2, 7,5,1,2].map((deg, i) => ({ m: [deg, i < 4 ? 1 : 0], b: i === 0 ? [1,-1] : (i === 4 ? [5,-1] : null), d: 0.5, c: i === 0 ? 'D' : (i === 4 ? 'A' : '') })),
+          ...[1,7,6,7, 5,3,5,6].map((deg, i) => ({ m: [deg, i === 0 ? 1 : 0], b: i === 0 ? [6,-1] : (i === 4 ? [3,-1] : null), d: 0.5, c: i === 0 ? 'Bm' : (i === 4 ? 'F#m' : '') })),
+          ...[4,6,5,4, 3,2,3,1].map((deg, i) => ({ m: [deg, 0], b: i === 0 ? [4,-1] : (i === 4 ? [1,-1] : null), d: 0.5, c: i === 0 ? 'G' : (i === 4 ? 'D' : '') })),
+          ...[4,6,7,1, 2,7,1,2].map((deg, i) => ({ m: [deg, i >= 3 && i !== 5 ? 1 : 0], b: i === 0 ? [4,-1] : (i === 4 ? [5,-1] : null), d: 0.5, c: i === 0 ? 'G' : (i === 4 ? 'A' : '') })),
+          // M13-M16: Grand Polyphonic Recapitulation
+          [{ m: [3,1], b: [1,-1], d: 2, c: 'D' },   { m: [2,1], b: [5,-1], d: 2, c: 'A' }],
+          [{ m: [1,1], b: [6,-1], d: 2, c: 'Bm' },  { m: [7,0], b: [3,-1], d: 2, c: 'F#m' }],
+          [{ m: [6,0], b: [4,-1], d: 2, c: 'G' },   { m: [7,0], b: [5,-1], d: 2, c: 'A' }],
+          [{ m: [1,1], b: [1,-1], d: 4, c: 'D' }]
+        ];
+
+        const flatEvents = bars.flat();
+        const beats = flatEvents.map(ev => {
           const used = new Set();
-          const sfLow = assignStringFretForMidi(lowMidi, used);
-          used.add(sfLow.string);
-          const sfHigh = assignStringFretForMidi(highMidi, used);
-          return makeBeatFromNotes(
-            [{ midi: lowMidi, ...sfLow }, { midi: highMidi, ...sfHigh }],
-            2,
-            { chordName: chords[idx], tech: { letRing: true } }
-          );
+          const notes = [];
+          if (ev.b) {
+            const bMidi = degreeToMidi(ev.b[0], ev.b[1], '');
+            const sfB = assignStringFretForMidi(bMidi, used);
+            used.add(sfB.string);
+            notes.push({ midi: bMidi, ...sfB });
+          }
+          if (ev.m) {
+            const mMidi = degreeToMidi(ev.m[0], ev.m[1], '');
+            const sfM = assignStringFretForMidi(mMidi, used);
+            used.add(sfM.string);
+            notes.push({ midi: mMidi, ...sfM });
+          }
+          return makeBeatFromNotes(notes, ev.d, { chordName: ev.c || '', tech: { letRing: true } });
         });
+
         state.tracks = [{
-          id: uid('trk'), name: 'Fingerstyle 雙音編曲', tone: 'acoustic', clef: 'treble',
+          id: uid('trk'), name: 'Fingerstyle 雙音簡譜編曲', tone: 'acoustic', clef: 'treble',
           volume: 0.9, muted: false, solo: false, beats
         }];
-      } else if (presetKey === 'silhouette') {
-        state.title = 'シルエット Silhouette (日搖雙音與消音叉)';
+
+      } else if (presetKey === 'jpop16') {
+        state.title = '《J-Pop 強力五度和弦》16小節雙軌搖滾 (含消音叉叉 ✕)';
         state.keySig = 'D';
-        state.bpm = 180;
+        state.bpm = 168;
+        state.defaultBpm = 168;
+        state.defaultKeySig = 'D';
         state.capo = 0;
-        const pattern = [
-          { degs: [3, 6], octs: [0, 0], dur: 0.5, dead: false, chord: 'Bm', pm: false },
-          { degs: [3],    octs: [0],    dur: 0.5, dead: true,  chord: '',   pm: false },
-          { degs: [3, 6], octs: [0, 0], dur: 0.5, dead: false, chord: '',   pm: false },
-          { degs: [5, 1], octs: [0, 1], dur: 0.5, dead: false, chord: 'G',  pm: false },
-          { degs: [5],    octs: [0],    dur: 0.5, dead: true,  chord: '',   pm: false },
-          { degs: [5, 1], octs: [0, 1], dur: 0.5, dead: false, chord: '',   pm: false },
-          { degs: [1, 5], octs: [0, 0], dur: 0.5, dead: false, chord: 'D',  pm: true  },
-          { degs: [2, 6], octs: [0, 0], dur: 0.5, dead: false, chord: 'A',  pm: false }
+
+        // 4-bar J-Rock power-chord + dead-note ('X') groove repeated 4 times = 16 measures
+        const fourBarRiff = [
+          // Bar 1: Bm5 with percussive deadNote 'X'
+          { degs: [6, 3], octs: [-1, 0], dur: 0.5, chord: 'Bm5', tech: { accent: true } },
+          { degs: [6, 3], octs: [-1, 0], dur: 0.5, chord: '',    tech: { deadNote: true } },
+          { degs: [6, 3], octs: [-1, 0], dur: 0.5, chord: '',    tech: {} },
+          { degs: [6, 3], octs: [-1, 0], dur: 0.5, chord: '',    tech: { deadNote: true } },
+          { degs: [6, 3], octs: [-1, 0], dur: 0.5, chord: '',    tech: { palmMute: true } },
+          { degs: [6, 3], octs: [-1, 0], dur: 0.5, chord: '',    tech: { palmMute: true } },
+          { degs: [6, 3], octs: [-1, 0], dur: 1,   chord: '',    tech: { slide: true } },
+          // Bar 2: G5
+          { degs: [4, 1], octs: [-1, 0], dur: 0.5, chord: 'G5',  tech: { accent: true } },
+          { degs: [4, 1], octs: [-1, 0], dur: 0.5, chord: '',    tech: { deadNote: true } },
+          { degs: [4, 1], octs: [-1, 0], dur: 0.5, chord: '',    tech: {} },
+          { degs: [4, 1], octs: [-1, 0], dur: 0.5, chord: '',    tech: { deadNote: true } },
+          { degs: [4, 1], octs: [-1, 0], dur: 1,   chord: '',    tech: {} },
+          { degs: [4, 1], octs: [-1, 0], dur: 1,   chord: '',    tech: {} },
+          // Bar 3: D5
+          { degs: [1, 5], octs: [0, 0],  dur: 0.5, chord: 'D5',  tech: { accent: true } },
+          { degs: [1, 5], octs: [0, 0],  dur: 0.5, chord: '',    tech: { deadNote: true } },
+          { degs: [1, 5], octs: [0, 0],  dur: 0.5, chord: '',    tech: { palmMute: true } },
+          { degs: [1, 5], octs: [0, 0],  dur: 0.5, chord: '',    tech: { palmMute: true } },
+          { degs: [1, 5], octs: [0, 0],  dur: 1,   chord: '',    tech: {} },
+          { degs: [1, 5], octs: [0, 0],  dur: 1,   chord: '',    tech: {} },
+          // Bar 4: A5
+          { degs: [5, 2], octs: [-1, 0], dur: 0.5, chord: 'A5',  tech: { accent: true } },
+          { degs: [5, 2], octs: [-1, 0], dur: 0.5, chord: '',    tech: { deadNote: true } },
+          { degs: [5, 2], octs: [-1, 0], dur: 0.5, chord: '',    tech: {} },
+          { degs: [5, 2], octs: [-1, 0], dur: 0.5, chord: '',    tech: { deadNote: true } },
+          { degs: [5, 2], octs: [-1, 0], dur: 2,   chord: '',    tech: { vibrato: true } }
         ];
-        const beats = pattern.map(item => {
+
+        const fullRiff = [...fourBarRiff, ...fourBarRiff, ...fourBarRiff, ...fourBarRiff];
+        const guitarBeats = fullRiff.map(item => {
           const used = new Set();
-          const notes = item.degs.map((d, i) => {
-            const midi = degreeToMidi(d, item.octs[i], '');
+          const notes = item.degs.map((d, idx) => {
+            const midi = degreeToMidi(d, item.octs[idx], '');
             const sf = assignStringFretForMidi(midi, used);
             used.add(sf.string);
             return { midi, ...sf };
           });
-          return makeBeatFromNotes(notes, item.dur, {
-            chordName: item.chord,
-            tech: { deadNote: item.dead, palmMute: item.pm }
-          });
+          return makeBeatFromNotes(notes, item.dur, { chordName: item.chord, tech: item.tech });
         });
-        const bassBeats = [6, 6, 4, 4, 1, 1, 5, 5].map(d => {
-          const midi = degreeToMidi(d, -2, '');
-          return makeBeatFromNotes([{ midi, string: 5, fret: Math.max(0, midi - 45) }], 0.5);
+
+        // Track 2: 16-measure Bassline (Bass Clef)
+        const bassBarRoots = [6,4,1,5, 6,4,1,5, 6,4,1,5, 6,4,1,5];
+        const bassBeats = [];
+        bassBarRoots.forEach(root => {
+          for (let q = 0; q < 4; q++) {
+            const midi = degreeToMidi(root, -2, '');
+            const fret = Math.max(0, midi - 40);
+            bassBeats.push(makeBeatFromNotes([{ midi, string: 6, fret }], 1));
+          }
         });
+
         state.tracks = [
-          { id: uid('trk'), name: 'Lead Guitar (消音叉節奏)', tone: 'overdrive', clef: 'treble', volume: 0.9, muted: false, solo: false, beats },
-          { id: uid('trk'), name: 'Bass (低音譜號)', tone: 'bass', clef: 'bass', volume: 0.85, muted: false, solo: false, beats: bassBeats }
+          { id: uid('trk'), name: 'Overdrive 強力五度吉他', tone: 'overdrive', clef: 'treble', volume: 0.88, muted: false, solo: false, beats: guitarBeats },
+          { id: uid('trk'), name: 'Bass 貝斯 (低音譜號)', tone: 'bass', clef: 'bass', volume: 0.85, muted: false, solo: false, beats: bassBeats }
         ];
-      } else if (presetKey === 'skycity') {
-        state.title = '天空之城 伴隨著你 (雙軌合奏)';
-        state.keySig = 'C';
-        state.bpm = 96;
-        state.capo = 0;
-        const mDegs = [6, 7, 1, 7, 1, 3, 7, 0, 3, 6, 5, 6, 1, 5];
-        const mOcts = [0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0];
-        const mDurs = [0.5, 0.5, 1.5, 0.5, 1, 1, 2, 1, 1, 1.5, 0.5, 1, 1, 2];
-        const beats = mDegs.map((deg, i) => {
-          if (deg === 0) return makeBeatFromNotes([], mDurs[i]);
-          const midi = degreeToMidi(deg, mOcts[i], '');
-          const sf = assignStringFretForMidi(midi);
-          return makeBeatFromNotes([{ midi, ...sf }], mDurs[i]);
-        });
-        state.tracks = [{
-          id: uid('trk'), name: '主旋律吉他', tone: 'clean', clef: 'treble',
-          volume: 0.9, muted: false, solo: false, beats
-        }];
       }
 
       state.activeTrackId = state.tracks[0].id;
       state.selectedBeatIndex = 0;
       syncAllControlsFromState();
       renderScore();
-      showToast(`已載入範例：${state.title}`, 'success');
+      showToast(`已載入 16 小節完整示範曲：${state.title}`, 'success');
     }
 
-    async function handleMidiUpload(event, appendMode = false) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
+    /* =========================================================================
+       5. NON-DESTRUCTIVE MIDI IMPORT (PRESERVES EXISTING TRACKS) & MP3 BACKING
+       ========================================================================= */
+    async function handleMidiUpload(event, importMode = 'newTracks') {
+      const files = event.target.files ? Array.from(event.target.files) : [];
+      if (!files.length) return;
       event.target.value = '';
 
       if (typeof Midi === 'undefined') {
@@ -2593,105 +2709,148 @@
         return;
       }
 
-      try {
-        const buffer = await file.arrayBuffer();
-        const midiData = new Midi(buffer);
-        stopPlayback();
-        pushUndo();
+      stopPlayback();
+      pushUndo();
 
-        const detectedBpm = midiData.header.tempos && midiData.header.tempos.length
-          ? Math.round(midiData.header.tempos[0].bpm)
-          : state.bpm;
+      let totalImportedTracks = 0;
+      let lastFileName = '';
 
-        const parsedTracks = [];
-        midiData.tracks.forEach((tr, idx) => {
-          if (!tr.notes || tr.notes.length === 0) return;
+      for (const file of files) {
+        try {
+          const buffer = await file.arrayBuffer();
+          const midiData = new Midi(buffer);
+          lastFileName = file.name;
 
-          // Group notes with nearly identical start times into polyphonic beats
-          const sortedNotes = [...tr.notes].sort((a, b) => a.ticks - b.ticks);
+          const detectedBpm = midiData.header.tempos && midiData.header.tempos.length
+            ? Math.round(midiData.header.tempos[0].bpm)
+            : state.bpm;
+
           const ppq = midiData.header.ppq || 480;
           const thresholdTicks = Math.max(12, Math.round(ppq * 0.08));
+          const parsedTracks = [];
 
-          const groups = [];
-          sortedNotes.forEach(n => {
-            const last = groups[groups.length - 1];
-            if (last && Math.abs(n.ticks - last.ticks) <= thresholdTicks) {
-              last.notes.push(n);
-            } else {
-              groups.push({ ticks: n.ticks, notes: [n] });
-            }
-          });
+          midiData.tracks.forEach((tr, idx) => {
+            if (!tr.notes || tr.notes.length === 0) return;
 
-          const beats = [];
-          let cursorTick = 0;
-          groups.forEach((grp, gIdx) => {
-            const gapBeats = (grp.ticks - cursorTick) / ppq;
-            if (gapBeats >= 0.24) {
-              const restDur = quantizeDuration(gapBeats);
-              beats.push(makeBeatFromNotes([], restDur));
-            }
-            const nextTicks = gIdx + 1 < groups.length
-              ? groups[gIdx + 1].ticks
-              : grp.ticks + grp.notes[0].durationTicks;
-            const rawBeats = Math.max(0.25, (nextTicks - grp.ticks) / ppq);
-            const dur = quantizeDuration(rawBeats);
-
-            const usedStrings = new Set();
-            const uniqueMidi = [...new Set(grp.notes.map(x => x.midi))].slice(0, 6);
-            const noteObjs = uniqueMidi.map(m => {
-              const sf = assignStringFretForMidi(m, usedStrings);
-              usedStrings.add(sf.string);
-              return { midi: m, ...sf };
+            const sortedNotes = [...tr.notes].sort((a, b) => a.ticks - b.ticks);
+            const groups = [];
+            sortedNotes.forEach(n => {
+              const last = groups[groups.length - 1];
+              if (last && Math.abs(n.ticks - last.ticks) <= thresholdTicks) {
+                last.notes.push(n);
+              } else {
+                groups.push({ ticks: n.ticks, notes: [n] });
+              }
             });
 
-            beats.push(makeBeatFromNotes(noteObjs, dur));
-            cursorTick = grp.ticks + Math.round(dur * ppq);
+            const beats = [];
+            let cursorTick = 0;
+            groups.forEach((grp, gIdx) => {
+              const gapBeats = (grp.ticks - cursorTick) / ppq;
+              if (gapBeats >= 0.24) {
+                beats.push(makeBeatFromNotes([], quantizeDuration(gapBeats)));
+              }
+              const nextTicks = gIdx + 1 < groups.length
+                ? groups[gIdx + 1].ticks
+                : grp.ticks + grp.notes[0].durationTicks;
+              const rawBeats = Math.max(0.25, (nextTicks - grp.ticks) / ppq);
+              const dur = quantizeDuration(rawBeats);
+
+              const usedStrings = new Set();
+              const uniqueMidi = [...new Set(grp.notes.map(x => x.midi))].slice(0, 6);
+              const noteObjs = uniqueMidi.map(m => {
+                const sf = assignStringFretForMidi(m, usedStrings);
+                usedStrings.add(sf.string);
+                return { midi: m, ...sf };
+              });
+
+              beats.push(makeBeatFromNotes(noteObjs, dur));
+              cursorTick = grp.ticks + Math.round(dur * ppq);
+            });
+
+            const avgMidi = sortedNotes.reduce((acc, x) => acc + x.midi, 0) / sortedNotes.length;
+            const isDrum = tr.channel === 9 || (tr.instrument && tr.instrument.percussion);
+            const isBass = !isDrum && (avgMidi < 50 || /bass/i.test(tr.name || ''));
+            const baseLabel = tr.name ? tr.name.trim().slice(0, 20) : `軌 ${idx + 1}`;
+            const filePrefix = file.name.replace(/\.(mid|midi)$/i, '').slice(0, 12);
+
+            parsedTracks.push({
+              id: uid('trk'),
+              name: `${filePrefix}·${baseLabel}`,
+              tone: isDrum ? 'drums' : (isBass ? 'bass' : 'clean'),
+              clef: isDrum ? 'percussion' : (isBass ? 'bass' : 'treble'),
+              volume: 0.85,
+              muted: false,
+              solo: false,
+              beats: beats.length ? beats : [makeBeatFromNotes([], 1)]
+            });
           });
 
-          // Detect Bass or Drums automatically
-          const avgMidi = sortedNotes.reduce((acc, x) => acc + x.midi, 0) / sortedNotes.length;
-          const isDrum = tr.channel === 9 || (tr.instrument && tr.instrument.percussion);
-          const isBass = !isDrum && (avgMidi < 50 || /bass/i.test(tr.name || ''));
+          if (!parsedTracks.length) {
+            showToast(`「${file.name}」內沒有有效音符資料`, 'error');
+            continue;
+          }
 
-          parsedTracks.push({
-            id: uid('trk'),
-            name: tr.name ? tr.name.slice(0, 22) : `音軌 ${idx + 1}`,
-            tone: isDrum ? 'drums' : (isBass ? 'bass' : 'clean'),
-            clef: isDrum ? 'percussion' : (isBass ? 'bass' : 'treble'),
-            volume: 0.85,
-            muted: false,
-            solo: false,
-            beats: beats.length ? beats : [makeBeatFromNotes([], 1)]
-          });
-        });
+          if (importMode === 'appendTail' && state.tracks.length) {
+            // Append imported notes to the end of existing tracks without deleting anything
+            parsedTracks.forEach((pt, i) => {
+              const target = state.tracks[i] || state.tracks[0];
+              target.beats.push(...pt.beats);
+            });
+          } else {
+            // Add as new independent tracks AFTER existing tracks (NEVER deletes old tracks!)
+            state.tracks.push(...parsedTracks);
+            state.activeTrackId = parsedTracks[0].id;
+            state.selectedBeatIndex = 0;
+          }
 
-        if (!parsedTracks.length) {
-          showToast('此 MIDI 檔案內沒有有效音符資料', 'error');
-          return;
-        }
-
-        if (appendMode && state.tracks.length) {
-          parsedTracks.forEach((pt, i) => {
-            const target = state.tracks[i] || state.tracks[0];
-            target.beats.push(...pt.beats);
-          });
-          showToast(`已將 ${file.name} 接續合併至曲尾`, 'success');
-        } else {
-          state.title = file.name.replace(/\.(mid|midi)$/i, '');
           state.bpm = Math.max(40, Math.min(240, detectedBpm));
-          state.tracks = parsedTracks;
-          state.activeTrackId = parsedTracks[0].id;
-          state.selectedBeatIndex = 0;
-          showToast(`成功匯入 ${file.name}（共 ${parsedTracks.length} 軌）`, 'success');
+          totalImportedTracks += parsedTracks.length;
+        } catch (err) {
+          console.error(err);
+          showToast(`解析「${file.name}」失敗，請確認 MIDI 格式`, 'error');
         }
+      }
 
-        document.getElementById('midiFileStatus').textContent = `已載入：${file.name} (${parsedTracks.length} 軌 · ${state.bpm} BPM)`;
+      if (totalImportedTracks > 0) {
+        const msg = importMode === 'appendTail'
+          ? `已將 ${lastFileName} 接續合併至目前音軌尾端（保留所有舊資料）`
+          : `已新增 ${totalImportedTracks} 條 MIDI 音軌（完整保留原有 ${state.tracks.length - totalImportedTracks} 條舊音軌）`;
+        document.getElementById('midiFileStatus').textContent = `最近匯入：${lastFileName} · 目前共 ${state.tracks.length} 條音軌`;
         syncAllControlsFromState();
         renderScore();
-      } catch (err) {
-        console.error(err);
-        showToast('MIDI 解析失敗，請確認檔案格式是否正確', 'error');
+        showToast(msg, 'success');
       }
+    }
+
+    function handleMp3BackingUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      event.target.value = '';
+
+      if (state.mp3Url) {
+        URL.revokeObjectURL(state.mp3Url);
+      }
+      state.mp3Url = URL.createObjectURL(file);
+      state.mp3Name = file.name.replace(/\.[^/.]+$/, '').slice(0, 18);
+
+      if (!state.mp3AudioEl) {
+        state.mp3AudioEl = new Audio();
+      }
+      state.mp3AudioEl.src = state.mp3Url;
+      state.mp3AudioEl.volume = state.mp3Volume;
+
+      syncAllControlsFromState();
+      showToast(`已載入伴奏音訊：${file.name}（可在混音列調整音量）`, 'success');
+    }
+
+    function setMp3BackingVolume(val) {
+      state.mp3Volume = Number(val);
+      if (state.mp3AudioEl) {
+        state.mp3AudioEl.volume = state.mp3Volume;
+      }
+      const lbl = document.getElementById('mp3VolVal');
+      if (lbl) lbl.textContent = `${Math.round(state.mp3Volume * 100)}%`;
     }
 
     function quantizeDuration(beats) {
@@ -2717,7 +2876,7 @@
       midi.header.setTempo(state.bpm);
       const ppq = midi.header.ppq || 480;
 
-      state.tracks.forEach((tr, tIdx) => {
+      state.tracks.forEach(tr => {
         const mTrack = midi.addTrack();
         mTrack.name = tr.name;
         if (tr.tone === 'drums') mTrack.channel = 9;
@@ -2743,7 +2902,7 @@
       const bytes = midi.toArray();
       const blob = new Blob([bytes], { type: 'audio/midi' });
       triggerDownload(blob, `${sanitizeFilename(state.title)}.mid`);
-      showToast('已成功匯出標準多軌 .mid 檔案', 'success');
+      showToast(`已匯出多軌 MIDI（共 ${state.tracks.length} 條音軌）`, 'success');
     }
 
     function sanitizeFilename(name) {
@@ -2762,8 +2921,16 @@
     }
 
     /* =========================================================================
-       5. TRACK, CLEF, TECHNIQUE & KEYPAD EDITING OPERATIONS
+       6. ENTRY MODES, CLEF CYCLING, TECHNIQUES & KEYPAD OPERATIONS
        ========================================================================= */
+    function setEntryMode(mode) {
+      state.entryMode = mode;
+      document.getElementById('entryModeBadge').textContent = ENTRY_MODE_LABELS[mode] || '尾端追加';
+      document.querySelectorAll('#entryModeGroup .seg-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === mode);
+      });
+    }
+
     function cycleActiveTrackClef() {
       const tr = getActiveTrack();
       if (!tr) return;
@@ -2795,9 +2962,8 @@
         beat.tech.pick = order[(order.indexOf(beat.tech.pick || '') + 1) % order.length];
       } else {
         beat.tech[techKey] = !beat.tech[techKey];
-        // If turning on deadNote on a rest beat, insert a default percussive muted note so 'X' renders immediately
         if (techKey === 'deadNote' && beat.tech.deadNote && (beat.isRest || !beat.notes.length)) {
-          const defaultMidi = getOpenStringsMidi()[2]; // 3rd string open
+          const defaultMidi = getOpenStringsMidi()[2];
           beat.notes = [{ midi: defaultMidi, string: 3, fret: 0 }];
           beat.isRest = false;
         }
@@ -2813,33 +2979,63 @@
       if (!tr) return;
       pushUndo();
 
-      let newBeat;
       if (deg === 0) {
-        newBeat = makeBeatFromNotes([], state.entryDuration, {
+        const restBeat = makeBeatFromNotes([], state.entryDuration, {
           dotted: state.entryDotted,
           triplet: state.entryTriplet
         });
+        applyBeatByEntryMode(tr, restBeat, null);
       } else {
         const midi = degreeToMidi(deg, state.entryOctave, state.entryAccidental);
-        const sf = assignStringFretForMidi(midi);
-        newBeat = makeBeatFromNotes([{ midi, ...sf }], state.entryDuration, {
+        const existingBeat = tr.beats[state.selectedBeatIndex];
+        const usedStrings = (state.entryMode === 'stack' && existingBeat)
+          ? new Set(existingBeat.notes.map(n => n.string))
+          : new Set();
+        const sf = assignStringFretForMidi(midi, usedStrings);
+        const noteObj = { midi, ...sf };
+        const newBeat = makeBeatFromNotes([noteObj], state.entryDuration, {
           dotted: state.entryDotted,
           triplet: state.entryTriplet
         });
-        playPreviewNotes([{ midi }], tr.tone, false);
-      }
 
-      if (tr.beats.length === 0) {
-        tr.beats.push(newBeat);
-        state.selectedBeatIndex = 0;
-      } else {
-        const insertIdx = Math.min(tr.beats.length, state.selectedBeatIndex + 1);
-        tr.beats.splice(insertIdx, 0, newBeat);
-        state.selectedBeatIndex = insertIdx;
+        applyBeatByEntryMode(tr, newBeat, noteObj);
+        const playTarget = tr.beats[state.selectedBeatIndex];
+        playPreviewNotes(playTarget ? playTarget.notes : [noteObj], tr.tone, false);
       }
 
       syncAllControlsFromState();
       renderScore();
+    }
+
+    function applyBeatByEntryMode(tr, newBeat, singleNoteObj) {
+      if (!tr.beats.length) {
+        tr.beats.push(newBeat);
+        state.selectedBeatIndex = 0;
+        return;
+      }
+
+      const idx = Math.max(0, Math.min(tr.beats.length - 1, state.selectedBeatIndex));
+
+      if (state.entryMode === 'stack' && singleNoteObj) {
+        const target = tr.beats[idx];
+        if (target.isRest) {
+          target.notes = [singleNoteObj];
+          target.isRest = false;
+        } else if (!target.notes.some(n => n.midi === singleNoteObj.midi) && target.notes.length < 6) {
+          target.notes.push(singleNoteObj);
+          target.notes.sort((a, b) => a.midi - b.midi);
+        }
+      } else if (state.entryMode === 'insertBefore') {
+        tr.beats.splice(idx, 0, newBeat);
+        state.selectedBeatIndex = idx;
+      } else if (state.entryMode === 'replace') {
+        tr.beats[idx] = newBeat;
+        state.selectedBeatIndex = idx;
+      } else {
+        // Default: 'append' (尾端追加)
+        tr.beats.push(newBeat);
+        state.selectedBeatIndex = tr.beats.length - 1;
+      }
     }
 
     function insertQuickChord(chordName) {
@@ -2861,14 +3057,22 @@
         chordName
       });
 
-      const insertIdx = tr.beats.length ? Math.min(tr.beats.length, state.selectedBeatIndex + 1) : 0;
-      tr.beats.splice(insertIdx, 0, newBeat);
-      state.selectedBeatIndex = insertIdx;
+      if (!tr.beats.length) {
+        tr.beats.push(newBeat);
+        state.selectedBeatIndex = 0;
+      } else if (state.entryMode === 'insertBefore') {
+        tr.beats.splice(state.selectedBeatIndex, 0, newBeat);
+      } else if (state.entryMode === 'replace' || state.entryMode === 'stack') {
+        tr.beats[state.selectedBeatIndex] = newBeat;
+      } else {
+        tr.beats.push(newBeat);
+        state.selectedBeatIndex = tr.beats.length - 1;
+      }
 
       playPreviewNotes(notes, tr.tone, false);
       syncAllControlsFromState();
       renderScore();
-      showToast(`已插入和弦 ${chordName}（同步生成多音簡譜與六線譜）`, 'success');
+      showToast(`已插入和弦 ${chordName}（五線譜＋多音簡譜＋六線譜同步生成）`, 'success');
     }
 
     function deleteSelectedNote() {
@@ -2896,6 +3100,19 @@
       showToast('已清空目前音軌', 'info');
     }
 
+    function clearAllTracks() {
+      pushUndo();
+      state.tracks = [{
+        id: uid('trk'), name: '吉他音軌 1', tone: 'acoustic', clef: 'treble',
+        volume: 0.9, muted: false, solo: false, beats: []
+      }];
+      state.activeTrackId = state.tracks[0].id;
+      state.selectedBeatIndex = 0;
+      syncAllControlsFromState();
+      renderScore();
+      showToast('已清空全部音軌', 'info');
+    }
+
     function selectBeat(beatIdx) {
       const tr = getActiveTrack();
       if (!tr) return;
@@ -2905,7 +3122,7 @@
     }
 
     /* =========================================================================
-       6. INTERACTIVE TAB FRET KEYPAD DRAWER
+       7. INTERACTIVE TAB FRET KEYPAD & POLYPHONIC JIANPU DRAWERS
        ========================================================================= */
     function openTabKeypadForCurrent() {
       closeJianpuEditor();
@@ -2961,10 +3178,6 @@
       renderScore();
     }
 
-    function deleteCurrentBeatFromDrawer() {
-      deleteSelectedNote();
-    }
-
     function setTabDrawerFret(fretNum) {
       const tr = getActiveTrack();
       if (!tr) return;
@@ -2988,7 +3201,7 @@
         }
         beat.notes.sort((a, b) => a.midi - b.midi);
         beat.isRest = false;
-        playPreviewNotes([{ midi }], tr.tone, beat.tech.deadNote);
+        playPreviewNotes(beat.notes, tr.tone, beat.tech.deadNote);
       }
 
       renderTabDrawerUI();
@@ -3005,14 +3218,12 @@
       document.getElementById('tabKeypadTitle').textContent =
         `🎸 六線譜編輯 · 第 ${state.selectedBeatIndex + 1} 拍 · 第 ${state.tabDrawerString} 弦 (${tun.labels[strIdx]})`;
 
-      // Tech row
       const techHost = document.getElementById('tabDrawerTechRow');
       techHost.innerHTML = TECH_META.slice(0, 6).map(t => {
         const active = beat.tech[t.key] ? 'active' : '';
         return `<button type="button" class="tab-dur-pill ${active}" onclick="toggleGuitarTech('${t.key}')">${t.sym} ${t.label}</button>`;
       }).join('');
 
-      // Duration row
       const durHost = document.getElementById('tabDrawerDurRow');
       const durs = [
         { val: 4, lbl: '全音符' }, { val: 2, lbl: '二分' },
@@ -3023,16 +3234,14 @@
         return `<button type="button" class="tab-dur-pill ${active}" onclick="setBeatDurationDirect(${d.val})">${d.lbl}</button>`;
       }).join('');
 
-      // String selector row
       const strHost = document.getElementById('tabDrawerStringRow');
       strHost.innerHTML = [1, 2, 3, 4, 5, 6].map(s => {
         const noteOnStr = beat.notes.find(n => n.string === s);
-        const badge = noteOnStr ? `:${beat.tech.deadNote ? 'X' : noteOnStr.fret}` : '';
+        const badge = noteOnStr ? `:${beat.tech.deadNote ? '✕' : noteOnStr.fret}` : '';
         const active = state.tabDrawerString === s ? 'active' : '';
         return `<button type="button" class="tab-str-pill ${active}" onclick="state.tabDrawerString=${s}; renderTabDrawerUI();">第${s}弦(${tun.labels[s - 1]})${badge}</button>`;
       }).join('');
 
-      // Fret 0..22 + Clear
       const currentNote = beat.notes.find(n => n.string === state.tabDrawerString);
       const fretHost = document.getElementById('tabDrawerFretGrid');
       let html = `<button type="button" class="tab-fret-key clear-key" onclick="setTabDrawerFret(null)">清除<br>此弦</button>`;
@@ -3056,9 +3265,6 @@
       renderScore();
     }
 
-    /* =========================================================================
-       7. INTERACTIVE POLYPHONIC JIANPU EDITOR DRAWER (SINGLE & CHORD STACK)
-       ========================================================================= */
     function openJianpuEditor(stackMode = false, beatIdx = null, voiceIdx = 0) {
       closeTabKeypad();
       const tr = getActiveTrack();
@@ -3075,7 +3281,6 @@
       state.jianpuStackMode = !!stackMode;
       state.jianpuVoiceIndex = Math.max(0, Math.min((beat.notes.length || 1) - 1, voiceIdx));
 
-      // Sync octave/accidental controls from selected voice if available
       if (!stackMode && beat.notes[state.jianpuVoiceIndex]) {
         const jp = midiToJianpu(beat.notes[state.jianpuVoiceIndex].midi);
         state.jianpuOctave = Math.max(-2, Math.min(2, jp.octave));
@@ -3164,7 +3369,6 @@
 
     function setJianpuEditorOctave(oct) {
       state.jianpuOctave = oct;
-      // Also update active voice immediately if editing an existing note
       const tr = getActiveTrack();
       const beat = tr && tr.beats[state.selectedBeatIndex];
       if (beat && !state.jianpuStackMode && beat.notes[state.jianpuVoiceIndex]) {
@@ -3205,7 +3409,6 @@
         beat.isRest = false;
 
         if (state.jianpuStackMode || beat.notes.length === 0) {
-          // Avoid duplicate identical MIDI pitch in the same chord
           const dupIdx = beat.notes.findIndex(n => n.midi === midi);
           if (dupIdx === -1 && beat.notes.length < 6) {
             const used = new Set(beat.notes.map(n => n.string));
@@ -3252,7 +3455,6 @@
       document.getElementById('jianpuEditorTitle').textContent =
         `🔢 多音簡譜編輯 · 第 ${state.selectedBeatIndex + 1} 拍 ${modeText}`;
 
-      // Render stacked voices chips (from high voice to low voice, matching visual stack)
       const voicesHost = document.getElementById('jianpuChordVoicesHost');
       if (beat.isRest || !beat.notes.length) {
         voicesHost.innerHTML = `<span style="font-size:12px; color:var(--text-secondary);">目前為休止符 (0)，請點擊下方 1~7 輸入簡譜音符</span>`;
@@ -3267,17 +3469,14 @@
         voicesHost.innerHTML = chipsHtml;
       }
 
-      // Sync octave pills
       document.querySelectorAll('#jpOctaveGroup .seg-btn').forEach(btn => {
         btn.classList.toggle('active', Number(btn.dataset.jpoct) === state.jianpuOctave);
       });
 
-      // Sync accidental pills
       document.querySelectorAll('#jpAccGroup .seg-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.jpacc === state.jianpuAcc);
       });
 
-      // Render durations
       const durHost = document.getElementById('jianpuEditorDurations');
       const durs = [
         { val: 4, lbl: '全音符 - - -' }, { val: 2, lbl: '二分 -' },
@@ -3289,12 +3488,12 @@
       }).join('');
     }
 /* =========================================================================
-       8. SVG SCORE RENDERING ENGINE (STAFF CLEFS + POLYPHONIC JIANPU + TAB)
+       8. PER-SYSTEM SVG SCORE RENDERING ENGINE (CLEAN CANVAS, NO DASHED DOTS)
        ========================================================================= */
     function renderScore() {
       const tr = getActiveTrack();
-      const svg = document.getElementById('scoreSvg');
-      if (!tr || !svg) return;
+      const svgHost = document.getElementById('svgHost');
+      if (!tr || !svgHost) return;
 
       const showStaff  = document.getElementById('chkStaff').checked;
       const showJianpu = document.getElementById('chkJianpu').checked;
@@ -3307,6 +3506,7 @@
       const clefInfo = CLEF_DEFS[tr.clef || 'treble'] || CLEF_DEFS.treble;
       document.getElementById('sheetTitleInput').value = state.title;
       document.getElementById('metaKeyLabel').textContent = keyInfo.label;
+      document.getElementById('metaTimeLabel').textContent = `${state.beatsPerMeasure}/4 拍`;
       document.getElementById('metaTrackLabel').textContent = `音軌：${tr.name}`;
       document.getElementById('metaClefLabel').textContent = `${clefInfo.symbol} ${clefInfo.name}`;
 
@@ -3318,14 +3518,16 @@
         capoEl.classList.add('hidden');
       }
 
-      // Ensure at least 1 empty beat placeholder if track is empty
       const beats = tr.beats.length ? tr.beats : [makeBeatFromNotes([], 1)];
       const totalBeatsLen = beats.reduce((acc, b) => acc + getEffectiveBeatLength(b), 0);
       const totalMeasures = Math.max(1, Math.ceil(totalBeatsLen / state.beatsPerMeasure));
       document.getElementById('sheetStatsLabel').textContent =
-        `共 ${tr.beats.length} 個事件 · 約 ${totalMeasures} 小節 · ${state.bpm} BPM`;
+        `共 ${tr.beats.length} 個事件 · ${totalMeasures} 小節 · ${state.bpm} BPM`;
 
-      // Group beats into measures (4 beats per measure)
+      // Update timeline total duration display
+      updateTimelineVisuals(0, Math.max(1, totalBeatsLen));
+
+      // Group beats into measures
       const measures = [];
       let currMeasure = [];
       let currAccum = 0;
@@ -3337,7 +3539,7 @@
           currMeasure = [];
           currAccum = 0;
         }
-        currMeasure.push({ beat, beatIdx: idx, startBeat: totalBeatsBefore(beats, idx), len: bLen });
+        currMeasure.push({ beat, beatIdx: idx, len: bLen });
         currAccum += bLen;
         if (currAccum >= state.beatsPerMeasure - 0.01) {
           measures.push(currMeasure);
@@ -3347,7 +3549,7 @@
       });
       if (currMeasure.length > 0) measures.push(currMeasure);
 
-      // Group measures into systems (4 measures per line for clean A4 print & screen reading)
+      // Group measures into 4-measure systems (each system is an independent <svg> for clean A4 PDF pagination)
       const measuresPerSystem = 4;
       const systems = [];
       for (let i = 0; i < measures.length; i += measuresPerSystem) {
@@ -3359,12 +3561,12 @@
       const rightMargin = 20;
       const usableWidth = svgWidth - leftMargin - rightMargin;
       const tun = TUNINGS[state.tuning] || TUNINGS.standard;
+      const scale = state.zoom / 100;
+      const scaledWidthPx = Math.round(svgWidth * scale);
 
-      let cursorY = 16;
-      let svgBody = '';
+      let allSystemsHtml = '';
 
       systems.forEach((sysMeasures, sysIdx) => {
-        // Compute max simultaneous voices in this system for dynamic polyphonic Jianpu height
         let maxVoices = 1;
         sysMeasures.forEach(m => m.forEach(item => {
           if (!item.beat.isRest && item.beat.notes.length > maxVoices) {
@@ -3372,58 +3574,56 @@
           }
         }));
 
-        const chordRowH  = showChord ? 22 : 0;
+        const chordRowH  = showChord ? 20 : 0;
         const techRowH   = showTech ? 20 : 0;
-        const staffRowH  = showStaff ? 86 : 0;
-        const jianpuRowH = showJianpu ? Math.max(48, maxVoices * 26 + 22) : 0;
-        const tabRowH    = showTab ? 82 : 0;
+        const staffRowH  = showStaff ? 84 : 0;
+        const jianpuRowH = showJianpu ? Math.max(46, maxVoices * 25 + 20) : 0;
+        const tabRowH    = showTab ? 80 : 0;
         const sysHeight  = Math.max(44, chordRowH + techRowH + staffRowH + jianpuRowH + tabRowH);
 
-        const sysTopY = cursorY;
-        const chordY  = sysTopY + 14;
-        const techY   = sysTopY + chordRowH + 13;
-        const staffTopY = sysTopY + chordRowH + techRowH + 24; // 5 lines: +0, +8, +16, +24, +32
-        const jianpuBaseY = sysTopY + chordRowH + techRowH + staffRowH + jianpuRowH - 18;
-        const tabTopY = sysTopY + chordRowH + techRowH + staffRowH + jianpuRowH + 10; // 6 lines: +0..+55
+        const sysTopY = 8;
+        const chordY  = sysTopY + 13;
+        const techY   = sysTopY + chordRowH + 12;
+        const staffTopY = sysTopY + chordRowH + techRowH + 22;
+        const jianpuBaseY = sysTopY + chordRowH + techRowH + staffRowH + jianpuRowH - 17;
+        const tabTopY = sysTopY + chordRowH + techRowH + staffRowH + jianpuRowH + 10;
+        const totalSvgH = sysTopY + sysHeight + 8;
 
-        svgBody += `<g class="score-system">`;
+        let svgInner = `<g class="score-system">`;
 
-        // Left vertical system bracket
-        const bracketTop = showStaff ? staffTopY : (showJianpu ? jianpuBaseY - (maxVoices - 1) * 26 - 14 : tabTopY);
+        // Left system bracket
+        const bracketTop = showStaff ? staffTopY : (showJianpu ? jianpuBaseY - (maxVoices - 1) * 25 - 14 : tabTopY);
         const bracketBot = showTab ? (tabTopY + 55) : (showJianpu ? jianpuBaseY + 8 : (staffTopY + 32));
-        svgBody += `<line x1="12" y1="${bracketTop}" x2="12" y2="${bracketBot}" stroke="#1e293b" stroke-width="2.5"/>`;
+        svgInner += `<line x1="12" y1="${bracketTop}" x2="12" y2="${bracketBot}" stroke="#1e293b" stroke-width="2.4"/>`;
 
-        // Draw Staff 5 lines & Clef / Key / Time signature
+        // Staff 5 lines & Clef
         if (showStaff) {
           for (let l = 0; l < 5; l++) {
             const ly = staffTopY + l * 8;
-            svgBody += `<line x1="12" y1="${ly}" x2="${svgWidth - rightMargin}" y2="${ly}" stroke="#64748b" stroke-width="1"/>`;
+            svgInner += `<line x1="12" y1="${ly}" x2="${svgWidth - rightMargin}" y2="${ly}" stroke="#64748b" stroke-width="1"/>`;
           }
-          // Clef glyph
           const clefFontSize = tr.clef === 'bass' ? 28 : (tr.clef === 'percussion' ? 24 : 34);
           const clefOffsetY = tr.clef === 'bass' ? 26 : (tr.clef === 'percussion' ? 25 : 29);
-          svgBody += `<text x="18" y="${staffTopY + clefOffsetY}" font-size="${clefFontSize}" fill="#0f172a" font-family="serif">${clefInfo.symbol}</text>`;
+          svgInner += `<text x="18" y="${staffTopY + clefOffsetY}" font-size="${clefFontSize}" fill="#0f172a" font-family="serif">${clefInfo.symbol}</text>`;
 
-          // Time signature on first system
           if (sysIdx === 0) {
-            svgBody += `<text x="48" y="${staffTopY + 14}" font-size="14" font-weight="800" fill="#0f172a" font-family="sans-serif">4</text>`;
-            svgBody += `<text x="48" y="${staffTopY + 30}" font-size="14" font-weight="800" fill="#0f172a" font-family="sans-serif">4</text>`;
+            svgInner += `<text x="48" y="${staffTopY + 14}" font-size="14" font-weight="800" fill="#0f172a" font-family="sans-serif">${state.beatsPerMeasure}</text>`;
+            svgInner += `<text x="48" y="${staffTopY + 30}" font-size="14" font-weight="800" fill="#0f172a" font-family="sans-serif">4</text>`;
           }
         }
 
-        // Draw Guitar TAB 6 lines & String Tuning Labels
+        // Guitar TAB 6 lines & Tuning Labels
         if (showTab) {
           for (let s = 0; s < 6; s++) {
             const sy = tabTopY + s * 11;
-            svgBody += `<line x1="12" y1="${sy}" x2="${svgWidth - rightMargin}" y2="${sy}" stroke="#64748b" stroke-width="1"/>`;
-            svgBody += `<text x="18" y="${sy + 3.5}" font-size="9.5" font-weight="700" fill="#475569" font-family="monospace">${tun.labels[s]}</text>`;
+            svgInner += `<line x1="12" y1="${sy}" x2="${svgWidth - rightMargin}" y2="${sy}" stroke="#64748b" stroke-width="1"/>`;
+            svgInner += `<text x="18" y="${sy + 3.5}" font-size="9.5" font-weight="700" fill="#475569" font-family="monospace">${tun.labels[s]}</text>`;
           }
-          svgBody += `<text x="36" y="${tabTopY + 16}" font-size="11" font-weight="800" fill="#0284c7" font-family="sans-serif">T</text>`;
-          svgBody += `<text x="36" y="${tabTopY + 31}" font-size="11" font-weight="800" fill="#0284c7" font-family="sans-serif">A</text>`;
-          svgBody += `<text x="36" y="${tabTopY + 46}" font-size="11" font-weight="800" fill="#0284c7" font-family="sans-serif">B</text>`;
+          svgInner += `<text x="36" y="${tabTopY + 16}" font-size="11" font-weight="800" fill="#0284c7" font-family="sans-serif">T</text>`;
+          svgInner += `<text x="36" y="${tabTopY + 31}" font-size="11" font-weight="800" fill="#0284c7" font-family="sans-serif">A</text>`;
+          svgInner += `<text x="36" y="${tabTopY + 46}" font-size="11" font-weight="800" fill="#0284c7" font-family="sans-serif">B</text>`;
         }
 
-        // Measure width distribution
         const measureWidth = usableWidth / sysMeasures.length;
 
         sysMeasures.forEach((mItems, mLocalIdx) => {
@@ -3431,22 +3631,21 @@
           const mEndX = mStartX + measureWidth;
           const globalMeasureNum = sysIdx * measuresPerSystem + mLocalIdx + 1;
 
-          // Measure number label
-          svgBody += `<text x="${mStartX + 3}" y="${sysTopY + 9}" font-size="9.5" font-weight="700" fill="#94a3b8" font-family="monospace">${globalMeasureNum}</text>`;
+          // Measure Number
+          svgInner += `<text x="${mStartX + 3}" y="${sysTopY + 8}" font-size="9.5" font-weight="700" fill="#64748b" font-family="monospace">${globalMeasureNum}</text>`;
 
-          // Measure Barlines
+          // Barlines
           if (showStaff) {
-            svgBody += `<line x1="${mEndX}" y1="${staffTopY}" x2="${mEndX}" y2="${staffTopY + 32}" stroke="#1e293b" stroke-width="1.3"/>`;
+            svgInner += `<line x1="${mEndX}" y1="${staffTopY}" x2="${mEndX}" y2="${staffTopY + 32}" stroke="#1e293b" stroke-width="1.3"/>`;
           }
           if (showJianpu) {
-            const jpTop = jianpuBaseY - (maxVoices - 1) * 26 - 12;
-            svgBody += `<line x1="${mEndX}" y1="${jpTop}" x2="${mEndX}" y2="${jianpuBaseY + 6}" stroke="#cbd5e1" stroke-width="1.2"/>`;
+            const jpTop = jianpuBaseY - (maxVoices - 1) * 25 - 12;
+            svgInner += `<line x1="${mEndX}" y1="${jpTop}" x2="${mEndX}" y2="${jianpuBaseY + 6}" stroke="#cbd5e1" stroke-width="1.2"/>`;
           }
           if (showTab) {
-            svgBody += `<line x1="${mEndX}" y1="${tabTopY}" x2="${mEndX}" y2="${tabTopY + 55}" stroke="#1e293b" stroke-width="1.3"/>`;
+            svgInner += `<line x1="${mEndX}" y1="${tabTopY}" x2="${mEndX}" y2="${tabTopY + 55}" stroke="#1e293b" stroke-width="1.3"/>`;
           }
 
-          // Distribute beats inside this measure proportionally
           const totalSlotUnits = mItems.reduce((acc, it) => acc + Math.max(0.45, it.len), 0);
           let beatCursorX = mStartX + 12;
           const innerMeasureW = measureWidth - 20;
@@ -3457,24 +3656,22 @@
             const beat = item.beat;
             const isSelected = tr.beats.length > 0 && item.beatIdx === state.selectedBeatIndex;
 
-            svgBody += `<g class="note-group ${isSelected ? 'selected' : ''}" data-beat-idx="${item.beatIdx}" onclick="selectBeat(${item.beatIdx})">`;
+            svgInner += `<g class="note-group ${isSelected ? 'selected' : ''}" data-beat-idx="${item.beatIdx}" onclick="selectBeat(${item.beatIdx})">`;
+            svgInner += `<rect class="note-highlight-box" x="${beatCursorX + 1}" y="${sysTopY + 1}" width="${Math.max(18, slotW - 2)}" height="${sysHeight - 2}" rx="5" fill="transparent"/>`;
+            svgInner += `<line class="playhead-line" x1="${cx}" y1="${sysTopY + 1}" x2="${cx}" y2="${sysTopY + sysHeight - 1}" stroke="#10b981" stroke-width="2" opacity="0"/>`;
 
-            // Selection & Playhead highlight box
-            svgBody += `<rect class="note-highlight-box" x="${beatCursorX + 1}" y="${sysTopY + 2}" width="${Math.max(18, slotW - 2)}" height="${sysHeight - 4}" rx="5" fill="transparent"/>`;
-            svgBody += `<line class="playhead-line" x1="${cx}" y1="${sysTopY + 2}" x2="${cx}" y2="${sysTopY + sysHeight - 2}" stroke="#10b981" stroke-width="2" opacity="0"/>`;
-
-            // 1. Chord Name
+            // 1. Chord Symbol
             if (showChord && beat.chordName) {
-              svgBody += `<text x="${cx}" y="${chordY}" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309" font-family="sans-serif">${escapeXml(beat.chordName)}</text>`;
+              svgInner += `<text x="${cx}" y="${chordY}" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309" font-family="sans-serif">${escapeXml(beat.chordName)}</text>`;
             }
 
-            // 2. Guitar Articulations & Dead Note Badge
+            // 2. Articulations & Dead Note Badge
             if (showTech) {
               const badges = [];
               if (beat.tech.deadNote) badges.push('✕');
               if (beat.tech.slur) badges.push('H/P');
               if (beat.tech.slide) badges.push('/S\\');
-              if (beat.tech.bend) badges.push('⤴B');
+              if (beat.tech.bend) badges.push(beat.tech.bendLabel || '⤴B');
               if (beat.tech.vibrato) badges.push('~~~');
               if (beat.tech.palmMute) badges.push('P.M.');
               if (beat.tech.letRing) badges.push('L.R.');
@@ -3485,15 +3682,16 @@
               if (beat.tech.pick === 'up') badges.push('V');
 
               if (badges.length) {
-                svgBody += `<text x="${cx}" y="${techY}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1" font-family="monospace">${escapeXml(badges.join(' '))}</text>`;
+                const badgeColor = beat.tech.bend ? '#d97706' : (beat.tech.slur ? '#059669' : '#0369a1');
+                svgInner += `<text x="${cx}" y="${techY}" text-anchor="middle" font-size="9.5" font-weight="800" fill="${badgeColor}" font-family="monospace">${escapeXml(badges.join(' '))}</text>`;
               }
             }
 
-            // 3. Staff Notation (Clef-aware + Dead Note X notehead)
+            // 3. Staff Notation
             if (showStaff) {
               if (beat.isRest || !beat.notes.length) {
                 const restSym = beat.duration >= 2 ? '𝄻' : (beat.duration >= 1 ? '𝄽' : '𝄾');
-                svgBody += `<text x="${cx}" y="${staffTopY + 23}" text-anchor="middle" font-size="22" fill="#475569">${restSym}</text>`;
+                svgInner += `<text x="${cx}" y="${staffTopY + 23}" text-anchor="middle" font-size="22" fill="#475569">${restSym}</text>`;
               } else {
                 const ys = [];
                 beat.notes.forEach(n => {
@@ -3501,38 +3699,33 @@
                   const ny = staffTopY + pos.halfSpacesFromTop * 4;
                   ys.push(ny);
 
-                  // Ledger lines above staff (halfSpacesFromTop <= -2)
                   for (let hs = -2; hs >= pos.halfSpacesFromTop; hs -= 2) {
                     const ly = staffTopY + hs * 4;
-                    svgBody += `<line x1="${cx - 8}" y1="${ly}" x2="${cx + 8}" y2="${ly}" stroke="#334155" stroke-width="1"/>`;
+                    svgInner += `<line x1="${cx - 8}" y1="${ly}" x2="${cx + 8}" y2="${ly}" stroke="#334155" stroke-width="1"/>`;
                   }
-                  // Ledger lines below staff (halfSpacesFromTop >= 10)
                   for (let hs = 10; hs <= pos.halfSpacesFromTop; hs += 2) {
                     const ly = staffTopY + hs * 4;
-                    svgBody += `<line x1="${cx - 8}" y1="${ly}" x2="${cx + 8}" y2="${ly}" stroke="#334155" stroke-width="1"/>`;
+                    svgInner += `<line x1="${cx - 8}" y1="${ly}" x2="${cx + 8}" y2="${ly}" stroke="#334155" stroke-width="1"/>`;
                   }
 
-                  // Accidental
                   if (pos.accidental && !beat.tech.deadNote) {
                     const accChar = pos.accidental === '#' ? '♯' : '♭';
-                    svgBody += `<text x="${cx - 10}" y="${ny + 3.5}" font-size="11" font-weight="700" fill="#0f172a">${accChar}</text>`;
+                    svgInner += `<text x="${cx - 10}" y="${ny + 3.5}" font-size="11" font-weight="700" fill="#0f172a">${accChar}</text>`;
                   }
 
-                  // Notehead: Dead Note 'X' vs Standard Notehead
                   if (beat.tech.deadNote || tr.clef === 'percussion') {
-                    svgBody += `<line x1="${cx - 4}" y1="${ny - 4}" x2="${cx + 4}" y2="${ny + 4}" stroke="#0f172a" stroke-width="1.8"/>`;
-                    svgBody += `<line x1="${cx + 4}" y1="${ny - 4}" x2="${cx - 4}" y2="${ny + 4}" stroke="#0f172a" stroke-width="1.8"/>`;
+                    svgInner += `<line x1="${cx - 4}" y1="${ny - 4}" x2="${cx + 4}" y2="${ny + 4}" stroke="#0f172a" stroke-width="1.8"/>`;
+                    svgInner += `<line x1="${cx + 4}" y1="${ny - 4}" x2="${cx - 4}" y2="${ny + 4}" stroke="#0f172a" stroke-width="1.8"/>`;
                   } else {
                     const isHollow = beat.duration >= 2;
-                    svgBody += `<ellipse cx="${cx}" cy="${ny}" rx="4.6" ry="3.4" transform="rotate(-18 ${cx} ${ny})" fill="${isHollow ? '#ffffff' : '#0f172a'}" stroke="#0f172a" stroke-width="1.5"/>`;
+                    svgInner += `<ellipse cx="${cx}" cy="${ny}" rx="4.6" ry="3.4" transform="rotate(-18 ${cx} ${ny})" fill="${isHollow ? '#ffffff' : '#0f172a'}" stroke="#0f172a" stroke-width="1.5"/>`;
                   }
 
                   if (beat.dotted) {
-                    svgBody += `<circle cx="${cx + 8}" cy="${ny}" r="1.6" fill="#0f172a"/>`;
+                    svgInner += `<circle cx="${cx + 8}" cy="${ny}" r="1.6" fill="#0f172a"/>`;
                   }
                 });
 
-                // Stem & flags for duration < 4
                 if (beat.duration < 4 && ys.length) {
                   const minY = Math.min(...ys);
                   const maxY = Math.max(...ys);
@@ -3540,100 +3733,94 @@
                   if (stemUp) {
                     const sx = cx + 4.2;
                     const topStemY = minY - 24;
-                    svgBody += `<line x1="${sx}" y1="${maxY}" x2="${sx}" y2="${topStemY}" stroke="#0f172a" stroke-width="1.3"/>`;
+                    svgInner += `<line x1="${sx}" y1="${maxY}" x2="${sx}" y2="${topStemY}" stroke="#0f172a" stroke-width="1.3"/>`;
                     if (beat.duration <= 0.5) {
-                      svgBody += `<path d="M ${sx} ${topStemY} Q ${sx + 7} ${topStemY + 5} ${sx + 5} ${topStemY + 11}" fill="none" stroke="#0f172a" stroke-width="1.5"/>`;
+                      svgInner += `<path d="M ${sx} ${topStemY} Q ${sx + 7} ${topStemY + 5} ${sx + 5} ${topStemY + 11}" fill="none" stroke="#0f172a" stroke-width="1.5"/>`;
                     }
                     if (beat.duration <= 0.25) {
-                      svgBody += `<path d="M ${sx} ${topStemY + 5} Q ${sx + 7} ${topStemY + 10} ${sx + 5} ${topStemY + 16}" fill="none" stroke="#0f172a" stroke-width="1.5"/>`;
+                      svgInner += `<path d="M ${sx} ${topStemY + 5} Q ${sx + 7} ${topStemY + 10} ${sx + 5} ${topStemY + 16}" fill="none" stroke="#0f172a" stroke-width="1.5"/>`;
                     }
                   } else {
                     const sx = cx - 4.2;
                     const botStemY = maxY + 24;
-                    svgBody += `<line x1="${sx}" y1="${minY}" x2="${sx}" y2="${botStemY}" stroke="#0f172a" stroke-width="1.3"/>`;
+                    svgInner += `<line x1="${sx}" y1="${minY}" x2="${sx}" y2="${botStemY}" stroke="#0f172a" stroke-width="1.3"/>`;
                     if (beat.duration <= 0.5) {
-                      svgBody += `<path d="M ${sx} ${botStemY} Q ${sx + 7} ${botStemY - 5} ${sx + 5} ${botStemY - 11}" fill="none" stroke="#0f172a" stroke-width="1.5"/>`;
+                      svgInner += `<path d="M ${sx} ${botStemY} Q ${sx + 7} ${botStemY - 5} ${sx + 5} ${botStemY - 11}" fill="none" stroke="#0f172a" stroke-width="1.5"/>`;
                     }
                     if (beat.duration <= 0.25) {
-                      svgBody += `<path d="M ${sx} ${botStemY - 5} Q ${sx + 7} ${botStemY - 10} ${sx + 5} ${botStemY - 16}" fill="none" stroke="#0f172a" stroke-width="1.5"/>`;
+                      svgInner += `<path d="M ${sx} ${botStemY - 5} Q ${sx + 7} ${botStemY - 10} ${sx + 5} ${botStemY - 16}" fill="none" stroke="#0f172a" stroke-width="1.5"/>`;
                     }
                   }
                 }
               }
             }
 
-            // 4. Polyphonic Jianpu (Vertical Stacked Voices + Interactive Click Targets)
+            // 4. Polyphonic Jianpu (Clean, Hover-Only Add Slot, Zero Idle Clutter)
             if (showJianpu) {
               if (beat.isRest || !beat.notes.length) {
-                svgBody += `<g class="jianpu-note-btn" onclick="event.stopPropagation(); openJianpuEditor(false, ${item.beatIdx}, 0)">`;
-                svgBody += `<rect class="jp-hover-bg" x="${cx - 10}" y="${jianpuBaseY - 13}" width="20" height="18" rx="3" fill="transparent"/>`;
-                svgBody += `<text x="${cx}" y="${jianpuBaseY}" text-anchor="middle" font-size="15" font-weight="800" fill="#64748b" font-family="monospace">0</text>`;
-                svgBody += `</g>`;
+                svgInner += `<g class="jianpu-note-btn" onclick="event.stopPropagation(); openJianpuEditor(false, ${item.beatIdx}, 0)">`;
+                svgInner += `<rect class="jp-hover-bg" x="${cx - 10}" y="${jianpuBaseY - 13}" width="20" height="18" rx="3" fill="transparent"/>`;
+                svgInner += `<text x="${cx}" y="${jianpuBaseY}" text-anchor="middle" font-size="15" font-weight="800" fill="#64748b" font-family="monospace">0</text>`;
+                svgInner += `</g>`;
               } else {
-                // Render stacked voices from bottom (lowest pitch, idx 0) to top (highest pitch)
                 beat.notes.forEach((n, vIdx) => {
-                  const vy = jianpuBaseY - vIdx * 26;
+                  const vy = jianpuBaseY - vIdx * 25;
                   const jp = midiToJianpu(n.midi);
                   const digitText = beat.tech.deadNote ? '✕' : String(jp.degree);
 
-                  svgBody += `<g class="jianpu-note-btn" onclick="event.stopPropagation(); openJianpuEditor(false, ${item.beatIdx}, ${vIdx})">`;
-                  svgBody += `<rect class="jp-hover-bg" x="${cx - 11}" y="${vy - 13}" width="22" height="18" rx="3" fill="transparent"/>`;
+                  svgInner += `<g class="jianpu-note-btn" onclick="event.stopPropagation(); openJianpuEditor(false, ${item.beatIdx}, ${vIdx})">`;
+                  svgInner += `<rect class="jp-hover-bg" x="${cx - 11}" y="${vy - 13}" width="22" height="18" rx="3" fill="transparent"/>`;
 
-                  // Accidental
                   if (jp.accidental && !beat.tech.deadNote) {
                     const accSym = jp.accidental === '#' ? '♯' : '♭';
-                    svgBody += `<text x="${cx - 8.5}" y="${vy - 4}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">${accSym}</text>`;
+                    svgInner += `<text x="${cx - 8.5}" y="${vy - 4}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">${accSym}</text>`;
                   }
 
-                  // Main Jianpu Number or Dead Note 'X'
-                  svgBody += `<text x="${cx}" y="${vy}" text-anchor="middle" font-size="14.5" font-weight="800" fill="${beat.tech.deadNote ? '#b45309' : '#0f172a'}" font-family="monospace">${digitText}</text>`;
+                  svgInner += `<text x="${cx}" y="${vy}" text-anchor="middle" font-size="14.5" font-weight="800" fill="${beat.tech.deadNote ? '#b45309' : '#0f172a'}" font-family="monospace">${digitText}</text>`;
 
-                  // High octave dots (above digit)
                   if (!beat.tech.deadNote && jp.octave >= 1) {
-                    svgBody += `<circle cx="${cx}" cy="${vy - 13.5}" r="1.4" fill="#0f172a"/>`;
+                    svgInner += `<circle cx="${cx}" cy="${vy - 13.5}" r="1.4" fill="#0f172a"/>`;
                     if (jp.octave >= 2) {
-                      svgBody += `<circle cx="${cx}" cy="${vy - 17}" r="1.4" fill="#0f172a"/>`;
+                      svgInner += `<circle cx="${cx}" cy="${vy - 17}" r="1.4" fill="#0f172a"/>`;
                     }
                   }
 
-                  // Low octave dots (below digit, before next lower voice)
                   if (!beat.tech.deadNote && jp.octave <= -1) {
                     const dotBaseY = vIdx === 0 && beat.duration <= 0.5 ? vy + 9 : vy + 4.5;
-                    svgBody += `<circle cx="${cx}" cy="${dotBaseY}" r="1.4" fill="#0f172a"/>`;
+                    svgInner += `<circle cx="${cx}" cy="${dotBaseY}" r="1.4" fill="#0f172a"/>`;
                     if (jp.octave <= -2) {
-                      svgBody += `<circle cx="${cx}" cy="${dotBaseY + 3.5}" r="1.4" fill="#0f172a"/>`;
+                      svgInner += `<circle cx="${cx}" cy="${dotBaseY + 3.5}" r="1.4" fill="#0f172a"/>`;
                     }
                   }
-                  svgBody += `</g>`;
+                  svgInner += `</g>`;
                 });
 
-                // Subtle "+ stack voice" button above the highest note in this beat
-                const topSlotY = jianpuBaseY - beat.notes.length * 26 - 9;
-                svgBody += `<g class="jianpu-empty-slot" onclick="event.stopPropagation(); openJianpuEditor(true, ${item.beatIdx}, 0)">`;
-                svgBody += `<rect class="jp-empty-box" x="${cx - 7}" y="${topSlotY}" width="14" height="11" rx="2.5"/>`;
-                svgBody += `<text x="${cx}" y="${topSlotY + 8.5}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#059669">+</text>`;
-                svgBody += `</g>`;
+                // Invisible unless hovered "+ stack voice" hit zone
+                const topSlotY = jianpuBaseY - beat.notes.length * 25 - 9;
+                svgInner += `<g class="jianpu-empty-slot" onclick="event.stopPropagation(); openJianpuEditor(true, ${item.beatIdx}, 0)">`;
+                svgInner += `<rect class="jp-empty-box" x="${cx - 7}" y="${topSlotY}" width="14" height="11" rx="2.5"/>`;
+                svgInner += `<text class="jp-plus-hint" x="${cx}" y="${topSlotY + 8.5}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#059669">+</text>`;
+                svgInner += `</g>`;
               }
 
-              // Duration underlines (eighth / sixteenth), dashes (half / whole), and dot
               if (beat.duration <= 0.5) {
-                svgBody += `<line x1="${cx - 7}" y1="${jianpuBaseY + 4}" x2="${cx + 7}" y2="${jianpuBaseY + 4}" stroke="#0f172a" stroke-width="1.4"/>`;
+                svgInner += `<line x1="${cx - 7}" y1="${jianpuBaseY + 4}" x2="${cx + 7}" y2="${jianpuBaseY + 4}" stroke="#0f172a" stroke-width="1.4"/>`;
               }
               if (beat.duration <= 0.25) {
-                svgBody += `<line x1="${cx - 7}" y1="${jianpuBaseY + 7}" x2="${cx + 7}" y2="${jianpuBaseY + 7}" stroke="#0f172a" stroke-width="1.4"/>`;
+                svgInner += `<line x1="${cx - 7}" y1="${jianpuBaseY + 7}" x2="${cx + 7}" y2="${jianpuBaseY + 7}" stroke="#0f172a" stroke-width="1.4"/>`;
               }
               if (beat.dotted) {
-                svgBody += `<circle cx="${cx + 9}" cy="${jianpuBaseY - 3}" r="1.5" fill="#0f172a"/>`;
+                svgInner += `<circle cx="${cx + 9}" cy="${jianpuBaseY - 3}" r="1.5" fill="#0f172a"/>`;
               }
               if (beat.duration >= 2) {
-                svgBody += `<text x="${cx + 12}" y="${jianpuBaseY}" font-size="13" font-weight="800" fill="#0f172a" font-family="monospace">-</text>`;
+                svgInner += `<text x="${cx + 12}" y="${jianpuBaseY}" font-size="13" font-weight="800" fill="#0f172a" font-family="monospace">-</text>`;
               }
               if (beat.duration >= 4) {
-                svgBody += `<text x="${cx + 22}" y="${jianpuBaseY}" font-size="13" font-weight="800" fill="#0f172a" font-family="monospace">- -</text>`;
+                svgInner += `<text x="${cx + 22}" y="${jianpuBaseY}" font-size="13" font-weight="800" fill="#0f172a" font-family="monospace">- -</text>`;
               }
             }
 
-            // 5. Guitar TAB (Strings 1..6 + Dead Note 'X' + Interactive Fret Slots)
+            // 5. Guitar TAB (Clean Lines, Hover-Only Empty String Targets)
             if (showTab) {
               for (let s = 1; s <= 6; s++) {
                 const sy = tabTopY + (s - 1) * 11;
@@ -3644,14 +3831,14 @@
                   if (!beat.tech.deadNote && beat.tech.ghost) label = `(${label})`;
                   if (!beat.tech.deadNote && beat.tech.harmonic) label = `<${label}>`;
 
-                  svgBody += `<g class="tab-fret-btn" onclick="event.stopPropagation(); openTabDrawerAt(${item.beatIdx}, ${s})">`;
-                  svgBody += `<circle class="fret-bg" cx="${cx}" cy="${sy}" r="6.8" fill="#ffffff"/>`;
-                  svgBody += `<text x="${cx}" y="${sy + 3.5}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${beat.tech.deadNote ? '#b45309' : '#0f172a'}" font-family="monospace">${escapeXml(label)}</text>`;
-                  svgBody += `</g>`;
+                  svgInner += `<g class="tab-fret-btn" onclick="event.stopPropagation(); openTabDrawerAt(${item.beatIdx}, ${s})">`;
+                  svgInner += `<circle class="fret-bg" cx="${cx}" cy="${sy}" r="6.8" fill="#ffffff"/>`;
+                  svgInner += `<text x="${cx}" y="${sy + 3.5}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${beat.tech.deadNote ? '#b45309' : '#0f172a'}" font-family="monospace">${escapeXml(label)}</text>`;
+                  svgInner += `</g>`;
                 } else {
-                  svgBody += `<g class="tab-empty-slot" onclick="event.stopPropagation(); openTabDrawerAt(${item.beatIdx}, ${s})">`;
-                  svgBody += `<circle class="empty-slot-ring" cx="${cx}" cy="${sy}" r="4.2"/>`;
-                  svgBody += `</g>`;
+                  svgInner += `<g class="tab-empty-slot" onclick="event.stopPropagation(); openTabDrawerAt(${item.beatIdx}, ${s})">`;
+                  svgInner += `<circle class="empty-slot-ring" cx="${cx}" cy="${sy}" r="4.8"/>`;
+                  svgInner += `</g>`;
                 }
               }
 
@@ -3659,38 +3846,26 @@
               if (!beat.isRest && beat.notes.length && beat.duration < 4) {
                 const stemTop = tabTopY + 59;
                 const stemBot = tabTopY + 71;
-                svgBody += `<line x1="${cx}" y1="${stemTop}" x2="${cx}" y2="${stemBot}" stroke="#334155" stroke-width="1.2"/>`;
+                svgInner += `<line x1="${cx}" y1="${stemTop}" x2="${cx}" y2="${stemBot}" stroke="#334155" stroke-width="1.2"/>`;
                 if (beat.duration <= 0.5) {
-                  svgBody += `<line x1="${cx}" y1="${stemBot}" x2="${cx + 6}" y2="${stemBot - 2}" stroke="#334155" stroke-width="1.5"/>`;
+                  svgInner += `<line x1="${cx}" y1="${stemBot}" x2="${cx + 6}" y2="${stemBot - 2}" stroke="#334155" stroke-width="1.5"/>`;
                 }
                 if (beat.duration <= 0.25) {
-                  svgBody += `<line x1="${cx}" y1="${stemBot - 3}" x2="${cx + 6}" y2="${stemBot - 5}" stroke="#334155" stroke-width="1.5"/>`;
+                  svgInner += `<line x1="${cx}" y1="${stemBot - 3}" x2="${cx + 6}" y2="${stemBot - 5}" stroke="#334155" stroke-width="1.5"/>`;
                 }
               }
             }
 
-            svgBody += `</g>`;
+            svgInner += `</g>`;
             beatCursorX += slotW;
           });
         });
 
-        svgBody += `</g>`;
-        cursorY += sysHeight + 18;
+        svgInner += `</g>`;
+        allSystemsHtml += `<svg class="score-system-svg" viewBox="0 0 ${svgWidth} ${totalSvgH}" style="width:${scaledWidthPx}px;">${svgInner}</svg>`;
       });
 
-      const scale = state.zoom / 100;
-      svg.setAttribute('viewBox', `0 0 ${svgWidth} ${Math.max(200, cursorY)}`);
-      svg.style.width = `${Math.round(svgWidth * scale)}px`;
-      svg.style.height = 'auto';
-      svg.innerHTML = svgBody;
-    }
-
-    function totalBeatsBefore(beats, targetIdx) {
-      let sum = 0;
-      for (let i = 0; i < targetIdx; i++) {
-        sum += getEffectiveBeatLength(beats[i]);
-      }
-      return sum;
+      svgHost.innerHTML = allSystemsHtml;
     }
 
     function escapeXml(str) {
@@ -3702,12 +3877,19 @@
     }
 
     /* =========================================================================
-       9. WEB AUDIO SYNTHESIZER (GUITAR, BASS, PIANO, DRUMS & DEAD NOTE MUTE)
+       9. POLYPHONIC WEB AUDIO SYNTHESIZER (WITH MASTER COMPRESSOR & GAIN SCALING)
        ========================================================================= */
     function ensureAudioCtx() {
       if (!audioCtx) {
         const Ctx = window.AudioContext || window.webkitAudioContext;
         audioCtx = new Ctx();
+        masterCompressor = audioCtx.createDynamicsCompressor();
+        masterCompressor.threshold.setValueAtTime(-14, audioCtx.currentTime);
+        masterCompressor.knee.setValueAtTime(14, audioCtx.currentTime);
+        masterCompressor.ratio.setValueAtTime(5, audioCtx.currentTime);
+        masterCompressor.attack.setValueAtTime(0.004, audioCtx.currentTime);
+        masterCompressor.release.setValueAtTime(0.16, audioCtx.currentTime);
+        masterCompressor.connect(audioCtx.destination);
       }
       if (audioCtx.state === 'suspended') {
         audioCtx.resume();
@@ -3719,33 +3901,38 @@
       return 440 * Math.pow(2, (midi - 69) / 12);
     }
 
-    function playSynthVoice(ctx, midi, startTime, durationSec, tone, volume, tech = {}) {
-      const gainVal = Math.max(0.01, Math.min(1, volume || 0.8)) * 0.22;
+    function playSynthVoice(ctx, midi, startTime, durationSec, tone, volume, tech = {}, polyCount = 1) {
+      const dest = masterCompressor || ctx.destination;
+      const safeStart = Math.max(ctx.currentTime + 0.005, startTime);
+      // Polyphonic gain scaling prevents chord saturation & silent dropouts
+      const chordScale = 1 / Math.sqrt(Math.max(1, polyCount));
+      const gainVal = Math.max(0.01, Math.min(1, volume || 0.85)) * 0.24 * chordScale;
 
       // Dead Note / Muted String Thump ('X')
       if (tech.deadNote) {
-        const bufferSize = Math.floor(ctx.sampleRate * 0.055);
+        const dur = 0.065;
+        const bufferSize = Math.floor(ctx.sampleRate * dur);
         const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
         const data = noiseBuffer.getChannelData(0);
         for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.012));
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.015));
         }
         const noise = ctx.createBufferSource();
         noise.buffer = noiseBuffer;
 
         const filter = ctx.createBiquadFilter();
         filter.type = 'bandpass';
-        filter.frequency.setValueAtTime(midiToFreq(midi) * 1.4, startTime);
-        filter.Q.setValueAtTime(3.2, startTime);
+        filter.frequency.setValueAtTime(Math.min(1800, Math.max(220, midiToFreq(midi) * 1.3)), safeStart);
+        filter.Q.setValueAtTime(2.8, safeStart);
 
         const g = ctx.createGain();
-        g.gain.setValueAtTime(gainVal * 1.35, startTime);
-        g.gain.exponentialRampToValueAtTime(0.001, startTime + 0.055);
+        g.gain.setValueAtTime(gainVal * 1.6, safeStart);
+        g.gain.exponentialRampToValueAtTime(0.0008, safeStart + dur);
 
         noise.connect(filter);
         filter.connect(g);
-        g.connect(ctx.destination);
-        noise.start(startTime);
+        g.connect(dest);
+        noise.start(safeStart);
         return;
       }
 
@@ -3754,14 +3941,14 @@
         const osc = ctx.createOscillator();
         const g = ctx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(midi < 42 ? 130 : 260, startTime);
-        osc.frequency.exponentialRampToValueAtTime(38, startTime + 0.09);
-        g.gain.setValueAtTime(gainVal * 1.4, startTime);
-        g.gain.exponentialRampToValueAtTime(0.001, startTime + 0.11);
+        osc.frequency.setValueAtTime(midi < 42 ? 135 : 270, safeStart);
+        osc.frequency.exponentialRampToValueAtTime(38, safeStart + 0.09);
+        g.gain.setValueAtTime(gainVal * 1.5, safeStart);
+        g.gain.exponentialRampToValueAtTime(0.0008, safeStart + 0.11);
         osc.connect(g);
-        g.connect(ctx.destination);
-        osc.start(startTime);
-        osc.stop(startTime + 0.12);
+        g.connect(dest);
+        osc.start(safeStart);
+        osc.stop(safeStart + 0.12);
         return;
       }
 
@@ -3774,71 +3961,78 @@
       if (tone === 'bass') {
         osc1.type = 'triangle';
         osc2.type = 'sine';
-        osc2.frequency.setValueAtTime(freq * 0.5, startTime);
+        osc1.frequency.setValueAtTime(freq, safeStart);
+        osc2.frequency.setValueAtTime(freq * 0.5, safeStart);
         filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(650, startTime);
+        filter.frequency.setValueAtTime(680, safeStart);
       } else if (tone === 'overdrive') {
         osc1.type = 'sawtooth';
-        osc2.type = 'square';
-        osc2.detune.setValueAtTime(6, startTime);
+        osc2.type = 'triangle';
+        osc1.frequency.setValueAtTime(freq, safeStart);
+        osc2.frequency.setValueAtTime(freq, safeStart);
+        osc2.detune.setValueAtTime(7, safeStart);
         filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(tech.palmMute ? 750 : 2600, startTime);
+        filter.frequency.setValueAtTime(tech.palmMute ? 760 : 2500, safeStart);
       } else if (tone === 'piano') {
         osc1.type = 'triangle';
         osc2.type = 'sine';
-        osc2.frequency.setValueAtTime(freq * 2, startTime);
+        osc1.frequency.setValueAtTime(freq, safeStart);
+        osc2.frequency.setValueAtTime(freq * 2, safeStart);
         filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(3200, startTime);
+        filter.frequency.setValueAtTime(3200, safeStart);
       } else {
-        // Acoustic & Clean Guitar
+        // Acoustic & Clean Guitar (warm body + string harmonic)
         osc1.type = 'triangle';
         osc2.type = 'sawtooth';
+        osc1.frequency.setValueAtTime(freq, safeStart);
+        osc2.frequency.setValueAtTime(freq, safeStart);
+        osc2.detune.setValueAtTime(3, safeStart);
         filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(tech.palmMute ? 680 : 2100, startTime);
+        filter.frequency.setValueAtTime(tech.palmMute ? 680 : 2150, safeStart);
       }
 
-      osc1.frequency.setValueAtTime(freq, startTime);
-      if (tone !== 'bass' && tone !== 'piano') {
-        osc2.frequency.setValueAtTime(freq, startTime);
-      }
-
-      // Bend / Slide pitch envelope
       if (tech.bend) {
-        osc1.frequency.linearRampToValueAtTime(freq * 1.122, startTime + Math.min(0.25, durationSec * 0.6));
+        const bendTarget = tech.bendLabel === '1/2' ? 1.05946 : 1.12246;
+        osc1.frequency.linearRampToValueAtTime(freq * bendTarget, safeStart + Math.min(0.25, durationSec * 0.55));
+        osc2.frequency.linearRampToValueAtTime(freq * bendTarget, safeStart + Math.min(0.25, durationSec * 0.55));
       }
 
-      const actualDur = tech.palmMute || tech.staccato
-        ? Math.min(0.16, durationSec * 0.45)
-        : (tech.letRing ? durationSec * 1.35 : durationSec);
+      const actualDur = (tech.palmMute || tech.staccato)
+        ? Math.min(0.18, Math.max(0.09, durationSec * 0.45))
+        : Math.max(0.12, tech.letRing ? durationSec * 1.35 : durationSec);
 
-      const peak = tech.accent ? gainVal * 1.35 : (tech.ghost ? gainVal * 0.45 : gainVal);
-      gain.gain.setValueAtTime(0.001, startTime);
-      gain.gain.linearRampToValueAtTime(peak, startTime + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.001, startTime + Math.max(0.08, actualDur));
+      const peak = tech.accent ? gainVal * 1.32 : (tech.ghost ? gainVal * 0.48 : gainVal);
+      gain.gain.setValueAtTime(0.0008, safeStart);
+      gain.gain.linearRampToValueAtTime(peak, safeStart + 0.014);
+      gain.gain.exponentialRampToValueAtTime(0.0008, safeStart + actualDur);
 
       osc1.connect(filter);
       osc2.connect(filter);
       filter.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(dest);
 
-      osc1.start(startTime);
-      osc2.start(startTime);
-      osc1.stop(startTime + actualDur + 0.03);
-      osc2.stop(startTime + actualDur + 0.03);
+      osc1.start(safeStart);
+      osc2.start(safeStart);
+      osc1.stop(safeStart + actualDur + 0.03);
+      osc2.stop(safeStart + actualDur + 0.03);
     }
 
     function playPreviewNotes(notes, tone = 'acoustic', isDead = false) {
       if (!notes || !notes.length) return;
       const ctx = ensureAudioCtx();
       const now = ctx.currentTime + 0.01;
+      const count = notes.length;
       notes.forEach((n, idx) => {
-        playSynthVoice(ctx, n.midi, now + idx * 0.018, 0.45, tone, 0.85, { deadNote: isDead });
+        // Gentle strum stagger (16ms per string) so every chord voice rings clearly
+        playSynthVoice(ctx, n.midi, now + idx * 0.016, 0.55, tone, 0.88, { deadNote: isDead }, count);
       });
     }
 
     /* =========================================================================
-       10. PLAYBACK TRANSPORT & TIMELINE SCRUBBER
+       10. LOOKAHEAD PLAYBACK TRANSPORT & MP3 BACKING SYNC
        ========================================================================= */
+    let schedulerTimerId = null;
+
     function togglePlay() {
       if (state.isPlaying) {
         pausePlayback();
@@ -3847,17 +4041,33 @@
       }
     }
 
-    function startPlayback() {
-      const ctx = ensureAudioCtx();
-      const secPerBeat = 60 / state.bpm;
+    function playFromSelectedBeat() {
+      const tr = getActiveTrack();
+      if (!tr || !tr.beats.length) return;
+      let startBeat = 0;
+      for (let i = 0; i < state.selectedBeatIndex && i < tr.beats.length; i++) {
+        startBeat += getEffectiveBeatLength(tr.beats[i]);
+      }
+      const maxBeats = getSongTotalBeats();
+      const ratio = maxBeats > 0 ? Math.min(1000, Math.round((startBeat / maxBeats) * 1000)) : 0;
+      document.getElementById('timelineSlider').value = ratio;
+      if (state.isPlaying) pausePlayback();
+      startPlayback();
+    }
 
-      // Compute total song length in beats
+    function getSongTotalBeats() {
       let maxBeats = 0;
       state.tracks.forEach(tr => {
         const bSum = tr.beats.reduce((acc, b) => acc + getEffectiveBeatLength(b), 0);
         if (bSum > maxBeats) maxBeats = bSum;
       });
-      if (maxBeats <= 0) return;
+      return Math.max(1, maxBeats);
+    }
+
+    function startPlayback() {
+      const ctx = ensureAudioCtx();
+      const secPerBeat = 60 / state.bpm;
+      const maxBeats = getSongTotalBeats();
       state.totalSongBeats = maxBeats;
 
       const sliderVal = Number(document.getElementById('timelineSlider').value) || 0;
@@ -3868,24 +4078,72 @@
       state.playStartBeatOffset = startBeat;
       updatePlayButtonsUI(true);
 
-      const anySolo = state.tracks.some(t => t.solo);
+      // Sync MP3 backing track if loaded
+      if (state.mp3AudioEl && state.mp3Url) {
+        state.mp3AudioEl.currentTime = startBeat * secPerBeat;
+        state.mp3AudioEl.volume = state.mp3Volume;
+        state.mp3AudioEl.play().catch(() => {});
+      }
 
-      state.tracks.forEach(tr => {
-        if (tr.muted || (anySolo && !tr.solo)) return;
-        let beatCursor = 0;
-        tr.beats.forEach(beat => {
-          const bLen = getEffectiveBeatLength(beat);
-          if (beatCursor + bLen > startBeat && !beat.isRest && beat.notes.length) {
-            const relStartBeats = Math.max(0, beatCursor - startBeat);
-            const audioStart = ctx.currentTime + relStartBeats * secPerBeat + 0.02;
-            const durSec = bLen * secPerBeat;
-            beat.notes.forEach((n, idx) => {
-              playSynthVoice(ctx, n.midi, audioStart + idx * 0.012, durSec, tr.tone, tr.volume, beat.tech);
-            });
-          }
-          beatCursor += bLen;
+      // Precompute beat timelines per track for fast Lookahead Window Scheduling
+      const anySolo = state.tracks.some(t => t.solo);
+      const trackSchedules = state.tracks
+        .filter(tr => !tr.muted && (!anySolo || tr.solo))
+        .map(tr => {
+          let cursor = 0;
+          const items = tr.beats.map(beat => {
+            const len = getEffectiveBeatLength(beat);
+            const item = { beat, startBeat: cursor, len, scheduled: false };
+            cursor += len;
+            return item;
+          });
+          return { track: tr, items };
         });
-      });
+
+      const lookaheadBeats = 2.5; // Schedule 2.5 beats ahead so 1,500+ note MIDI files never choke WebAudio
+
+      function scheduleWindow() {
+        if (!state.isPlaying) return;
+        const elapsedBeats = (ctx.currentTime - state.playStartCtxTime) / secPerBeat;
+        const currBeat = state.playStartBeatOffset + elapsedBeats;
+        const horizonBeat = currBeat + lookaheadBeats;
+
+        trackSchedules.forEach(({ track, items }) => {
+          for (let i = 0; i < items.length; i++) {
+            const it = items[i];
+            if (it.scheduled) continue;
+            if (it.startBeat + it.len <= startBeat) {
+              it.scheduled = true;
+              continue;
+            }
+            if (it.startBeat > horizonBeat) break;
+
+            it.scheduled = true;
+            if (!it.beat.isRest && it.beat.notes.length) {
+              const relBeats = Math.max(0, it.startBeat - currBeat);
+              const audioStart = ctx.currentTime + relBeats * secPerBeat + 0.015;
+              const durSec = it.len * secPerBeat;
+              const polyCount = it.beat.notes.length;
+
+              it.beat.notes.forEach((n, idx) => {
+                playSynthVoice(
+                  ctx,
+                  n.midi,
+                  audioStart + idx * 0.012,
+                  durSec,
+                  track.tone,
+                  track.volume,
+                  it.beat.tech,
+                  polyCount
+                );
+              });
+            }
+          }
+        });
+      }
+
+      scheduleWindow();
+      schedulerTimerId = setInterval(scheduleWindow, 100);
 
       function tick() {
         if (!state.isPlaying) return;
@@ -3906,26 +4164,39 @@
 
     function pausePlayback() {
       state.isPlaying = false;
-      if (state.rafId) cancelAnimationFrame(state.rafId);
+      if (schedulerTimerId) {
+        clearInterval(schedulerTimerId);
+        schedulerTimerId = null;
+      }
+      if (state.rafId) {
+        cancelAnimationFrame(state.rafId);
+        state.rafId = null;
+      }
+      if (state.mp3AudioEl) {
+        state.mp3AudioEl.pause();
+      }
       if (audioCtx) {
         audioCtx.close();
         audioCtx = null;
+        masterCompressor = null;
       }
       updatePlayButtonsUI(false);
     }
 
     function stopPlayback() {
       pausePlayback();
+      if (state.mp3AudioEl) {
+        state.mp3AudioEl.currentTime = 0;
+      }
       document.getElementById('timelineSlider').value = 0;
-      updateTimelineVisuals(0, state.totalSongBeats || 4);
+      updateTimelineVisuals(0, getSongTotalBeats());
       document.querySelectorAll('.note-group.playing').forEach(el => el.classList.remove('playing'));
     }
 
     function scrubTimeline(sliderVal) {
       const wasPlaying = state.isPlaying;
       if (wasPlaying) pausePlayback();
-      const tr = getActiveTrack();
-      const maxBeats = tr ? Math.max(1, tr.beats.reduce((a, b) => a + getEffectiveBeatLength(b), 0)) : 4;
+      const maxBeats = getSongTotalBeats();
       state.totalSongBeats = maxBeats;
       const targetBeat = (Number(sliderVal) / 1000) * maxBeats;
       updateTimelineVisuals(targetBeat, maxBeats);
@@ -3942,9 +4213,9 @@
       const ratio = totalBeats > 0 ? Math.min(1000, Math.round((currBeat / totalBeats) * 1000)) : 0;
       document.getElementById('timelineSlider').value = ratio;
 
-      const measureNum = Math.floor(currBeat / state.beatsPerMeasure) + 1;
-      const beatInMeasure = Math.floor(currBeat % state.beatsPerMeasure) + 1;
-      document.getElementById('timelineMeasureBadge').textContent = `第 ${measureNum} 小節 · 拍 ${beatInMeasure}`;
+      const totalMeasures = Math.max(1, Math.ceil(totalBeats / state.beatsPerMeasure));
+      const currMeasure = Math.min(totalMeasures, Math.floor(currBeat / state.beatsPerMeasure) + 1);
+      document.getElementById('timelineMeasureBadge').textContent = `小節 ${currMeasure} / ${totalMeasures}`;
     }
 
     function highlightBeatAtPosition(currBeat) {
@@ -3968,103 +4239,111 @@
     function formatTime(sec) {
       const m = Math.floor(sec / 60);
       const s = sec % 60;
-      return `${m}:${s < 10 ? '0' : ''}${s}`;
+      return `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
     }
 
     function updatePlayButtonsUI(playing) {
       document.getElementById('playIcon').textContent = playing ? '⏸' : '▶';
-      document.getElementById('playText').textContent = playing ? '暫停試聽' : '播放試聽';
+      document.getElementById('playText').textContent = playing ? '暫停試聽' : '多軌試聽';
       document.getElementById('mobilePlayBtn').textContent = playing ? '⏸ 暫停' : '▶ 播放';
     }
 
     /* =========================================================================
-       11. MULTI-MEASURE MUSICXML EXPORT & A4 PDF PRINT
+       11. MULTI-TRACK MUSICXML EXPORT & A4 PDF PRINT
        ========================================================================= */
     function exportMusicXML() {
-      const tr = getActiveTrack();
-      if (!tr) return;
+      if (!state.tracks.length) return;
       const keyInfo = KEY_SIGNATURES[state.keySig] || KEY_SIGNATURES.C;
-      const clefInfo = CLEF_DEFS[tr.clef || 'treble'] || CLEF_DEFS.treble;
       const divisions = 480;
       const measureCapacity = divisions * state.beatsPerMeasure;
 
-      // Build properly segmented measures so MuseScore / Guitar Pro import cleanly
-      const xmlMeasures = [];
-      let currXmlNotes = '';
-      let currMeasureTicks = 0;
+      let partListXml = '';
+      let partsXml = '';
 
-      const flushMeasure = () => {
-        if (currMeasureTicks < measureCapacity) {
-          const rem = measureCapacity - currMeasureTicks;
-          currXmlNotes += `      <note><rest/><duration>${rem}</duration><type>quarter</type></note>\n`;
-        }
-        xmlMeasures.push(currXmlNotes);
-        currXmlNotes = '';
-        currMeasureTicks = 0;
-      };
+      state.tracks.forEach((tr, tIdx) => {
+        const partId = `P${tIdx + 1}`;
+        const clefInfo = CLEF_DEFS[tr.clef || 'treble'] || CLEF_DEFS.treble;
+        partListXml += `    <score-part id="${partId}"><part-name>${escapeXml(tr.name)}</part-name></score-part>\n`;
 
-      const beats = tr.beats.length ? tr.beats : [makeBeatFromNotes([], 1)];
-      beats.forEach(beat => {
-        const effBeats = getEffectiveBeatLength(beat);
-        let durTicks = Math.max(60, Math.round(effBeats * divisions));
-        if (currMeasureTicks + durTicks > measureCapacity && currMeasureTicks > 0) {
-          flushMeasure();
-        }
-        if (durTicks > measureCapacity) durTicks = measureCapacity;
+        const xmlMeasures = [];
+        let currXmlNotes = '';
+        let currMeasureTicks = 0;
 
-        const xmlType = beat.duration >= 4 ? 'whole'
-          : (beat.duration >= 2 ? 'half'
-          : (beat.duration >= 1 ? 'quarter'
-          : (beat.duration >= 0.5 ? 'eighth' : '16th')));
+        const flushMeasure = () => {
+          if (currMeasureTicks < measureCapacity) {
+            const rem = measureCapacity - currMeasureTicks;
+            currXmlNotes += `      <note><rest/><duration>${rem}</duration><type>quarter</type></note>\n`;
+          }
+          xmlMeasures.push(currXmlNotes);
+          currXmlNotes = '';
+          currMeasureTicks = 0;
+        };
 
-        if (beat.isRest || !beat.notes.length) {
-          currXmlNotes += `      <note>\n        <rest/>\n        <duration>${durTicks}</duration>\n        <type>${xmlType}</type>\n`;
-          if (beat.dotted) currXmlNotes += `        <dot/>\n`;
-          currXmlNotes += `      </note>\n`;
-        } else {
-          beat.notes.forEach((n, idx) => {
-            const pitchNames = ['C','C','D','D','E','F','F','G','G','A','A','B'];
-            const alters     = [ 0,  1,  0,  1,  0,  0,  1,  0,  1,  0,  1,  0 ];
-            const pc = ((n.midi % 12) + 12) % 12;
-            const oct = Math.floor(n.midi / 12) - 1;
+        const beats = tr.beats.length ? tr.beats : [makeBeatFromNotes([], 1)];
+        beats.forEach(beat => {
+          const effBeats = getEffectiveBeatLength(beat);
+          let durTicks = Math.max(60, Math.round(effBeats * divisions));
+          if (currMeasureTicks + durTicks > measureCapacity && currMeasureTicks > 0) {
+            flushMeasure();
+          }
+          if (durTicks > measureCapacity) durTicks = measureCapacity;
 
-            currXmlNotes += `      <note>\n`;
-            if (idx > 0) currXmlNotes += `        <chord/>\n`;
-            currXmlNotes += `        <pitch>\n          <step>${pitchNames[pc]}</step>\n`;
-            if (alters[pc] !== 0) currXmlNotes += `          <alter>${alters[pc]}</alter>\n`;
-            currXmlNotes += `          <octave>${oct}</octave>\n        </pitch>\n`;
-            currXmlNotes += `        <duration>${durTicks}</duration>\n        <type>${xmlType}</type>\n`;
+          const xmlType = beat.duration >= 4 ? 'whole'
+            : (beat.duration >= 2 ? 'half'
+            : (beat.duration >= 1 ? 'quarter'
+            : (beat.duration >= 0.5 ? 'eighth' : '16th')));
+
+          if (beat.isRest || !beat.notes.length) {
+            currXmlNotes += `      <note>\n        <rest/>\n        <duration>${durTicks}</duration>\n        <type>${xmlType}</type>\n`;
             if (beat.dotted) currXmlNotes += `        <dot/>\n`;
-            if (beat.tech.deadNote) currXmlNotes += `        <notehead>x</notehead>\n`;
-            currXmlNotes += `        <notations>\n          <technical>\n            <string>${n.string}</string>\n            <fret>${n.fret}</fret>\n          </technical>\n        </notations>\n`;
             currXmlNotes += `      </note>\n`;
-          });
-        }
+          } else {
+            beat.notes.forEach((n, idx) => {
+              const pitchNames = ['C','C','D','D','E','F','F','G','G','A','A','B'];
+              const alters     = [ 0,  1,  0,  1,  0,  0,  1,  0,  1,  0,  1,  0 ];
+              const pc = ((n.midi % 12) + 12) % 12;
+              const oct = Math.floor(n.midi / 12) - 1;
 
-        currMeasureTicks += durTicks;
-        if (currMeasureTicks >= measureCapacity) {
+              currXmlNotes += `      <note>\n`;
+              if (idx > 0) currXmlNotes += `        <chord/>\n`;
+              currXmlNotes += `        <pitch>\n          <step>${pitchNames[pc]}</step>\n`;
+              if (alters[pc] !== 0) currXmlNotes += `          <alter>${alters[pc]}</alter>\n`;
+              currXmlNotes += `          <octave>${oct}</octave>\n        </pitch>\n`;
+              currXmlNotes += `        <duration>${durTicks}</duration>\n        <type>${xmlType}</type>\n`;
+              if (beat.dotted) currXmlNotes += `        <dot/>\n`;
+              if (beat.tech.deadNote) currXmlNotes += `        <notehead>x</notehead>\n`;
+              currXmlNotes += `        <notations>\n          <technical>\n            <string>${n.string}</string>\n            <fret>${n.fret}</fret>\n          </technical>\n        </notations>\n`;
+              currXmlNotes += `      </note>\n`;
+            });
+          }
+
+          currMeasureTicks += durTicks;
+          if (currMeasureTicks >= measureCapacity) {
+            flushMeasure();
+          }
+        });
+
+        if (currMeasureTicks > 0 || xmlMeasures.length === 0) {
           flushMeasure();
         }
-      });
 
-      if (currMeasureTicks > 0 || xmlMeasures.length === 0) {
-        flushMeasure();
-      }
+        let measuresStr = '';
+        xmlMeasures.forEach((mBody, mIdx) => {
+          measuresStr += `    <measure number="${mIdx + 1}">\n`;
+          if (mIdx === 0) {
+            measuresStr += `      <attributes>\n`;
+            measuresStr += `        <divisions>${divisions}</divisions>\n`;
+            measuresStr += `        <key><fifths>${keyInfo.fifths}</fifths></key>\n`;
+            measuresStr += `        <time><beats>${state.beatsPerMeasure}</beats><beat-type>4</beat-type></time>\n`;
+            measuresStr += `        <clef><sign>${clefInfo.xmlSign}</sign><line>${clefInfo.xmlLine}</line></clef>\n`;
+            measuresStr += `      </attributes>\n`;
+            measuresStr += `      <direction placement="above"><sound tempo="${state.bpm}"/></direction>\n`;
+          }
+          measuresStr += mBody;
+          measuresStr += `    </measure>\n`;
+        });
 
-      let measuresStr = '';
-      xmlMeasures.forEach((mBody, mIdx) => {
-        measuresStr += `    <measure number="${mIdx + 1}">\n`;
-        if (mIdx === 0) {
-          measuresStr += `      <attributes>\n`;
-          measuresStr += `        <divisions>${divisions}</divisions>\n`;
-          measuresStr += `        <key><fifths>${keyInfo.fifths}</fifths></key>\n`;
-          measuresStr += `        <time><beats>${state.beatsPerMeasure}</beats><beat-type>4</beat-type></time>\n`;
-          measuresStr += `        <clef><sign>${clefInfo.xmlSign}</sign><line>${clefInfo.xmlLine}</line></clef>\n`;
-          measuresStr += `      </attributes>\n`;
-          measuresStr += `      <direction placement="above"><sound tempo="${state.bpm}"/></direction>\n`;
-        }
-        measuresStr += mBody;
-        measuresStr += `    </measure>\n`;
+        partsXml += `  <part id="${partId}">\n${measuresStr}  </part>\n`;
       });
 
       const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -4072,34 +4351,52 @@
 <score-partwise version="3.1">
   <work><work-title>${escapeXml(state.title)}</work-title></work>
   <part-list>
-    <score-part id="P1"><part-name>${escapeXml(tr.name)}</part-name></score-part>
-  </part-list>
-  <part id="P1">
-${measuresStr}  </part>
-</score-partwise>`;
+${partListXml}  </part-list>
+${partsXml}</score-partwise>`;
 
       const blob = new Blob([xml], { type: 'application/vnd.recordare.musicxml+xml;charset=utf-8' });
       triggerDownload(blob, `${sanitizeFilename(state.title)}.musicxml`);
-      showToast('已匯出標準多小節 MusicXML（含譜號、多音和弦與消音叉標記）', 'success');
+      showToast(`已匯出完整多軌 MusicXML（共 ${state.tracks.length} 軌、含譜號與消音叉標記）`, 'success');
     }
 
     function printScorePdf() {
       stopPlayback();
       closeTabKeypad();
       closeJianpuEditor();
-      // Temporarily reset zoom to 100% so SVG scales cleanly across A4 page width
-      const prevZoom = state.zoom;
-      const svg = document.getElementById('scoreSvg');
-      if (svg) svg.style.width = '100%';
       setTimeout(() => {
         window.print();
-        if (svg) svg.style.width = `${Math.round(980 * (prevZoom / 100))}px`;
-      }, 120);
+      }, 100);
     }
 
     /* =========================================================================
-       12. MULTI-TRACK MANAGEMENT & UI CONTROL SYNCHRONIZATION
+       12. MULTI-TRACK MIXER, TOPBAR OFFSET SYNC & UI STATE SYNCHRONIZATION
        ========================================================================= */
+    function syncTopbarOffset() {
+      const topbar = document.getElementById('mainTopbar');
+      if (topbar) {
+        const h = topbar.offsetHeight;
+        document.documentElement.style.setProperty('--topbar-offset', `${h}px`);
+      }
+    }
+
+    function resetMixerAndTempo() {
+      state.bpm = state.defaultBpm || 108;
+      state.keySig = state.defaultKeySig || 'C';
+      state.capo = 0;
+      state.tracks.forEach(tr => {
+        tr.volume = 0.88;
+        tr.muted = false;
+        tr.solo = false;
+      });
+      if (state.mp3AudioEl) {
+        state.mp3Volume = 0.75;
+        state.mp3AudioEl.volume = 0.75;
+      }
+      syncAllControlsFromState();
+      renderScore();
+      showToast('已復歸所有音軌音量、調性與原始曲速', 'info');
+    }
+
     function addNewTrack() {
       pushUndo();
       const idx = state.tracks.length + 1;
@@ -4186,6 +4483,8 @@ ${measuresStr}  </part>
       document.getElementById('bpmSlider').value = state.bpm;
       document.getElementById('bpmInput').value = state.bpm;
       document.getElementById('selectKeySig').value = state.keySig;
+      document.getElementById('selectTimeSig').value = String(state.beatsPerMeasure);
+      document.getElementById('selectFretPref').value = state.fretPref;
       document.getElementById('selectCapo').value = String(state.capo);
       document.getElementById('selectTuning').value = state.tuning;
 
@@ -4203,9 +4502,9 @@ ${measuresStr}  </part>
         `;
       }).join('');
 
-      // Render per-track volume sliders
+      // Render per-track + MP3 volume sliders
       const volHost = document.getElementById('trackVolumeStrip');
-      volHost.innerHTML = state.tracks.map(tr => {
+      let volHtml = state.tracks.map(tr => {
         const isAct = tr.id === state.activeTrackId ? 'active-ch' : '';
         const pct = Math.round((tr.volume ?? 0.85) * 100);
         return `
@@ -4217,7 +4516,18 @@ ${measuresStr}  </part>
         `;
       }).join('');
 
-      // Active track inspector fields
+      if (state.mp3Url) {
+        const mp3Pct = Math.round(state.mp3Volume * 100);
+        volHtml += `
+          <div class="vol-channel mp3-ch">
+            <span class="vol-channel-name" title="${escapeXml(state.mp3Name)}">🎵 ${escapeXml(state.mp3Name)}</span>
+            <input type="range" class="vol-slider" min="0" max="1" step="0.05" value="${state.mp3Volume}" oninput="setMp3BackingVolume(this.value)" />
+            <span id="mp3VolVal" class="vol-val" style="color:var(--accent-purple);">${mp3Pct}%</span>
+          </div>
+        `;
+      }
+      volHost.innerHTML = volHtml;
+
       const activeTr = getActiveTrack();
       if (activeTr) {
         document.getElementById('inputActiveTrackName').value = activeTr.name;
@@ -4239,7 +4549,6 @@ ${measuresStr}  </part>
         if (pickBtn) pickBtn.classList.toggle('active', !!(beat && beat.tech && beat.tech.pick));
       }
 
-      // Octave / Accidental / Duration pills
       document.querySelectorAll('#octaveGroup .seg-btn').forEach(btn => {
         btn.classList.toggle('active', Number(btn.dataset.oct) === state.entryOctave);
       });
@@ -4251,10 +4560,12 @@ ${measuresStr}  </part>
       });
       document.getElementById('btnModDotted').classList.toggle('active-amber', state.entryDotted);
       document.getElementById('btnModTriplet').classList.toggle('active-purple', state.entryTriplet);
+
+      syncTopbarOffset();
     }
 
     function setBpm(val) {
-      state.bpm = Math.max(40, Math.min(240, Number(val) || 110));
+      state.bpm = Math.max(40, Math.min(240, Number(val) || 108));
       document.getElementById('bpmSlider').value = state.bpm;
       document.getElementById('bpmInput').value = state.bpm;
       renderScore();
@@ -4264,6 +4575,33 @@ ${measuresStr}  </part>
       pushUndo();
       state.keySig = key;
       renderScore();
+    }
+
+    function setTimeSignature(beatsNum) {
+      pushUndo();
+      state.beatsPerMeasure = Number(beatsNum) || 4;
+      renderScore();
+    }
+
+    function setFretPreference(pref) {
+      pushUndo();
+      state.fretPref = pref;
+      const tr = getActiveTrack();
+      if (tr) {
+        tr.beats.forEach(beat => {
+          if (!beat.isRest && beat.notes.length) {
+            const used = new Set();
+            beat.notes.forEach(n => {
+              const sf = assignStringFretForMidi(n.midi, used);
+              used.add(sf.string);
+              n.string = sf.string;
+              n.fret = sf.fret;
+            });
+          }
+        });
+      }
+      renderScore();
+      showToast('已依指法把位偏好重新計算六線譜指法', 'info');
     }
 
     function setCapo(capoVal) {
@@ -4327,11 +4665,15 @@ ${measuresStr}  </part>
       body.classList.toggle('collapsed', state.drawerCollapsed);
       document.getElementById('drawerChevron').textContent = state.drawerCollapsed ? '▼' : '▲';
       document.getElementById('drawerHandleText').textContent =
-        state.drawerCollapsed ? '展開音軌混音與顯示設定列' : '收合音軌混音與顯示設定列';
+        state.drawerCollapsed ? '展開混音與工具列' : '收合混音與工具列';
+      syncTopbarOffset();
     }
 
     function toggleTheme() {
-      document.body.classList.toggle('theme-light');
+      const isLight = document.body.classList.toggle('theme-light');
+      const btn = document.getElementById('btnThemeToggle');
+      if (btn) btn.textContent = isLight ? '🌙 深色風格' : '☀ 亮白風格';
+      syncTopbarOffset();
     }
 
     function updateSongTitle(val) {
@@ -4349,7 +4691,7 @@ ${measuresStr}  </part>
         item.style.opacity = '0';
         item.style.transform = 'translateY(8px)';
         setTimeout(() => item.remove(), 260);
-      }, 2800);
+      }, 3000);
     }
 
     /* =========================================================================
@@ -4406,7 +4748,13 @@ ${measuresStr}  </part>
     });
 
     window.addEventListener('DOMContentLoaded', () => {
-      // Setup Drag & Drop on MIDI dropzone
+      const topbar = document.getElementById('mainTopbar');
+      if (topbar && typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => syncTopbarOffset());
+        ro.observe(topbar);
+      }
+      window.addEventListener('resize', syncTopbarOffset);
+
       const dz = document.getElementById('midiDropzone');
       if (dz) {
         dz.addEventListener('dragover', (e) => {
@@ -4417,15 +4765,16 @@ ${measuresStr}  </part>
         dz.addEventListener('drop', (e) => {
           e.preventDefault();
           dz.classList.remove('dragover');
-          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-          if (file) {
-            handleMidiUpload({ target: { files: [file], value: '' } }, false);
+          const files = e.dataTransfer && e.dataTransfer.files;
+          if (files && files.length) {
+            handleMidiUpload({ target: { files, value: '' } }, 'newTracks');
           }
         });
       }
 
-      // Load initial preset
-      loadPreset('twinkle');
+      // Load default 16-measure scale & technique preset (Matches Fig.1)
+      loadPreset('scale16');
+      syncTopbarOffset();
     });
   </script>
 </body>
