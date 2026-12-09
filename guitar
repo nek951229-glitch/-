@@ -131,18 +131,18 @@
       background-color: var(--topbar-bg);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 10px 16px;
+      padding: 8px 16px;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
     }
 
     .topbar-inner {
-      max-width: 1640px;
+      max-width: 1720px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand-group {
@@ -153,8 +153,8 @@
     }
 
     .brand-logo {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: var(--radius-md);
       background: linear-gradient(135deg, #0ea5e9, #6366f1);
       display: flex;
@@ -174,7 +174,7 @@
 
     .brand-title {
       margin: 0;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--text-strong);
       letter-spacing: -0.01em;
@@ -192,8 +192,8 @@
     }
 
     .brand-subtitle {
-      margin: 2px 0 0 0;
-      font-size: 12px;
+      margin: 1px 0 0 0;
+      font-size: 11px;
       color: var(--text-secondary);
     }
 
@@ -201,16 +201,16 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: var(--bg-input);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 6px 10px;
+      padding: 5px 9px;
     }
 
     .divider-v {
       width: 1px;
-      height: 20px;
+      height: 18px;
       background: var(--border-subtle);
       margin: 0 2px;
     }
@@ -224,13 +224,13 @@
     }
 
     .bpm-control input[type="range"] {
-      width: 72px;
+      width: 68px;
       accent-color: var(--accent-sky);
       cursor: pointer;
     }
 
     .bpm-number {
-      width: 52px;
+      width: 50px;
       background: var(--bg-panel);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
@@ -239,7 +239,7 @@
       font-size: 12px;
       font-weight: 700;
       text-align: center;
-      padding: 4px 4px;
+      padding: 3px 4px;
     }
 
     /* Playback Timeline Scrub Bar */
@@ -252,7 +252,7 @@
       background: var(--bg-input);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 6px 12px;
+      padding: 5px 12px;
     }
 
     .timeline-time {
@@ -291,7 +291,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     /* =========================================================================
@@ -301,8 +301,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 7px 12px;
+      gap: 5px;
+      padding: 6px 11px;
       border-radius: var(--radius-sm);
       font-family: var(--font-sans);
       font-size: 12px;
@@ -380,7 +380,7 @@
     }
 
     .btn-sm {
-      padding: 5px 9px;
+      padding: 4px 8px;
       font-size: 12px;
     }
 
@@ -400,7 +400,7 @@
       color: var(--text-primary);
       font-family: var(--font-sans);
       font-size: 12px;
-      padding: 7px 10px;
+      padding: 6px 9px;
       outline: none;
     }
 
@@ -409,17 +409,27 @@
     }
 
     /* =========================================================================
-       4. MAIN WORKSPACE GRID
+       4. MAIN WORKSPACE GRID & COLLAPSIBLE LEFT SIDEBAR
        ========================================================================= */
     .workspace {
-      max-width: 1640px;
+      max-width: 1720px;
       width: 100%;
       margin: 0 auto;
-      padding: 14px 16px 32px 16px;
+      padding: 12px 16px 32px 16px;
       display: grid;
-      grid-template-columns: 375px minmax(0, 1fr);
-      gap: 16px;
+      grid-template-columns: 365px minmax(0, 1fr);
+      gap: 14px;
       align-items: start;
+      transition: grid-template-columns 0.2s ease;
+    }
+
+    /* Collapsed Left Sidebar State -> Full-Width Sheet Music */
+    body.sidebar-collapsed .workspace {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.sidebar-collapsed .sidebar {
+      display: none !important;
     }
 
     @media (max-width: 980px) {
@@ -431,7 +441,7 @@
     .sidebar {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       min-width: 0;
     }
 
@@ -439,7 +449,7 @@
       .sidebar {
         position: sticky;
         top: var(--topbar-offset);
-        max-height: calc(100vh - var(--topbar-offset) - 14px);
+        max-height: calc(100vh - var(--topbar-offset) - 12px);
         overflow-y: auto;
         overflow-x: hidden;
         padding-right: 4px;
@@ -452,7 +462,7 @@
       background: var(--bg-panel);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 14px;
+      padding: 13px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     }
 
@@ -529,7 +539,7 @@
       border: 2px dashed var(--border-strong);
       border-radius: var(--radius-md);
       background: rgba(13, 19, 31, 0.7);
-      padding: 14px 12px;
+      padding: 12px 10px;
       text-align: center;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -542,9 +552,9 @@
       background: rgba(56, 189, 248, 0.08);
     }
     .dropzone-icon {
-      width: 34px;
-      height: 34px;
-      margin: 0 auto 6px auto;
+      width: 32px;
+      height: 32px;
+      margin: 0 auto 5px auto;
       border-radius: var(--radius-sm);
       background: var(--bg-hover);
       color: var(--accent-sky);
@@ -559,7 +569,7 @@
       color: var(--text-primary);
     }
     .dropzone-desc {
-      margin: 4px 0 0 0;
+      margin: 3px 0 0 0;
       font-size: 11px;
       color: var(--text-secondary);
       line-height: 1.4;
@@ -776,21 +786,21 @@
     }
 
     /* =========================================================================
-       5. RIGHT WORKSPACE: STICKY MIXER BAR & SHEET MUSIC CANVAS
+       5. RIGHT WORKSPACE: COLLAPSIBLE DRAWER HEADER & SHEET MUSIC CANVAS
        ========================================================================= */
     .main-stage {
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .right-sticky-header {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       background-color: var(--bg-app);
-      padding-bottom: 4px;
+      padding-bottom: 2px;
     }
 
     @media (min-width: 981px) {
@@ -801,6 +811,60 @@
       }
     }
 
+    /* Songsterr-Style Collapsible Drawer Bar & Pill Handle */
+    .drawer-compact-bar {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 6px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .drawer-handle-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 5px 18px;
+      border-radius: 999px;
+      background: var(--bg-hover);
+      border: 1px solid var(--border-strong);
+      color: var(--text-strong);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .drawer-handle-pill:hover {
+      border-color: var(--accent-sky);
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    .drawer-chevron {
+      display: inline-block;
+      font-size: 13px;
+      line-height: 1;
+      color: var(--accent-sky);
+      transition: transform 0.2s ease;
+    }
+
+    .drawer-collapsible-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drawer-collapsible-body.collapsed {
+      display: none !important;
+    }
+
     .gp8-track-bar {
       background: var(--bg-panel);
       border: 1px solid var(--border-subtle);
@@ -809,7 +873,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
     }
 
     .gp8-track-tabs {
@@ -996,15 +1060,15 @@
       background: #ffffff;
       color: #0f172a;
       border-radius: 10px;
-      padding: 20px 22px;
+      padding: 18px 22px;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
-      min-height: 480px;
+      min-height: 540px;
     }
 
     .sheet-header {
       border-bottom: 2px solid #1e293b;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
@@ -1014,9 +1078,9 @@
 
     .sheet-title-input {
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       font-family: var(--font-sans);
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
       color: #0f172a;
       background: transparent;
@@ -1033,8 +1097,8 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
-      margin-top: 6px;
+      gap: 12px;
+      margin-top: 5px;
       font-size: 13px;
       font-weight: 600;
       color: #334155;
@@ -1502,8 +1566,11 @@
   <header id="mainTopbar" class="topbar no-print">
     <div class="topbar-inner">
       
-      <!-- Brand -->
+      <!-- Brand + Sidebar Collapse Button -->
       <div class="brand-group">
+        <button id="btnToggleSidebarTop" type="button" class="btn btn-dark btn-sm" onclick="toggleLeftSidebar()" title="收合或展開左側編輯器，讓右側樂譜空間變大">
+          ◀ 收合編輯
+        </button>
         <div class="brand-logo">
           <svg class="icon-lg" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
@@ -1514,7 +1581,7 @@
             <h1 class="brand-title">龍龍曲譜編輯</h1>
             <span class="badge-pill">多軌和弦 TAB 引擎</span>
           </div>
-          <p class="brand-subtitle">MIDI 多音軌獨立編輯 · 五線譜 ↔ 簡譜 ↔ 吉他六線譜智慧互轉（支援推弦／滑音／技巧符號）</p>
+          <p class="brand-subtitle">MIDI 多音軌獨立編輯 · 五線譜 ↔ 簡譜 ↔ 吉他六線譜智慧互轉</p>
         </div>
       </div>
 
@@ -1563,19 +1630,19 @@
       <div class="export-group">
         <a href="https://github.com/DamRsn/NeuralNote/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-dark" title="前往下載 NeuralNote 音訊轉 MIDI 工具">
           <svg class="icon" width="16" height="16" fill="none" stroke="#8b5cf6" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-          <span>NeuralNote 下載 ↗</span>
+          <span>NeuralNote ↗</span>
         </a>
         <button class="btn btn-dark" onclick="exportMusicXML()">
           <svg class="icon" width="16" height="16" fill="none" stroke="#38bdf8" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-          <span>匯出 MusicXML</span>
+          <span>MusicXML</span>
         </button>
         <button class="btn btn-dark" onclick="exportMIDI()">
-          <svg class="icon" width="16" height="16" fill="none" stroke="#f59e0b" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/></svg>
-          <span>匯出多軌 MIDI</span>
+          <svg class="icon" width="16" height="16" fill="none" stroke="#f59e0b" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/></svg>
+          <span>匯出 MIDI</span>
         </button>
         <button id="btnExportPdf" type="button" class="btn btn-sky" onclick="exportPDF()" title="直接生成並下載標準 A4 多頁 PDF 樂譜檔">
           <svg class="icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          <span>匯出 PDF 樂譜</span>
+          <span>匯出 PDF</span>
         </button>
         <button id="btnThemeToggle" type="button" class="btn btn-dark" onclick="toggleColorTheme()" title="切換深黑 / 亮白介面風格">
           ☀️ 亮白風格
@@ -1609,13 +1676,14 @@
        ======================================================================= -->
   <main class="workspace">
 
-    <!-- LEFT SIDEBAR -->
-    <aside class="sidebar no-print">
+    <!-- LEFT SIDEBAR (COLLAPSIBLE) -->
+    <aside id="leftEditorSidebar" class="sidebar no-print">
 
       <!-- Card 1: MIDI Upload, Built-in Samples & NeuralNote/MuScriptor Info -->
       <section class="card">
         <div class="card-header">
           <h2 class="card-title"><span class="dot dot-sky"></span>匯入多軌 MIDI 與內建示範曲</h2>
+          <button type="button" class="btn btn-dark btn-sm" style="padding:2px 7px; font-size:11px;" onclick="toggleLeftSidebar()" title="收合左側面板">◀ 收起</button>
         </div>
 
         <label class="form-label">內建示範曲（16～24 小節加長完整編曲）</label>
@@ -1784,14 +1852,14 @@
           </div>
         </div>
 
-        <!-- Guitar Articulations & Expression Palette (Bend, Slide, H/P, Vibrato, P.M., Let Ring, Harmonic, Tap, Trill, Accent, Staccato, Pick) -->
+        <!-- Guitar Articulations & Expression Palette -->
         <div style="margin-bottom:8px;">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
             <label class="form-label" style="margin:0; color:var(--accent-sky); font-weight:700;">🎸 吉他技巧符號庫（推弦 / 滑音 / 垂勾 / 揉弦）</label>
             <button type="button" class="btn btn-dark btn-sm" style="padding:2px 6px; font-size:10px;" onclick="clearSelectedNoteTechniques()" title="清除目前選取拍的所有技巧符號">清除技巧</button>
           </div>
           <div class="gp-palette-grid">
-            <button id="btnTechBend" type="button" class="gp-tech-btn" onclick="cycleBendModifier()" title="推弦幅度：½ / Full / 1½ / 推放 / 預推">
+            <button id="btnTechBend" type="button" class="gp-tech-btn" onclick="cycleBendModifier()" title="推弦幅度：½ / Full / 1½ / 推放">
               <span class="tech-sym">⤴</span>
               <span class="tech-lbl" id="lblTechBend">推弦</span>
             </button>
@@ -1833,7 +1901,7 @@
               <span class="tech-sym">•</span>
               <span class="tech-lbl">斷奏</span>
             </button>
-            <button id="btnTechTrill" type="button" class="gp-tech-btn" onclick="toggleGuitarTech('trill')" title="顫音 Trill (tr) / 輪掃 (rasg.)">
+            <button id="btnTechTrill" type="button" class="gp-tech-btn" onclick="toggleGuitarTech('trill')" title="顫音 Trill (tr)">
               <span class="tech-sym">tr</span>
               <span class="tech-lbl">顫音</span>
             </button>
@@ -1890,104 +1958,142 @@
       </section>
     </aside>
 
-    <!-- RIGHT WORKSPACE: STICKY TOP MIXER & FULL-WIDTH SHEET MUSIC -->
+    <!-- RIGHT WORKSPACE: COLLAPSIBLE DRAWER HEADER & FULL-WIDTH SHEET MUSIC -->
     <section class="main-stage">
 
-      <!-- Sticky Top Mixer & Toolbar Block -->
+      <!-- Sticky Top Collapsible Mixer & Toolbar Block (Songsterr-Style Handle) -->
       <div id="rightStickyHeader" class="right-sticky-header no-print">
 
-        <!-- Multi-Track Switcher, Independent Volume Mixer & Inspector -->
-        <div class="gp8-track-bar">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
-            <div id="trackTabsHost" class="gp8-track-tabs"></div>
-            <div style="display:flex; align-items:center; gap:6px;">
-              <button type="button" class="btn btn-sky btn-sm" onclick="addNewTrack()">＋ 新增獨立音軌</button>
-              <button id="btnDeleteTrack" type="button" class="btn btn-danger btn-sm" onclick="deleteActiveTrack()">刪除目前音軌</button>
-            </div>
+        <!-- Always-Visible Compact Drawer Handle Bar -->
+        <div class="drawer-compact-bar">
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <button id="btnToggleSidebarDrawer" type="button" class="btn btn-dark btn-sm" onclick="toggleLeftSidebar()" title="收合或展開左側編輯器">
+              ◀ 收合左側編輯
+            </button>
+            <span id="compactTrackSummary" class="badge-pill" style="font-family:var(--font-sans); font-weight:700;">音軌 1</span>
+            <button id="btnCompactMute" type="button" class="ms-btn" style="padding:3px 7px; font-size:11px;" onclick="toggleActiveTrackMute()" title="靜音目前音軌 (M)">M</button>
+            <button id="btnCompactSolo" type="button" class="ms-btn" style="padding:3px 7px; font-size:11px;" onclick="toggleActiveTrackSolo()" title="獨奏目前音軌 (S)">S</button>
           </div>
 
-          <!-- Per-Instrument Independent Volume Control Strip -->
-          <div id="trackVolumeHost" class="track-volume-strip"></div>
+          <!-- Center Collapsible Pill Handle -->
+          <button id="btnToggleTopDrawer" type="button" class="drawer-handle-pill" onclick="toggleTopMixerDrawer()" title="點擊收起或展開多軌混音器、音量滑桿與顯示設定">
+            <span id="topDrawerChevron" class="drawer-chevron">⌃</span>
+            <span id="topDrawerLabel">收起混音與工具列</span>
+          </button>
 
-          <div class="gp8-track-inspector">
-            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-              <span style="color:var(--text-secondary); font-weight:600;">音軌名稱：</span>
-              <input id="inputActiveTrackName" class="form-input" style="width:155px; padding:4px 8px;" type="text" onchange="renameActiveTrack(this.value)" />
+          <!-- Quick View Checkboxes (Accessible even when drawer is collapsed) -->
+          <div class="check-group" style="gap:8px;">
+            <label class="check-label" title="顯示五線譜">
+              <input id="chkStaff" type="checkbox" checked onchange="syncViewCheckboxes('staff', this.checked)" />
+              <span>五線</span>
+            </label>
+            <label class="check-label" title="顯示簡譜">
+              <input id="chkJianpu" type="checkbox" checked onchange="syncViewCheckboxes('jianpu', this.checked)" />
+              <span>簡譜</span>
+            </label>
+            <label class="check-label" title="顯示吉他六線譜">
+              <input id="chkTab" type="checkbox" checked onchange="syncViewCheckboxes('tab', this.checked)" />
+              <span>TAB</span>
+            </label>
+          </div>
+        </div>
 
-              <span style="color:var(--text-secondary); font-weight:600;">音色：</span>
-              <select id="selectActiveTrackTone" class="form-select" style="width:auto; padding:4px 8px;" onchange="changeActiveTrackTone(this.value)">
-                <option value="acoustic">🎸 木吉他 (Acoustic)</option>
-                <option value="clean">⚡ 清音吉他 (Clean)</option>
-                <option value="distortion">🔥 失真吉他 (Distortion)</option>
-                <option value="piano">🎹 鋼琴 (Piano)</option>
-                <option value="bass">🎸 電貝斯 (Bass)</option>
-                <option value="drums">🥁 爵士鼓組 (Drums)</option>
-              </select>
+        <!-- Collapsible Drawer Body -->
+        <div id="topDrawerBody" class="drawer-collapsible-body">
 
-              <span style="color:var(--text-secondary); font-weight:600;">吉他調音：</span>
-              <select id="selectActiveTrackTuning" class="form-select" style="width:auto; padding:4px 8px;" onchange="changeActiveTrackTuning(this.value)">
-                <option value="standard">標準調弦 (E A D G B E)</option>
-                <option value="drop_d">Drop D (D A D G B E)</option>
-                <option value="half_down">降半音 (E♭ A♭ D♭ G♭ B♭ E♭)</option>
-                <option value="full_down">降全音 (D G C F A D)</option>
-                <option value="open_g">Open G (D G D G B D)</option>
-              </select>
-
-              <div style="display:inline-flex; align-items:center; gap:4px;">
-                <button type="button" class="btn btn-dark btn-sm" onclick="shiftActiveTrackPitch(-12)" title="整軌降低一個八度 (-12 半音)">低八度 (-8va)</button>
-                <button type="button" class="btn btn-dark btn-sm" onclick="shiftActiveTrackPitch(12)" title="整軌升高一個八度 (+12 半音)">高八度 (+8va)</button>
-                <button type="button" class="btn btn-dark btn-sm" onclick="shiftActiveTrackPitch(-1)" title="整軌降半音">-1半音</button>
-                <button type="button" class="btn btn-dark btn-sm" onclick="shiftActiveTrackPitch(1)" title="整軌升半音">+1半音</button>
+          <!-- Multi-Track Switcher, Independent Volume Mixer & Inspector -->
+          <div class="gp8-track-bar">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+              <div id="trackTabsHost" class="gp8-track-tabs"></div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <button type="button" class="btn btn-sky btn-sm" onclick="addNewTrack()">＋ 新增獨立音軌</button>
+                <button id="btnDeleteTrack" type="button" class="btn btn-danger btn-sm" onclick="deleteActiveTrack()">刪除目前音軌</button>
               </div>
             </div>
-            <div id="tabCursorStatus" style="font-family:var(--font-mono); font-size:11px; color:var(--accent-sky);">
-              TAB 游標：點擊六線譜任意琴弦格子（含空白拍格）可直接輸入格數 0~22，並套用推弦／滑音
+
+            <!-- Per-Instrument Independent Volume Control Strip -->
+            <div id="trackVolumeHost" class="track-volume-strip"></div>
+
+            <div class="gp8-track-inspector">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                <span style="color:var(--text-secondary); font-weight:600;">音軌名稱：</span>
+                <input id="inputActiveTrackName" class="form-input" style="width:155px; padding:4px 8px;" type="text" onchange="renameActiveTrack(this.value)" />
+
+                <span style="color:var(--text-secondary); font-weight:600;">音色：</span>
+                <select id="selectActiveTrackTone" class="form-select" style="width:auto; padding:4px 8px;" onchange="changeActiveTrackTone(this.value)">
+                  <option value="acoustic">🎸 木吉他 (Acoustic)</option>
+                  <option value="clean">⚡ 清音吉他 (Clean)</option>
+                  <option value="distortion">🔥 失真吉他 (Distortion)</option>
+                  <option value="piano">🎹 鋼琴 (Piano)</option>
+                  <option value="bass">🎸 電貝斯 (Bass)</option>
+                  <option value="drums">🥁 爵士鼓組 (Drums)</option>
+                </select>
+
+                <span style="color:var(--text-secondary); font-weight:600;">吉他調音：</span>
+                <select id="selectActiveTrackTuning" class="form-select" style="width:auto; padding:4px 8px;" onchange="changeActiveTrackTuning(this.value)">
+                  <option value="standard">標準調弦 (E A D G B E)</option>
+                  <option value="drop_d">Drop D (D A D G B E)</option>
+                  <option value="half_down">降半音 (E♭ A♭ D♭ G♭ B♭ E♭)</option>
+                  <option value="full_down">降全音 (D G C F A D)</option>
+                  <option value="open_g">Open G (D G D G B D)</option>
+                </select>
+
+                <div style="display:inline-flex; align-items:center; gap:4px;">
+                  <button type="button" class="btn btn-dark btn-sm" onclick="shiftActiveTrackPitch(-12)" title="整軌降低一個八度 (-12 半音)">低八度 (-8va)</button>
+                  <button type="button" class="btn btn-dark btn-sm" onclick="shiftActiveTrackPitch(12)" title="整軌升高一個八度 (+12 半音)">高八度 (+8va)</button>
+                  <button type="button" class="btn btn-dark btn-sm" onclick="shiftActiveTrackPitch(-1)" title="整軌降半音">-1半音</button>
+                  <button type="button" class="btn btn-dark btn-sm" onclick="shiftActiveTrackPitch(1)" title="整軌升半音">+1半音</button>
+                </div>
+              </div>
+              <div id="tabCursorStatus" style="font-family:var(--font-mono); font-size:11px; color:var(--accent-sky);">
+                TAB 游標：點擊六線譜任意琴弦格子（含空白拍格）可直接輸入格數 0~22，並套用推弦／滑音
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- View Toolbar -->
-        <div class="view-toolbar">
-          <div class="check-group">
-            <strong style="color:var(--text-strong);">輸出顯示譜表：</strong>
-            <label class="check-label">
-              <input id="chkStaff" type="checkbox" checked onchange="renderSheetMusic()" />
-              <span>五線譜 (Staff)</span>
-            </label>
-            <label class="check-label">
-              <input id="chkJianpu" type="checkbox" checked onchange="renderSheetMusic()" />
-              <span>簡譜 (Jianpu)</span>
-            </label>
-            <label class="check-label">
-              <input id="chkTab" type="checkbox" checked onchange="renderSheetMusic()" />
-              <span>吉他六線譜 (TAB)</span>
-            </label>
+          <!-- View Toolbar -->
+          <div class="view-toolbar">
+            <div class="check-group">
+              <strong style="color:var(--text-strong);">輸出顯示譜表：</strong>
+              <label class="check-label">
+                <input id="chkStaffFull" type="checkbox" checked onchange="syncViewCheckboxes('staff', this.checked)" />
+                <span>五線譜 (Staff)</span>
+              </label>
+              <label class="check-label">
+                <input id="chkJianpuFull" type="checkbox" checked onchange="syncViewCheckboxes('jianpu', this.checked)" />
+                <span>簡譜 (Jianpu)</span>
+              </label>
+              <label class="check-label">
+                <input id="chkTabFull" type="checkbox" checked onchange="syncViewCheckboxes('tab', this.checked)" />
+                <span>吉他六線譜 (TAB)</span>
+              </label>
+            </div>
+
+            <div class="zoom-group">
+              <label class="check-label" style="color:var(--accent-emerald); font-weight:700;" title="播放試聽時自動捲動畫面跟隨目前正在演奏的樂譜行">
+                <input id="chkNoteFollow" type="checkbox" checked />
+                <span>🎯 樂譜音符跟隨</span>
+              </label>
+              <div class="divider-v"></div>
+              <label for="selectZoom">譜面縮放：</label>
+              <select id="selectZoom" class="form-select" style="width:auto; padding:4px 8px;" onchange="onZoomChange(this.value)">
+                <option value="80">80%</option>
+                <option value="90">90%</option>
+                <option value="100" selected>100% (標準)</option>
+                <option value="115">115%</option>
+                <option value="130">130%</option>
+                <option value="150">150%</option>
+              </select>
+            </div>
           </div>
 
-          <div class="zoom-group">
-            <label class="check-label" style="color:var(--accent-emerald); font-weight:700;" title="播放試聽時自動捲動畫面跟隨目前正在演奏的樂譜行">
-              <input id="chkNoteFollow" type="checkbox" checked />
-              <span>🎯 樂譜音符跟隨</span>
-            </label>
-            <div class="divider-v"></div>
-            <label for="selectZoom">譜面縮放：</label>
-            <select id="selectZoom" class="form-select" style="width:auto; padding:4px 8px;" onchange="onZoomChange(this.value)">
-              <option value="80">80%</option>
-              <option value="90">90%</option>
-              <option value="100" selected>100% (標準)</option>
-              <option value="115">115%</option>
-              <option value="130">130%</option>
-              <option value="150">150%</option>
-            </select>
+          <!-- Interactive Tip Banner -->
+          <div class="tip-banner">
+            <svg class="icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>操作提示：點選上方<strong>「⌃ 收起混音與工具列」</strong>或左側<strong>「◀ 收合左側編輯」</strong>可一鍵擴大樂譜閱讀空間！</span>
           </div>
-        </div>
 
-        <!-- Interactive Tip Banner -->
-        <div class="tip-banner">
-          <svg class="icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          <span>操作提示：點選六線譜任意格子後，可點擊左側<strong>「⤴ 推弦 / ／ 滑音 / ⌒ H/P / 〰 揉弦 / P.M.」</strong>即時加上吉他技巧，試聽時也會真實推出彎音與滑音！</span>
         </div>
-
       </div>
 
       <!-- Full-Width White Sheet Music Canvas -->
@@ -2158,6 +2264,8 @@
       pickStroke: ''
     };
 
+    let isSidebarCollapsed = false;
+    let isTopDrawerCollapsed = false;
     let selectedNoteIdx = -1;
     let activeTabString = 1;
     let fretInputBuffer = '';
@@ -2175,14 +2283,12 @@
     let activeVoices = [];
     const MAX_POLYPHONY = 48;
     let trackGainNodes = {};
-    let distortionBusNodes = {};
     let isPlaying = false;
     let playTimers = [];
     let playbackOffsetSec = 0;
     let playbackStartTimePerf = 0;
     let playbackRafId = null;
     let isScrubbingTimeline = false;
-    let wasPlayingBeforeScrub = false;
     let mp3State = {
       url: '',
       name: '',
@@ -2259,360 +2365,72 @@
       renderSheetMusic();
       showToast(`已一鍵復歸：音量 100%、音高還原 (${KEY_DEFS[scoreIR.keySignature]?.name || scoreIR.keySignature})、曲速 ${targetBpm} BPM`, 'success');
     }
-    /**
-     * 2. BUILT-IN EXTENDED SAMPLE SONGS (WITH BEND, SLIDE, H/P & VIBRATO DEMOS)
+/**
+     * 2. COLLAPSIBLE SIDEBAR, TOP MIXER DRAWER & LAYOUT SYNC
      */
-    function buildBoomTssDrumTrack(totalMeasures) {
-      const notes = [];
-      for (let m = 0; m < totalMeasures; m++) {
-        if (m === 0) {
-          notes.push(
-            { chordMidis: [36, 49], duration: 0.5 },
-            { chordMidis: [42], duration: 0.5 },
-            { chordMidis: [38, 42], duration: 0.5 },
-            { chordMidis: [42], duration: 0.5 },
-            { chordMidis: [36, 42], duration: 0.5 },
-            { chordMidis: [36, 42], duration: 0.5 },
-            { chordMidis: [38, 42], duration: 0.5 },
-            { chordMidis: [42], duration: 0.5 }
-          );
-        } else if (m === totalMeasures - 1) {
-          notes.push(
-            { chordMidis: [36, 42], duration: 0.5 },
-            { chordMidis: [42], duration: 0.5 },
-            { chordMidis: [38, 42], duration: 0.5 },
-            { chordMidis: [42], duration: 0.5 },
-            { chordMidis: [48], duration: 0.25 },
-            { chordMidis: [45], duration: 0.25 },
-            { chordMidis: [43], duration: 0.5 },
-            { chordMidis: [36, 49], duration: 1.0 }
-          );
-        } else if ((m + 1) % 4 === 0) {
-          notes.push(
-            { chordMidis: [36, 42], duration: 0.5 },
-            { chordMidis: [42], duration: 0.5 },
-            { chordMidis: [38, 42], duration: 0.5 },
-            { chordMidis: [42], duration: 0.5 },
-            { chordMidis: [48], duration: 0.5 },
-            { chordMidis: [45], duration: 0.5 },
-            { chordMidis: [43], duration: 0.5 },
-            { chordMidis: [36, 46], duration: 0.5 }
-          );
-        } else {
-          notes.push(
-            { chordMidis: [36, 42], duration: 0.5 },
-            { chordMidis: [42], duration: 0.5 },
-            { chordMidis: [38, 42], duration: 0.5 },
-            { chordMidis: [42], duration: 0.5 },
-            { chordMidis: [36, 42], duration: 0.5 },
-            { chordMidis: [36, 42], duration: 0.5 },
-            { chordMidis: [38, 42], duration: 0.5 },
-            { chordMidis: [46], duration: 0.5 }
-          );
-        }
-      }
-      return notes;
+    function toggleLeftSidebar() {
+      isSidebarCollapsed = !isSidebarCollapsed;
+      document.body.classList.toggle('sidebar-collapsed', isSidebarCollapsed);
+
+      const topBtn = document.getElementById('btnToggleSidebarTop');
+      const drawerBtn = document.getElementById('btnToggleSidebarDrawer');
+      if (topBtn) topBtn.textContent = isSidebarCollapsed ? '▶ 展開編輯' : '◀ 收合編輯';
+      if (drawerBtn) drawerBtn.textContent = isSidebarCollapsed ? '▶ 展開左側編輯' : '◀ 收合左側編輯';
+
+      syncStickyLayoutOffsets();
+      showToast(isSidebarCollapsed ? '已收合左側編輯器，擴大樂譜閱讀空間' : '已展開左側編輯器', 'info');
     }
 
-    const SAMPLE_SONGS = {
-      guitar_scale: {
-        title: '吉他全音階與推弦滑音技巧練習曲 (16小節)',
-        keySignature: 'C',
-        timeSignature: [4, 4],
-        tempo: 104,
-        tracks: [
-          {
-            name: '音軌 1 · 木吉他全音階主奏 (Acoustic)',
-            tone: 'acoustic',
-            tuning: 'standard',
-            notes: [
-              { midi: 48, duration: 1 }, { midi: 50, duration: 1, legato: true }, { midi: 52, duration: 1 }, { midi: 53, duration: 1 },
-              { midi: 55, duration: 1, slide: 'legato' }, { midi: 57, duration: 1 }, { midi: 59, duration: 1 }, { midi: 60, duration: 1, vibrato: true },
-              { midi: 60, duration: 1 }, { midi: 62, duration: 1 }, { midi: 64, duration: 1, bend: 1, bendType: 'bend' }, { midi: 65, duration: 1 },
-              { midi: 67, duration: 1 }, { midi: 69, duration: 1, bend: 1, bendType: 'bend_release' }, { midi: 71, duration: 1 }, { midi: 72, duration: 1, vibrato: true },
-              { midi: 72, duration: 1 }, { midi: 71, duration: 1 }, { midi: 69, duration: 1, slide: 'shift' }, { midi: 67, duration: 1 },
-              { midi: 65, duration: 1 }, { midi: 64, duration: 1, legato: true }, { midi: 62, duration: 1 }, { midi: 60, duration: 1 },
-              { midi: 60, duration: 1 }, { midi: 59, duration: 1 }, { midi: 57, duration: 1 }, { midi: 55, duration: 1 },
-              { midi: 53, duration: 1 }, { midi: 52, duration: 1 }, { midi: 50, duration: 1 }, { midi: 48, duration: 1 },
-              { midi: 48, duration: 0.5, palmMute: true }, { midi: 52, duration: 0.5, palmMute: true }, { midi: 50, duration: 0.5, palmMute: true }, { midi: 53, duration: 0.5, palmMute: true },
-              { midi: 52, duration: 0.5 }, { midi: 55, duration: 0.5 }, { midi: 53, duration: 0.5 }, { midi: 57, duration: 0.5 },
-              { midi: 55, duration: 0.5 }, { midi: 59, duration: 0.5 }, { midi: 57, duration: 0.5 }, { midi: 60, duration: 0.5 },
-              { midi: 59, duration: 0.5 }, { midi: 62, duration: 0.5 }, { midi: 60, duration: 1, harmonic: true },
-              { midi: 60, duration: 0.5 }, { midi: 64, duration: 0.5 }, { midi: 62, duration: 0.5 }, { midi: 65, duration: 0.5 },
-              { midi: 64, duration: 0.5 }, { midi: 67, duration: 0.5 }, { midi: 65, duration: 0.5 }, { midi: 69, duration: 0.5 },
-              { midi: 67, duration: 0.5 }, { midi: 71, duration: 0.5 }, { midi: 69, duration: 0.5 }, { midi: 72, duration: 0.5 },
-              { midi: 71, duration: 0.5 }, { midi: 74, duration: 0.5, bend: 1, bendType: 'bend' }, { midi: 72, duration: 1, vibrato: true },
-              { midi: 72, duration: 0.25 }, { midi: 71, duration: 0.25 }, { midi: 69, duration: 0.25 }, { midi: 67, duration: 0.25 },
-              { midi: 65, duration: 0.25 }, { midi: 64, duration: 0.25 }, { midi: 62, duration: 0.25 }, { midi: 60, duration: 0.25 },
-              { midi: 59, duration: 0.25 }, { midi: 57, duration: 0.25 }, { midi: 55, duration: 0.25 }, { midi: 53, duration: 0.25 },
-              { midi: 52, duration: 0.25 }, { midi: 50, duration: 0.25 }, { midi: 48, duration: 0.5 },
-              { midi: 48, duration: 0.5 }, { midi: 52, duration: 0.5 }, { midi: 55, duration: 0.5 }, { midi: 60, duration: 0.5 },
-              { midi: 64, duration: 0.5 }, { midi: 67, duration: 0.5 }, { midi: 72, duration: 1, harmonic: true },
-              { chordMidis: [48, 52, 55, 60, 64], duration: 4, strum: 'down', letRing: true }
-            ]
-          },
-          {
-            name: '音軌 2 · 電貝斯低音律動 (Bass)',
-            tone: 'bass',
-            tuning: 'standard',
-            notes: [
-              { midi: 36, duration: 2 }, { midi: 43, duration: 2 },
-              { midi: 36, duration: 2 }, { midi: 43, duration: 2 },
-              { midi: 45, duration: 2 }, { midi: 40, duration: 2 },
-              { midi: 41, duration: 2 }, { midi: 43, duration: 2 },
-              { midi: 36, duration: 2 }, { midi: 43, duration: 2 },
-              { midi: 45, duration: 2 }, { midi: 40, duration: 2 },
-              { midi: 41, duration: 2 }, { midi: 43, duration: 2 },
-              { midi: 36, duration: 2 }, { midi: 43, duration: 2 },
-              { midi: 36, duration: 2 }, { midi: 43, duration: 2 },
-              { midi: 45, duration: 2 }, { midi: 40, duration: 2 },
-              { midi: 41, duration: 2 }, { midi: 43, duration: 2 },
-              { midi: 36, duration: 2 }, { midi: 43, duration: 2 },
-              { midi: 36, duration: 4 },
-              { midi: 41, duration: 2 }, { midi: 43, duration: 2 },
-              { midi: 36, duration: 4 },
-              { midi: 36, duration: 4 }
-            ]
-          },
-          {
-            name: '音軌 3 · 動疵打疵爵士鼓組 (Drums)',
-            tone: 'drums',
-            tuning: 'standard',
-            notes: buildBoomTssDrumTrack(16)
-          }
-        ]
-      },
-      twinkle: {
-        title: '《小星星》完整主題與變奏雙軌合奏版 (24小節)',
-        keySignature: 'C',
-        timeSignature: [4, 4],
-        tempo: 104,
-        tracks: [
-          {
-            name: '音軌 1 · 鋼琴主旋律與變奏 (Piano)',
-            tone: 'piano',
-            tuning: 'standard',
-            notes: [
-              { midi: 60, duration: 1 }, { midi: 60, duration: 1 },
-              { midi: 67, duration: 1 }, { midi: 67, duration: 1 },
-              { midi: 69, duration: 1 }, { midi: 69, duration: 1 },
-              { midi: 67, duration: 2 },
-              { midi: 65, duration: 1 }, { midi: 65, duration: 1 },
-              { midi: 64, duration: 1 }, { midi: 64, duration: 1 },
-              { midi: 62, duration: 1 }, { midi: 62, duration: 1 },
-              { midi: 60, duration: 2 },
-              { midi: 67, duration: 1 }, { midi: 67, duration: 1 },
-              { midi: 65, duration: 1 }, { midi: 65, duration: 1 },
-              { midi: 64, duration: 1 }, { midi: 64, duration: 1 },
-              { midi: 62, duration: 2 },
-              { midi: 67, duration: 1 }, { midi: 67, duration: 1 },
-              { midi: 65, duration: 1 }, { midi: 65, duration: 1 },
-              { midi: 64, duration: 1 }, { midi: 64, duration: 1 },
-              { midi: 62, duration: 2 },
-              { midi: 60, duration: 1 }, { midi: 60, duration: 1 },
-              { midi: 67, duration: 1 }, { midi: 67, duration: 1 },
-              { midi: 69, duration: 1 }, { midi: 69, duration: 1 },
-              { midi: 67, duration: 2 },
-              { midi: 65, duration: 1 }, { midi: 65, duration: 1 },
-              { midi: 64, duration: 1 }, { midi: 64, duration: 1 },
-              { midi: 62, duration: 1 }, { midi: 62, duration: 1 },
-              { midi: 60, duration: 2 },
-              { midi: 60, duration: 0.5 }, { midi: 64, duration: 0.5 }, { midi: 67, duration: 0.5 }, { midi: 64, duration: 0.5 },
-              { midi: 67, duration: 0.5 }, { midi: 72, duration: 0.5 }, { midi: 71, duration: 0.5 }, { midi: 67, duration: 0.5 },
-              { midi: 69, duration: 0.5 }, { midi: 72, duration: 0.5 }, { midi: 69, duration: 0.5 }, { midi: 65, duration: 0.5 },
-              { midi: 67, duration: 2 },
-              { midi: 65, duration: 0.5 }, { midi: 69, duration: 0.5 }, { midi: 65, duration: 0.5 }, { midi: 62, duration: 0.5 },
-              { midi: 64, duration: 0.5 }, { midi: 67, duration: 0.5 }, { midi: 64, duration: 0.5 }, { midi: 60, duration: 0.5 },
-              { midi: 62, duration: 0.5 }, { midi: 65, duration: 0.5 }, { midi: 62, duration: 0.5 }, { midi: 59, duration: 0.5 },
-              { midi: 60, duration: 2 },
-              { midi: 60, duration: 1 }, { midi: 60, duration: 1 },
-              { midi: 67, duration: 1 }, { midi: 67, duration: 1 },
-              { midi: 69, duration: 1 }, { midi: 69, duration: 1 },
-              { midi: 67, duration: 2 },
-              { midi: 65, duration: 1 }, { midi: 64, duration: 1 },
-              { midi: 62, duration: 1 }, { midi: 59, duration: 1 },
-              { chordMidis: [60, 64, 67, 72], duration: 4 }
-            ]
-          },
-          {
-            name: '音軌 2 · 木吉他和弦伴奏 (Acoustic)',
-            tone: 'acoustic',
-            tuning: 'standard',
-            notes: [
-              { chordMidis: [48, 52, 55], duration: 2, strum: 'down' }, { chordMidis: [48, 52, 55], duration: 2, strum: 'down' },
-              { chordMidis: [41, 48, 53], duration: 2, strum: 'down' }, { chordMidis: [48, 52, 55], duration: 2, strum: 'down' },
-              { chordMidis: [41, 48, 53], duration: 2, strum: 'down' }, { chordMidis: [48, 52, 55], duration: 2, strum: 'down' },
-              { chordMidis: [43, 47, 50], duration: 2, strum: 'down' }, { chordMidis: [48, 52, 55], duration: 2, strum: 'down' },
-              { chordMidis: [48, 52, 55], duration: 2, strum: 'down' }, { chordMidis: [41, 48, 53], duration: 2, strum: 'down' },
-              { chordMidis: [48, 52, 55], duration: 2, strum: 'down' }, { chordMidis: [43, 47, 50], duration: 2, strum: 'down' },
-              { chordMidis: [48, 52, 55], duration: 2, strum: 'down' }, { chordMidis: [41, 48, 53], duration: 2, strum: 'down' },
-              { chordMidis: [48, 52, 55], duration: 2, strum: 'down' }, { chordMidis: [43, 47, 50], duration: 2, strum: 'down' },
-              { chordMidis: [48, 52, 55], duration: 2, strum: 'down' }, { chordMidis: [48, 52, 55], duration: 2, strum: 'down' },
-              { chordMidis: [41, 48, 53], duration: 2, strum: 'down' }, { chordMidis: [48, 52, 55], duration: 2, strum: 'down' },
-              { chordMidis: [41, 48, 53], duration: 2, strum: 'down' }, { chordMidis: [48, 52, 55], duration: 2, strum: 'down' },
-              { chordMidis: [43, 47, 50], duration: 2, strum: 'down' }, { chordMidis: [48, 52, 55], duration: 2, strum: 'down' },
-              { chordMidis: [48, 52, 55], duration: 2, strum: 'down' }, { chordMidis: [48, 52, 55], duration: 2, strum: 'down' },
-              { chordMidis: [41, 48, 53], duration: 2, strum: 'down' }, { chordMidis: [48, 52, 55], duration: 2, strum: 'down' },
-              { chordMidis: [41, 48, 53], duration: 2, strum: 'down' }, { chordMidis: [48, 52, 55], duration: 2, strum: 'down' },
-              { chordMidis: [43, 47, 50], duration: 2, strum: 'down' }, { chordMidis: [48, 52, 55], duration: 2, strum: 'down' },
-              { chordMidis: [48, 52, 55], duration: 2, strum: 'down' }, { chordMidis: [48, 52, 55], duration: 2, strum: 'down' },
-              { chordMidis: [41, 48, 53], duration: 2, strum: 'down' }, { chordMidis: [48, 52, 55], duration: 2, strum: 'down' },
-              { chordMidis: [41, 48, 53], duration: 2, strum: 'down' }, { chordMidis: [43, 47, 50], duration: 2, strum: 'down' },
-              { chordMidis: [48, 52, 55, 60, 64], duration: 4, strum: 'down' }
-            ]
-          }
-        ]
-      },
-      canon: {
-        title: '《卡農經典變奏曲》D大調完整版 (16小節)',
-        keySignature: 'D',
-        timeSignature: [4, 4],
-        tempo: 88,
-        tracks: [
-          {
-            name: '音軌 1 · 清音電吉他主奏 (Clean)',
-            tone: 'clean',
-            tuning: 'standard',
-            notes: [
-              { midi: 66, duration: 1, vibrato: true }, { midi: 64, duration: 1 },
-              { midi: 62, duration: 1 }, { midi: 61, duration: 1 },
-              { midi: 59, duration: 1 }, { midi: 57, duration: 1 },
-              { midi: 59, duration: 1, slide: 'legato' }, { midi: 61, duration: 1 },
-              { midi: 62, duration: 0.5 }, { midi: 66, duration: 0.5 },
-              { midi: 69, duration: 0.5 }, { midi: 67, duration: 0.5 },
-              { midi: 66, duration: 0.5 }, { midi: 62, duration: 0.5 },
-              { midi: 66, duration: 0.5 }, { midi: 64, duration: 0.5 },
-              { midi: 62, duration: 0.5 }, { midi: 59, duration: 0.5 },
-              { midi: 62, duration: 0.5 }, { midi: 69, duration: 0.5 },
-              { midi: 67, duration: 0.5 }, { midi: 71, duration: 0.5, bend: 1, bendType: 'bend' },
-              { midi: 69, duration: 0.5 }, { midi: 67, duration: 0.5 },
-              { midi: 66, duration: 0.25 }, { midi: 62, duration: 0.25 }, { midi: 64, duration: 0.25 }, { midi: 66, duration: 0.25 },
-              { midi: 54, duration: 0.25 }, { midi: 55, duration: 0.25 }, { midi: 57, duration: 0.25 }, { midi: 59, duration: 0.25 },
-              { midi: 55, duration: 0.25 }, { midi: 59, duration: 0.25 }, { midi: 57, duration: 0.25 }, { midi: 55, duration: 0.25 },
-              { midi: 54, duration: 0.25 }, { midi: 52, duration: 0.25 }, { midi: 54, duration: 0.25 }, { midi: 57, duration: 0.25 },
-              { midi: 55, duration: 0.25 }, { midi: 59, duration: 0.25 }, { midi: 62, duration: 0.25 }, { midi: 61, duration: 0.25 },
-              { midi: 59, duration: 0.25 }, { midi: 57, duration: 0.25 }, { midi: 55, duration: 0.25 }, { midi: 54, duration: 0.25 },
-              { midi: 55, duration: 0.25 }, { midi: 54, duration: 0.25 }, { midi: 52, duration: 0.25 }, { midi: 55, duration: 0.25 },
-              { midi: 54, duration: 0.25 }, { midi: 57, duration: 0.25 }, { midi: 61, duration: 0.25 }, { midi: 64, duration: 0.25 },
-              { midi: 66, duration: 0.5 }, { midi: 69, duration: 0.5 },
-              { midi: 73, duration: 0.5 }, { midi: 69, duration: 0.5 },
-              { midi: 71, duration: 0.5 }, { midi: 66, duration: 0.5 },
-              { midi: 69, duration: 0.5 }, { midi: 64, duration: 0.5 },
-              { midi: 67, duration: 0.5 }, { midi: 62, duration: 0.5 },
-              { midi: 66, duration: 0.5 }, { midi: 57, duration: 0.5 },
-              { midi: 59, duration: 0.5 }, { midi: 62, duration: 0.5 },
-              { midi: 61, duration: 0.5 }, { midi: 64, duration: 0.5, bend: 1, bendType: 'bend' },
-              { chordMidis: [50, 57, 62, 66], duration: 4, strum: 'down', vibrato: true }
-            ]
-          },
-          {
-            name: '音軌 2 · 木吉他卡農和弦進行 (Acoustic)',
-            tone: 'acoustic',
-            tuning: 'standard',
-            notes: [
-              { chordMidis: [50, 57, 62], duration: 2, strum: 'down' }, { chordMidis: [45, 52, 57], duration: 2, strum: 'down' },
-              { chordMidis: [47, 54, 59], duration: 2, strum: 'down' }, { chordMidis: [42, 49, 54], duration: 2, strum: 'down' },
-              { chordMidis: [43, 50, 55], duration: 2, strum: 'down' }, { chordMidis: [50, 57, 62], duration: 2, strum: 'down' },
-              { chordMidis: [43, 50, 55], duration: 2, strum: 'down' }, { chordMidis: [45, 52, 57], duration: 2, strum: 'down' },
-              { chordMidis: [50, 57, 62], duration: 2, strum: 'down' }, { chordMidis: [45, 52, 57], duration: 2, strum: 'down' },
-              { chordMidis: [47, 54, 59], duration: 2, strum: 'down' }, { chordMidis: [42, 49, 54], duration: 2, strum: 'down' },
-              { chordMidis: [43, 50, 55], duration: 2, strum: 'down' }, { chordMidis: [50, 57, 62], duration: 2, strum: 'down' },
-              { chordMidis: [43, 50, 55], duration: 2, strum: 'down' }, { chordMidis: [45, 52, 57], duration: 2, strum: 'down' },
-              { chordMidis: [50, 57, 62], duration: 2, strum: 'down' }, { chordMidis: [45, 52, 57], duration: 2, strum: 'down' },
-              { chordMidis: [47, 54, 59], duration: 2, strum: 'down' }, { chordMidis: [42, 49, 54], duration: 2, strum: 'down' },
-              { chordMidis: [43, 50, 55], duration: 2, strum: 'down' }, { chordMidis: [50, 57, 62], duration: 2, strum: 'down' },
-              { chordMidis: [43, 50, 55], duration: 2, strum: 'down' }, { chordMidis: [45, 52, 57], duration: 2, strum: 'down' },
-              { chordMidis: [50, 57, 62, 66], duration: 4, strum: 'down' }
-            ]
-          }
-        ]
-      },
-      jpop: {
-        title: '《J-Pop 動漫搖滾五度和弦與推弦Solo》失真吉他編曲 (16小節)',
-        keySignature: 'G',
-        timeSignature: [4, 4],
-        tempo: 136,
-        tracks: [
-          {
-            name: '音軌 1 · 失真吉他主奏 (Distortion)',
-            tone: 'distortion',
-            tuning: 'drop_d',
-            notes: [
-              { chordMidis: [41, 48, 53], duration: 0.5, strum: 'down', accent: true },
-              { chordMidis: [41, 48, 53], duration: 0.5, strum: 'down' },
-              { isRest: true, duration: 0.5 },
-              { chordMidis: [41, 48, 53], duration: 0.5, strum: 'down' },
-              { chordMidis: [43, 50, 55], duration: 0.5, strum: 'down', accent: true },
-              { chordMidis: [43, 50, 55], duration: 0.5, strum: 'down' },
-              { isRest: true, duration: 0.5 },
-              { chordMidis: [43, 50, 55], duration: 0.5, strum: 'down' },
-              { chordMidis: [40, 47, 52], duration: 1, strum: 'down' },
-              { chordMidis: [45, 52, 57], duration: 1, strum: 'down' },
-              { chordMidis: [41, 48, 53], duration: 1, strum: 'down' },
-              { chordMidis: [43, 50, 55], duration: 1, strum: 'down' },
-              { chordMidis: [48, 55], duration: 0.5, palmMute: true }, { chordMidis: [48, 55], duration: 0.5, palmMute: true },
-              { chordMidis: [48, 55], duration: 0.5, palmMute: true }, { chordMidis: [48, 55], duration: 0.5, palmMute: true },
-              { chordMidis: [43, 50], duration: 0.5, palmMute: true }, { chordMidis: [43, 50], duration: 0.5, palmMute: true },
-              { chordMidis: [43, 50], duration: 0.5, palmMute: true }, { chordMidis: [43, 50], duration: 0.5, palmMute: true },
-              { chordMidis: [45, 52], duration: 0.5, palmMute: true }, { chordMidis: [45, 52], duration: 0.5, palmMute: true },
-              { chordMidis: [45, 52], duration: 0.5, palmMute: true }, { chordMidis: [45, 52], duration: 0.5, palmMute: true },
-              { chordMidis: [41, 48], duration: 1 }, { chordMidis: [43, 50], duration: 1, slide: 'shift' },
-              { chordMidis: [41, 48, 53], duration: 1, strum: 'down' },
-              { chordMidis: [43, 50, 55], duration: 1, strum: 'down' },
-              { chordMidis: [40, 47, 52], duration: 1, strum: 'down' },
-              { chordMidis: [45, 52, 57], duration: 1, strum: 'down' },
-              { chordMidis: [41, 48, 53], duration: 1, strum: 'down' },
-              { chordMidis: [43, 50, 55], duration: 1, strum: 'down' },
-              { chordMidis: [48, 55, 60], duration: 2, strum: 'down' },
-              { midi: 67, duration: 0.5, slide: 'in_below' }, { midi: 64, duration: 0.5 },
-              { midi: 67, duration: 0.5, legato: true }, { midi: 72, duration: 0.5, bend: 1, bendType: 'bend' },
-              { midi: 71, duration: 0.5 }, { midi: 67, duration: 0.5 },
-              { midi: 69, duration: 0.5, bend: 1, bendType: 'bend_release' }, { midi: 67, duration: 0.5 },
-              { midi: 65, duration: 0.5 }, { midi: 64, duration: 0.5 },
-              { midi: 62, duration: 0.5 }, { midi: 67, duration: 0.5, vibrato: true },
-              { chordMidis: [48, 55, 60], duration: 4, strum: 'down', vibrato: true }
-            ]
-          },
-          {
-            name: '音軌 2 · 疾走電貝斯 (Bass)',
-            tone: 'bass',
-            tuning: 'standard',
-            notes: [
-              { midi: 41, duration: 1 }, { midi: 41, duration: 1 }, { midi: 43, duration: 1 }, { midi: 43, duration: 1 },
-              { midi: 40, duration: 1 }, { midi: 45, duration: 1 }, { midi: 41, duration: 1 }, { midi: 43, duration: 1 },
-              { midi: 36, duration: 1 }, { midi: 36, duration: 1 }, { midi: 43, duration: 1 }, { midi: 43, duration: 1 },
-              { midi: 45, duration: 1 }, { midi: 45, duration: 1 }, { midi: 41, duration: 1 }, { midi: 43, duration: 1 },
-              { midi: 41, duration: 1 }, { midi: 43, duration: 1 }, { midi: 40, duration: 1 }, { midi: 45, duration: 1 },
-              { midi: 41, duration: 1 }, { midi: 43, duration: 1 }, { midi: 36, duration: 2 },
-              { midi: 41, duration: 1 }, { midi: 43, duration: 1 }, { midi: 40, duration: 1 }, { midi: 45, duration: 1 },
-              { midi: 36, duration: 4 }
-            ]
-          },
-          {
-            name: '音軌 3 · 動疵打疵搖滾鼓組 (Drums)',
-            tone: 'drums',
-            tuning: 'standard',
-            notes: buildBoomTssDrumTrack(16)
-          }
-        ]
-      }
-    };
+    function toggleTopMixerDrawer() {
+      isTopDrawerCollapsed = !isTopDrawerCollapsed;
+      const bodyEl = document.getElementById('topDrawerBody');
+      const chevEl = document.getElementById('topDrawerChevron');
+      const lblEl = document.getElementById('topDrawerLabel');
 
-    /**
-     * 3. MULTI-TRACK HELPERS, UNDO/REDO & THEME TOGGLE
-     */
+      if (bodyEl) bodyEl.classList.toggle('collapsed', isTopDrawerCollapsed);
+      if (chevEl) chevEl.textContent = isTopDrawerCollapsed ? '⌄' : '⌃';
+      if (lblEl) lblEl.textContent = isTopDrawerCollapsed ? '展開混音與工具列' : '收起混音與工具列';
+
+      syncStickyLayoutOffsets();
+    }
+
+    function syncViewCheckboxes(which, checked) {
+      const pairs = {
+        staff: ['chkStaff', 'chkStaffFull'],
+        jianpu: ['chkJianpu', 'chkJianpuFull'],
+        tab: ['chkTab', 'chkTabFull']
+      };
+      (pairs[which] || []).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.checked = !!checked;
+      });
+      renderSheetMusic();
+    }
+
+    function syncStickyLayoutOffsets() {
+      const topbar = document.getElementById('mainTopbar');
+      if (topbar) {
+        const h = topbar.offsetHeight || 108;
+        document.documentElement.style.setProperty('--topbar-offset', `${h + 6}px`);
+      }
+    }
+
     function toggleColorTheme() {
       const isLight = document.body.classList.toggle('theme-light');
       const btn = document.getElementById('btnThemeToggle');
-      if (btn) {
-        btn.textContent = isLight ? '🌙 深黑風格' : '☀️ 亮白風格';
-      }
-      showToast(isLight ? '已切換為亮白介面風格' : '已切換為深黑介面風格', 'info');
+      if (btn) btn.textContent = isLight ? '🌙 深黑風格' : '☀️ 亮白風格';
     }
 
+    function scrollToTopMobile() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * 3. UNDO / REDO HISTORY STACK & ACTIVE TRACK HELPERS
+     */
     function getActiveTrack() {
       if (!scoreIR.tracks || scoreIR.tracks.length === 0) {
-        scoreIR.tracks = [createEmptyTrack('音軌 1', 'acoustic')];
+        scoreIR.tracks = [createEmptyTrack('音軌 1', 'acoustic', 'standard')];
         scoreIR.activeTrackIdx = 0;
       }
       if (scoreIR.activeTrackIdx < 0 || scoreIR.activeTrackIdx >= scoreIR.tracks.length) {
@@ -2621,8 +2439,8 @@
       return scoreIR.tracks[scoreIR.activeTrackIdx];
     }
 
-    function pushUndoSnapshot() {
-      const snap = JSON.stringify({
+    function cloneScoreSnapshot() {
+      return JSON.stringify({
         title: scoreIR.title,
         keySignature: scoreIR.keySignature,
         timeSignature: scoreIR.timeSignature,
@@ -2631,87 +2449,69 @@
         strategy: scoreIR.strategy,
         activeTrackIdx: scoreIR.activeTrackIdx,
         tracks: scoreIR.tracks,
-        selectedNoteIdx,
-        activeTabString
+        selectedNoteIdx
       });
-      undoStack.push(snap);
+    }
+
+    function pushUndoSnapshot() {
+      undoStack.push(cloneScoreSnapshot());
       if (undoStack.length > MAX_HISTORY) undoStack.shift();
       redoStack = [];
       updateUndoRedoButtons();
     }
 
-    function updateUndoRedoButtons() {
-      const btnU = document.getElementById('btnUndoHistory');
-      const btnR = document.getElementById('btnRedoHistory');
-      if (btnU) btnU.disabled = undoStack.length === 0;
-      if (btnR) btnR.disabled = redoStack.length === 0;
+    function restoreScoreSnapshot(snapStr) {
+      try {
+        const data = JSON.parse(snapStr);
+        scoreIR.title = data.title;
+        scoreIR.keySignature = data.keySignature;
+        scoreIR.timeSignature = data.timeSignature;
+        scoreIR.tempo = data.tempo;
+        scoreIR.capo = data.capo;
+        scoreIR.strategy = data.strategy;
+        scoreIR.activeTrackIdx = data.activeTrackIdx;
+        scoreIR.tracks = data.tracks;
+        selectedNoteIdx = typeof data.selectedNoteIdx === 'number' ? data.selectedNoteIdx : -1;
+        updateAllTrackGainNodes();
+        syncAllControlUI();
+        renderTrackBar();
+        renderSheetMusic();
+        updateTimelineUI(getCurrentPlaybackSec());
+      } catch (e) {
+        console.error('Snapshot restore error:', e);
+      }
     }
 
     function undoHistoryStep() {
       if (undoStack.length === 0) return;
-      const currentSnap = JSON.stringify({
-        title: scoreIR.title,
-        keySignature: scoreIR.keySignature,
-        timeSignature: scoreIR.timeSignature,
-        tempo: scoreIR.tempo,
-        capo: scoreIR.capo,
-        strategy: scoreIR.strategy,
-        activeTrackIdx: scoreIR.activeTrackIdx,
-        tracks: scoreIR.tracks,
-        selectedNoteIdx,
-        activeTabString
-      });
-      redoStack.push(currentSnap);
-      const prev = JSON.parse(undoStack.pop());
-      restoreHistorySnapshot(prev);
+      redoStack.push(cloneScoreSnapshot());
+      const prev = undoStack.pop();
+      restoreScoreSnapshot(prev);
       updateUndoRedoButtons();
-      showToast('已返回上一步操作', 'info');
+      showToast('已返回上一步', 'info');
     }
 
     function redoHistoryStep() {
       if (redoStack.length === 0) return;
-      const currentSnap = JSON.stringify({
-        title: scoreIR.title,
-        keySignature: scoreIR.keySignature,
-        timeSignature: scoreIR.timeSignature,
-        tempo: scoreIR.tempo,
-        capo: scoreIR.capo,
-        strategy: scoreIR.strategy,
-        activeTrackIdx: scoreIR.activeTrackIdx,
-        tracks: scoreIR.tracks,
-        selectedNoteIdx,
-        activeTabString
-      });
-      undoStack.push(currentSnap);
-      const next = JSON.parse(redoStack.pop());
-      restoreHistorySnapshot(next);
+      undoStack.push(cloneScoreSnapshot());
+      const next = redoStack.pop();
+      restoreScoreSnapshot(next);
       updateUndoRedoButtons();
       showToast('已重做操作', 'info');
     }
 
-    function restoreHistorySnapshot(snap) {
-      scoreIR.title = snap.title;
-      scoreIR.keySignature = snap.keySignature;
-      scoreIR.timeSignature = snap.timeSignature;
-      scoreIR.tempo = snap.tempo;
-      scoreIR.capo = snap.capo;
-      scoreIR.strategy = snap.strategy;
-      scoreIR.activeTrackIdx = snap.activeTrackIdx;
-      scoreIR.tracks = snap.tracks;
-      selectedNoteIdx = snap.selectedNoteIdx;
-      activeTabString = snap.activeTabString || 1;
-      syncAllControlUI();
-      renderTrackBar();
-      renderSheetMusic();
+    function updateUndoRedoButtons() {
+      const btnUndo = document.getElementById('btnUndoHistory');
+      const btnRedo = document.getElementById('btnRedoHistory');
+      if (btnUndo) btnUndo.disabled = undoStack.length === 0;
+      if (btnRedo) btnRedo.disabled = redoStack.length === 0;
     }
 
-    function renderTrackBar() {
-      const host = document.getElementById('trackTabsHost');
-      const volHost = document.getElementById('trackVolumeHost');
-      if (!host) return;
-      host.innerHTML = '';
-
-      const toneIcons = {
+    /**
+     * 4. MULTI-TRACK MANAGEMENT & MIXER BAR RENDERER
+     */
+    function getToneEmoji(tone) {
+      const map = {
         acoustic: '🎸',
         clean: '⚡',
         distortion: '🔥',
@@ -2719,183 +2519,125 @@
         bass: '🎸',
         drums: '🥁'
       };
+      return map[tone] || '🎵';
+    }
 
-      scoreIR.tracks.forEach((trk, idx) => {
-        if (typeof trk.volume !== 'number') trk.volume = 100;
-        const isActive = idx === scoreIR.activeTrackIdx;
-        const tab = document.createElement('div');
-        tab.className = 'track-tab' + (isActive ? ' active' : '');
-        tab.onclick = () => switchActiveTrack(idx);
+    function renderTrackBar() {
+      const tabsHost = document.getElementById('trackTabsHost');
+      const volHost = document.getElementById('trackVolumeHost');
+      const trk = getActiveTrack();
 
-        const labelSpan = document.createElement('span');
-        labelSpan.textContent = `${idx + 1}. ${trk.name} (${trk.notes.length})`;
-        tab.appendChild(labelSpan);
+      if (tabsHost) {
+        tabsHost.innerHTML = '';
+        scoreIR.tracks.forEach((t, idx) => {
+          const isAct = idx === scoreIR.activeTrackIdx;
+          const tab = document.createElement('div');
+          tab.className = 'track-tab' + (isAct ? ' active' : '');
+          tab.onclick = () => selectActiveTrack(idx);
 
-        const mBtn = document.createElement('button');
-        mBtn.type = 'button';
-        mBtn.className = 'ms-btn' + (trk.muted ? ' muted-on' : '');
-        mBtn.textContent = 'M';
-        mBtn.title = trk.muted ? '取消靜音 (Mute)' : '靜音此音軌 (Mute)';
-        mBtn.onclick = (e) => {
-          e.stopPropagation();
-          trk.muted = !trk.muted;
-          if (trk.muted && trk.solo) trk.solo = false;
-          updateAllTrackGainNodes();
-          renderTrackBar();
-          showToast(trk.muted ? `🔇 已靜音：${trk.name}` : `🔊 已取消靜音：${trk.name}`, 'info');
-        };
-        tab.appendChild(mBtn);
+          const labelSpan = document.createElement('span');
+          labelSpan.textContent = `${idx + 1}. ${t.name} (${(t.notes || []).length})`;
+          tab.appendChild(labelSpan);
 
-        const sBtn = document.createElement('button');
-        sBtn.type = 'button';
-        sBtn.className = 'ms-btn' + (trk.solo ? ' solo-on' : '');
-        sBtn.textContent = 'S';
-        sBtn.title = trk.solo ? '取消獨奏 (Solo)' : '獨奏此音軌 (Solo)';
-        sBtn.onclick = (e) => {
-          e.stopPropagation();
-          trk.solo = !trk.solo;
-          if (trk.solo && trk.muted) trk.muted = false;
-          updateAllTrackGainNodes();
-          renderTrackBar();
-          showToast(trk.solo ? `🎧 獨奏模式：${trk.name}` : `🎶 已取消獨奏：${trk.name}`, 'info');
-        };
-        tab.appendChild(sBtn);
-
-        if (scoreIR.tracks.length > 1) {
-          const delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.className = 'ms-btn';
-          delBtn.textContent = '×';
-          delBtn.title = `刪除此音軌 (${trk.name})`;
-          delBtn.onclick = (e) => {
+          const mBtn = document.createElement('button');
+          mBtn.type = 'button';
+          mBtn.className = 'ms-btn' + (t.muted ? ' muted-on' : '');
+          mBtn.textContent = 'M';
+          mBtn.title = '靜音此音軌 (Mute)';
+          mBtn.onclick = (e) => {
             e.stopPropagation();
-            deleteTrackByIndex(idx);
+            t.muted = !t.muted;
+            updateTrackGainNode(t);
+            renderTrackBar();
           };
-          tab.appendChild(delBtn);
-        }
+          tab.appendChild(mBtn);
 
-        host.appendChild(tab);
-      });
+          const sBtn = document.createElement('button');
+          sBtn.type = 'button';
+          sBtn.className = 'ms-btn' + (t.solo ? ' solo-on' : '');
+          sBtn.textContent = 'S';
+          sBtn.title = '獨奏此音軌 (Solo)';
+          sBtn.onclick = (e) => {
+            e.stopPropagation();
+            t.solo = !t.solo;
+            updateAllTrackGainNodes();
+            renderTrackBar();
+          };
+          tab.appendChild(sBtn);
+
+          tabsHost.appendChild(tab);
+        });
+      }
 
       if (volHost) {
-        volHost.innerHTML = '<span style="font-size:11px; font-weight:700; color:var(--text-secondary);">🎚️ 各樂器獨立音量：</span>';
-        scoreIR.tracks.forEach((trk, idx) => {
-          const isActive = idx === scoreIR.activeTrackIdx;
+        volHost.innerHTML = `<span style="font-size:11px; font-weight:700; color:var(--text-secondary);">🎚️ 各樂器獨立音量：</span>`;
+        scoreIR.tracks.forEach((t, idx) => {
           const ch = document.createElement('div');
-          ch.className = 'vol-channel' + (isActive ? ' active-ch' : '');
-
-          const icon = toneIcons[trk.tone] || '🎵';
-          const nameEl = document.createElement('span');
-          nameEl.className = 'vol-channel-name';
-          nameEl.title = `${trk.name} 音量控制`;
-          nameEl.textContent = `${icon} ${trk.name}`;
-
-          const slider = document.createElement('input');
-          slider.type = 'range';
-          slider.className = 'vol-slider';
-          slider.min = '0';
-          slider.max = '150';
-          slider.value = String(trk.volume ?? 100);
-
-          const valEl = document.createElement('span');
-          valEl.className = 'vol-val';
-          valEl.textContent = `${trk.volume ?? 100}%`;
-
+          ch.className = 'vol-channel' + (idx === scoreIR.activeTrackIdx ? ' active-ch' : '');
+          ch.innerHTML = `
+            <span>${getToneEmoji(t.tone)}</span>
+            <span class="vol-channel-name" title="${escapeXml(t.name)}">${escapeXml(t.name)}</span>
+            <input class="vol-slider" type="range" min="0" max="150" value="${t.volume ?? 100}" />
+            <span class="vol-val">${t.volume ?? 100}%</span>
+          `;
+          const slider = ch.querySelector('input');
+          const valSpan = ch.querySelector('.vol-val');
           slider.oninput = (e) => {
             const v = parseInt(e.target.value, 10) || 0;
-            trk.volume = v;
-            valEl.textContent = `${v}%`;
-            updateTrackGainNode(trk);
+            t.volume = v;
+            valSpan.textContent = `${v}%`;
+            updateTrackGainNode(t);
           };
-
-          ch.appendChild(nameEl);
-          ch.appendChild(slider);
-          ch.appendChild(valEl);
           volHost.appendChild(ch);
         });
 
         if (mp3State.audioEl) {
           const mp3Ch = document.createElement('div');
           mp3Ch.className = 'vol-channel mp3-ch';
-
-          const mp3Name = document.createElement('span');
-          mp3Name.className = 'vol-channel-name';
-          mp3Name.style.color = 'var(--accent-purple)';
-          mp3Name.title = `MP3 伴奏：${mp3State.name}`;
-          mp3Name.textContent = `💿 ${mp3State.name}`;
-
-          const mp3Slider = document.createElement('input');
-          mp3Slider.type = 'range';
-          mp3Slider.className = 'vol-slider';
-          mp3Slider.style.accentColor = 'var(--accent-purple)';
-          mp3Slider.min = '0';
-          mp3Slider.max = '150';
-          mp3Slider.value = String(mp3State.volume);
-
-          const mp3Val = document.createElement('span');
-          mp3Val.className = 'vol-val';
-          mp3Val.style.color = 'var(--accent-purple)';
-          mp3Val.textContent = `${mp3State.volume}%`;
-
-          mp3Slider.oninput = (e) => {
+          mp3Ch.innerHTML = `
+            <span>🎧</span>
+            <span class="vol-channel-name" title="${escapeXml(mp3State.name)}">MP3: ${escapeXml(mp3State.name)}</span>
+            <input class="vol-slider" type="range" min="0" max="150" value="${mp3State.volume}" />
+            <span class="vol-val">${mp3State.volume}%</span>
+            <button type="button" class="btn btn-danger btn-sm" style="padding:1px 6px; font-size:10px;" onclick="removeMp3Track()">✕</button>
+          `;
+          const mSlider = mp3Ch.querySelector('input');
+          const mVal = mp3Ch.querySelector('.vol-val');
+          mSlider.oninput = (e) => {
             const v = parseInt(e.target.value, 10) || 0;
             updateMp3Volume(v);
-            mp3Val.textContent = `${v}%`;
+            mVal.textContent = `${v}%`;
           };
-
-          const offsetInput = document.createElement('input');
-          offsetInput.type = 'number';
-          offsetInput.step = '0.1';
-          offsetInput.value = String(mp3State.offsetSec);
-          offsetInput.title = 'MP3 起始偏移秒數（正數代表 MP3 延後開始或跳過前奏）';
-          offsetInput.style.cssText = 'width:46px; padding:1px 4px; font-size:10px; font-family:var(--font-mono); background:var(--bg-input); color:var(--text-primary); border:1px solid var(--border-strong); border-radius:4px;';
-          offsetInput.onchange = (e) => updateMp3Offset(e.target.value);
-
-          const rmBtn = document.createElement('button');
-          rmBtn.type = 'button';
-          rmBtn.className = 'ms-btn';
-          rmBtn.textContent = '✕';
-          rmBtn.title = '移除 MP3 伴奏音檔';
-          rmBtn.onclick = removeMp3Track;
-
-          mp3Ch.appendChild(mp3Name);
-          mp3Ch.appendChild(mp3Slider);
-          mp3Ch.appendChild(mp3Val);
-          mp3Ch.appendChild(offsetInput);
-          mp3Ch.appendChild(rmBtn);
           volHost.appendChild(mp3Ch);
         }
       }
 
-      const activeTrk = getActiveTrack();
+      // Sync Inspector & Compact Header Summary
       const nameInput = document.getElementById('inputActiveTrackName');
-      const toneSelect = document.getElementById('selectActiveTrackTone');
-      const tuningSelect = document.getElementById('selectActiveTrackTuning');
+      if (nameInput) nameInput.value = trk.name;
+      const toneSel = document.getElementById('selectActiveTrackTone');
+      if (toneSel) toneSel.value = trk.tone || 'acoustic';
+      const tuningSel = document.getElementById('selectActiveTrackTuning');
+      if (tuningSel) tuningSel.value = trk.tuning || 'standard';
       const delTrackBtn = document.getElementById('btnDeleteTrack');
-      const metaBadge = document.getElementById('metaTrackBadge');
-
-      if (nameInput) nameInput.value = activeTrk.name;
-      if (toneSelect) toneSelect.value = activeTrk.tone || 'acoustic';
-      if (tuningSelect) tuningSelect.value = activeTrk.tuning || 'standard';
       if (delTrackBtn) delTrackBtn.disabled = scoreIR.tracks.length <= 1;
-      if (metaBadge) metaBadge.textContent = `音軌 ${scoreIR.activeTrackIdx + 1}：${activeTrk.name}`;
-      syncStickyLayoutOffsets();
+
+      const metaTrack = document.getElementById('metaTrackBadge');
+      if (metaTrack) metaTrack.textContent = `音軌 ${scoreIR.activeTrackIdx + 1}：${trk.name}`;
+
+      const compactSum = document.getElementById('compactTrackSummary');
+      if (compactSum) compactSum.textContent = `${getToneEmoji(trk.tone)} 音軌 ${scoreIR.activeTrackIdx + 1}：${trk.name}`;
+      const cMute = document.getElementById('btnCompactMute');
+      if (cMute) cMute.classList.toggle('muted-on', !!trk.muted);
+      const cSolo = document.getElementById('btnCompactSolo');
+      if (cSolo) cSolo.classList.toggle('solo-on', !!trk.solo);
     }
 
-    function syncStickyLayoutOffsets() {
-      const topbar = document.getElementById('mainTopbar');
-      if (!topbar) return;
-      const topbarHeight = Math.ceil(topbar.getBoundingClientRect().height);
-      if (topbarHeight > 0) {
-        document.documentElement.style.setProperty('--topbar-offset', `${topbarHeight}px`);
-      }
-    }
-
-    function switchActiveTrack(idx) {
+    function selectActiveTrack(idx) {
       if (idx < 0 || idx >= scoreIR.tracks.length) return;
       scoreIR.activeTrackIdx = idx;
-      selectedNoteIdx = -1;
-      fretInputBuffer = '';
+      const trk = getActiveTrack();
+      selectedNoteIdx = trk.notes.length > 0 ? 0 : -1;
       renderTrackBar();
       updateSelectedUI();
       renderSheetMusic();
@@ -2903,8 +2645,8 @@
 
     function addNewTrack() {
       pushUndoSnapshot();
-      const num = scoreIR.tracks.length + 1;
-      const newTrk = createEmptyTrack(`音軌 ${num} · 伴奏軌`, 'acoustic', 'standard');
+      const idx = scoreIR.tracks.length + 1;
+      const newTrk = createEmptyTrack(`音軌 ${idx} · 新樂器`, 'clean', 'standard');
       scoreIR.tracks.push(newTrk);
       scoreIR.activeTrackIdx = scoreIR.tracks.length - 1;
       selectedNoteIdx = -1;
@@ -2914,33 +2656,25 @@
       showToast(`已新增獨立音軌：${newTrk.name}`, 'success');
     }
 
-    function deleteTrackByIndex(idx) {
+    function deleteActiveTrack() {
       if (scoreIR.tracks.length <= 1) {
-        showToast('至少必須保留 1 條音軌！', 'error');
+        showToast('至少需保留一個主音軌', 'error');
         return;
       }
-      if (idx < 0 || idx >= scoreIR.tracks.length) return;
       pushUndoSnapshot();
-      const removed = scoreIR.tracks.splice(idx, 1)[0];
-      if (scoreIR.activeTrackIdx >= scoreIR.tracks.length) {
-        scoreIR.activeTrackIdx = scoreIR.tracks.length - 1;
-      } else if (idx < scoreIR.activeTrackIdx) {
-        scoreIR.activeTrackIdx = Math.max(0, scoreIR.activeTrackIdx - 1);
-      }
+      const removed = scoreIR.tracks.splice(scoreIR.activeTrackIdx, 1)[0];
+      scoreIR.activeTrackIdx = Math.max(0, scoreIR.activeTrackIdx - 1);
       selectedNoteIdx = -1;
+      updateAllTrackGainNodes();
       renderTrackBar();
       updateSelectedUI();
       renderSheetMusic();
       showToast(`已刪除音軌：${removed.name}`, 'info');
     }
 
-    function deleteActiveTrack() {
-      deleteTrackByIndex(scoreIR.activeTrackIdx);
-    }
-
     function renameActiveTrack(newName) {
       const trk = getActiveTrack();
-      trk.name = newName.trim() || '未命名音軌';
+      trk.name = (newName || '').trim() || `音軌 ${scoreIR.activeTrackIdx + 1}`;
       renderTrackBar();
     }
 
@@ -2948,252 +2682,769 @@
       const trk = getActiveTrack();
       trk.tone = newTone;
       renderTrackBar();
-      const toneNames = {
-        acoustic: '木吉他 (Acoustic)',
-        clean: '清音電吉他 (Clean)',
-        distortion: '失真吉他 (Distortion)',
-        piano: '鋼琴 (Piano)',
-        bass: '電貝斯 (Bass)',
-        drums: '爵士鼓組 (Drums)'
-      };
-      if (newTone === 'drums') {
-        playPluckedNote(36, 0.3, 0.25, 'drums', trk.id);
-        playPluckedNote(42, 0.2, 0.22, 'drums', trk.id);
-        setTimeout(() => playPluckedNote(42, 0.2, 0.22, 'drums', trk.id), 180);
-        setTimeout(() => {
-          playPluckedNote(38, 0.3, 0.25, 'drums', trk.id);
-          playPluckedNote(42, 0.2, 0.22, 'drums', trk.id);
-        }, 360);
-        setTimeout(() => playPluckedNote(42, 0.2, 0.22, 'drums', trk.id), 540);
-      } else {
-        const sampleNote = trk.notes.find(n => !n.isRest && n.chordMidis && n.chordMidis.length > 0);
-        if (sampleNote) {
-          sampleNote.chordMidis.forEach((m, i) => setTimeout(() => playPluckedNote(m, 0.45, 0.22, newTone, trk.id, sampleNote), i * 18));
-        } else {
-          playPluckedNote(60, 0.45, 0.22, newTone, trk.id);
-        }
-      }
-      showToast(`音軌音色已切換為：${toneNames[newTone] || newTone}`, 'success');
+      showToast(`已切換音色為：${newTone}`, 'info');
     }
 
     function changeActiveTrackTuning(newTuning) {
-      const trk = getActiveTrack();
-      if (!TUNING_DEFS[newTuning]) return;
       pushUndoSnapshot();
+      const trk = getActiveTrack();
       trk.tuning = newTuning;
-      trk.notes.forEach(ev => {
-        if (ev) ev.manual = false;
-      });
-      assignFingeringToEvents(trk.notes, scoreIR.capo, scoreIR.strategy, getTrackTuningArray(trk));
+      (trk.notes || []).forEach(ev => { if (ev) ev.manual = false; });
+      recalculateTrackFingering(trk);
+      renderTrackBar();
       renderSheetMusic();
-      showToast(`吉他調音已切換為：${TUNING_DEFS[newTuning].name}`, 'success');
+      showToast(`已切換調弦：${TUNING_DEFS[newTuning]?.name || newTuning}`, 'info');
     }
 
     function shiftActiveTrackPitch(semitones) {
-      const trk = getActiveTrack();
-      if (!trk.notes || trk.notes.length === 0) {
-        showToast('目前音軌沒有音符可移調', 'info');
-        return;
-      }
       pushUndoSnapshot();
+      const trk = getActiveTrack();
       trk.pitchShiftTotal = (trk.pitchShiftTotal || 0) + semitones;
-      trk.notes.forEach(ev => {
+      (trk.notes || []).forEach(ev => {
         if (!ev || ev.isRest) return;
         const shifted = (ev.chordMidis || [ev.midi]).map(m => Math.max(24, Math.min(108, m + semitones)));
         ev.chordMidis = shifted;
         ev.midi = shifted[shifted.length - 1];
         ev.manual = false;
       });
-      assignFingeringToEvents(trk.notes, scoreIR.capo, scoreIR.strategy, getTrackTuningArray(trk));
+      recalculateTrackFingering(trk);
       renderSheetMusic();
-      const label = semitones === -12 ? '低八度 (-8va)' : semitones === 12 ? '高八度 (+8va)' : (semitones > 0 ? `+${semitones} 半音` : `${semitones} 半音`);
-      showToast(`已將「${trk.name}」整體移調：${label}`, 'success');
+      showToast(`已將「${trk.name}」移調 ${semitones > 0 ? '+' : ''}${semitones} 半音`, 'info');
+    }
+
+    function toggleActiveTrackMute() {
+      const trk = getActiveTrack();
+      trk.muted = !trk.muted;
+      updateTrackGainNode(trk);
+      renderTrackBar();
+    }
+
+    function toggleActiveTrackSolo() {
+      const trk = getActiveTrack();
+      trk.solo = !trk.solo;
+      updateAllTrackGainNodes();
+      renderTrackBar();
     }
 
     /**
-     * 4. POLYPHONIC CHORD & FINGERING SOLVER
+     * 5. POLYPHONIC GUITAR TABLATURE FINGERING SOLVER
      */
-    function normalizeTrackEvents(events) {
-      events.forEach(ev => {
-        if (!ev) return;
-        if (ev.isRest) {
-          ev.chordMidis = [];
-          ev.chordFrets = [];
-          return;
+    function solveChordFrets(midis, tuningArr, capo = 0, strategy = 'open', prevFretCenter = 2) {
+      if (!midis || midis.length === 0) return [];
+      const sorted = [...new Set(midis)].sort((a, b) => a - b).slice(0, 6);
+      const usedStrings = new Set();
+      const result = [];
+
+      const targetRange = strategy === 'mid' ? [5, 9] : [0, 4];
+
+      sorted.forEach(midi => {
+        let bestCand = null;
+        let bestScore = Infinity;
+
+        for (let sIdx = 0; sIdx < 6; sIdx++) {
+          const stringNum = 6 - sIdx; // sIdx=0 -> 6th string (low E), sIdx=5 -> 1st string (high E)
+          if (usedStrings.has(stringNum)) continue;
+          const openMidi = tuningArr[sIdx] + capo;
+          const fret = midi - openMidi;
+          if (fret < 0 || fret > MAX_FRETS) continue;
+
+          let penalty = 0;
+          if (strategy === 'open') {
+            if (fret > 4) penalty += (fret - 4) * 3.5;
+            if (fret === 0) penalty -= 1.2;
+          } else if (strategy === 'mid') {
+            if (fret < targetRange[0]) penalty += (targetRange[0] - fret) * 2.5;
+            if (fret > targetRange[1]) penalty += (fret - targetRange[1]) * 2.5;
+          } else {
+            penalty += Math.abs(fret - prevFretCenter) * 2.2;
+          }
+
+          // Prefer natural string register matching
+          const idealString = midi < 48 ? 6 : (midi < 53 ? 5 : (midi < 58 ? 4 : (midi < 62 ? 3 : (midi < 67 ? 2 : 1))));
+          penalty += Math.abs(stringNum - idealString) * 1.4;
+
+          if (penalty < bestScore) {
+            bestScore = penalty;
+            bestCand = { string: stringNum, fret, midi };
+          }
         }
-        if (!Array.isArray(ev.chordMidis) || ev.chordMidis.length === 0) {
-          ev.chordMidis = typeof ev.midi === 'number' ? [ev.midi] : [60];
+
+        if (bestCand) {
+          usedStrings.add(bestCand.string);
+          result.push(bestCand);
         }
-        ev.chordMidis = [...new Set(ev.chordMidis.map(m => Math.round(m)))].sort((a, b) => a - b);
-        ev.midi = ev.chordMidis[ev.chordMidis.length - 1];
       });
+
+      // Fallback if polyphony exceeded available strings
+      if (result.length === 0 && sorted.length > 0) {
+        const m = sorted[sorted.length - 1];
+        const fret = Math.max(0, Math.min(MAX_FRETS, m - (tuningArr[5] + capo)));
+        result.push({ string: 1, fret, midi: m });
+      }
+
+      return result.sort((a, b) => b.string - a.string);
     }
 
-    function assignFingeringToEvents(events, capo = 0, strategy = 'open', tuningStrings = STANDARD_TUNING) {
-      normalizeTrackEvents(events);
-      let prevFretAnchor = strategy === 'mid' ? 6 : 2;
+    function recalculateTrackFingering(trk) {
+      if (!trk || !Array.isArray(trk.notes)) return;
+      const tuningArr = getTrackTuningArray(trk);
+      const capo = scoreIR.capo || 0;
+      const strategy = scoreIR.strategy || 'open';
+      let prevCenter = strategy === 'mid' ? 6 : 2;
 
-      events.forEach(ev => {
-        if (!ev || ev.isRest || ev.chordMidis.length === 0) {
-          if (ev) {
-            ev.string = null;
-            ev.fret = null;
-            ev.chordFrets = [];
-          }
-          return;
-        }
+      trk.notes.forEach(ev => {
+        if (!ev || ev.isRest) return;
+        const midis = (ev.chordMidis && ev.chordMidis.length > 0) ? ev.chordMidis : [ev.midi];
+        ev.chordMidis = [...midis].sort((a, b) => a - b);
+        ev.midi = ev.chordMidis[ev.chordMidis.length - 1];
 
         if (ev.manual && Array.isArray(ev.chordFrets) && ev.chordFrets.length > 0) {
-          ev.chordFrets.sort((a, b) => b.string - a.string);
-          const top = ev.chordFrets[ev.chordFrets.length - 1];
-          ev.string = top.string;
-          ev.fret = top.fret;
-          const fretted = ev.chordFrets.filter(f => f.fret > 0).map(f => f.fret);
-          if (fretted.length > 0) {
-            prevFretAnchor = fretted.reduce((a, b) => a + b, 0) / fretted.length;
-          }
-          return;
-        }
-
-        if (ev.chordMidis.length === 1) {
-          const single = solveSingleNoteFret(ev.chordMidis[0], capo, strategy, prevFretAnchor, tuningStrings);
-          ev.string = single.string;
-          ev.fret = single.fret;
-          ev.chordFrets = [{ string: single.string, fret: single.fret, midi: ev.chordMidis[0] }];
-          if (single.fret > 0) prevFretAnchor = single.fret;
-          return;
-        }
-
-        const chordVoicing = solveChordFrets(ev.chordMidis, capo, strategy, prevFretAnchor, tuningStrings);
-        ev.chordFrets = chordVoicing;
-        const top = chordVoicing[chordVoicing.length - 1];
-        ev.string = top.string;
-        ev.fret = top.fret;
-        const fretted = chordVoicing.filter(f => f.fret > 0).map(f => f.fret);
-        if (fretted.length > 0) {
-          prevFretAnchor = fretted.reduce((a, b) => a + b, 0) / fretted.length;
-        }
-      });
-    }
-
-    function solveSingleNoteFret(midiPitch, capo, strategy, prevFretAnchor, tuningStrings = STANDARD_TUNING) {
-      const candidates = [];
-      for (let sIdx = 0; sIdx < 6; sIdx++) {
-        const stringNum = 6 - sIdx;
-        const openPitch = tuningStrings[sIdx] + capo;
-        const fret = midiPitch - openPitch;
-        if (fret >= 0 && fret <= MAX_FRETS) {
-          candidates.push({ string: stringNum, fret });
-        }
-      }
-      if (candidates.length === 0) {
-        return { string: midiPitch >= 64 ? 1 : 6, fret: Math.max(0, Math.min(MAX_FRETS, midiPitch - (tuningStrings[5] + capo))) };
-      }
-      let best = candidates[0];
-      let bestScore = Infinity;
-      candidates.forEach(cand => {
-        let score = 0;
-        if (strategy === 'open') {
-          score += cand.fret * 2.2;
-          if (cand.fret === 0) score -= 2.5;
-          if (cand.fret > 5) score += (cand.fret - 5) * 4;
-          score += Math.abs(cand.fret - prevFretAnchor) * 0.7;
-        } else if (strategy === 'mid') {
-          score += Math.abs(cand.fret - 7) * 2.0 + Math.abs(cand.fret - prevFretAnchor) * 0.9;
+          ev.chordFrets = ev.chordFrets.map(cf => {
+            const sIdx = 6 - cf.string;
+            const m = (tuningArr[sIdx] || STANDARD_TUNING[sIdx]) + capo + cf.fret;
+            return { string: cf.string, fret: cf.fret, midi: m };
+          }).sort((a, b) => b.string - a.string);
+          ev.chordMidis = ev.chordFrets.map(cf => cf.midi).sort((a, b) => a - b);
+          ev.midi = ev.chordMidis[ev.chordMidis.length - 1];
         } else {
-          score += Math.abs(cand.fret - prevFretAnchor) * 2.5 + cand.fret * 0.5;
+          ev.chordFrets = solveChordFrets(ev.chordMidis, tuningArr, capo, strategy, prevCenter);
         }
-        if (score < bestScore) {
-          bestScore = score;
-          best = cand;
+
+        if (ev.chordFrets.length > 0) {
+          const nonZero = ev.chordFrets.filter(f => f.fret > 0);
+          if (nonZero.length > 0) {
+            prevCenter = nonZero.reduce((s, f) => s + f.fret, 0) / nonZero.length;
+          }
         }
       });
-      return best;
-    }
-
-    function solveChordFrets(chordMidis, capo, strategy, prevFretAnchor, tuningStrings = STANDARD_TUNING) {
-      const notes = chordMidis.slice(-6);
-      const perNoteOptions = notes.map(m => {
-        const opts = [];
-        for (let sIdx = 0; sIdx < 6; sIdx++) {
-          const fret = m - (tuningStrings[sIdx] + capo);
-          if (fret >= 0 && fret <= MAX_FRETS) {
-            opts.push({ string: 6 - sIdx, fret, midi: m });
-          }
-        }
-        if (opts.length === 0) {
-          const single = solveSingleNoteFret(m, capo, strategy, prevFretAnchor, tuningStrings);
-          opts.push({ string: single.string, fret: single.fret, midi: m });
-        }
-        return opts;
-      });
-
-      let bestCombo = null;
-      let bestCost = Infinity;
-
-      function backtrack(idx, usedStrings, current) {
-        if (idx === perNoteOptions.length) {
-          const nonZeroFrets = current.filter(c => c.fret > 0).map(c => c.fret);
-          const minF = nonZeroFrets.length ? Math.min(...nonZeroFrets) : 0;
-          const maxF = nonZeroFrets.length ? Math.max(...nonZeroFrets) : 0;
-          const span = maxF - minF;
-          const avgF = nonZeroFrets.length ? (nonZeroFrets.reduce((a, b) => a + b, 0) / nonZeroFrets.length) : 0;
-
-          let cost = span * 6.0 + Math.abs(avgF - prevFretAnchor) * 1.4;
-          if (span > 4) cost += (span - 4) * 25;
-          if (strategy === 'open') {
-            cost += avgF * 1.8 - (current.length - nonZeroFrets.length) * 1.5;
-          } else if (strategy === 'mid') {
-            cost += Math.abs(avgF - 7) * 2.0;
-          }
-
-          for (let i = 1; i < current.length; i++) {
-            if (current[i].string > current[i - 1].string) cost += 8;
-          }
-
-          if (cost < bestCost) {
-            bestCost = cost;
-            bestCombo = current.map(x => ({ ...x }));
-          }
-          return;
-        }
-
-        const opts = perNoteOptions[idx];
-        let placedAny = false;
-        for (const opt of opts) {
-          if (!usedStrings.has(opt.string)) {
-            placedAny = true;
-            usedStrings.add(opt.string);
-            current.push(opt);
-            backtrack(idx + 1, usedStrings, current);
-            current.pop();
-            usedStrings.delete(opt.string);
-          }
-        }
-
-        if (!placedAny) {
-          const fallbackOpt = opts[0];
-          current.push(fallbackOpt);
-          backtrack(idx + 1, usedStrings, current);
-          current.pop();
-        }
-      }
-
-      backtrack(0, new Set(), []);
-      if (!bestCombo) {
-        bestCombo = perNoteOptions.map(opts => opts[0]);
-      }
-      return bestCombo.sort((a, b) => b.string - a.string);
     }
 
     function recalculateAllTracksFingering() {
-      scoreIR.tracks.forEach(trk => {
-        assignFingeringToEvents(trk.notes, scoreIR.capo, scoreIR.strategy, getTrackTuningArray(trk));
-      });
+      scoreIR.tracks.forEach(trk => recalculateTrackFingering(trk));
     }
 
     /**
-     * 5. MIDI FILE PARSER & DRAG-DROP UPLOAD HANDLER (.MID / .MIDI ONLY)
+     * 6. EDITOR CONTROLS, ARTICULATIONS & TOUCH TAB NUMERIC KEYPAD
+     */
+    function setPadEditMode(mode) {
+      padState.editMode = mode;
+      document.querySelectorAll('[data-editmode]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.editmode === mode);
+      });
+    }
+
+    function setPadOctave(oct) {
+      padState.octave = oct;
+      document.querySelectorAll('[data-oct]').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.dataset.oct, 10) === oct);
+      });
+    }
+
+    function setPadAccidental(acc) {
+      padState.accidental = acc;
+      document.querySelectorAll('[data-acc]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.acc === acc);
+      });
+    }
+
+    function setPadDuration(dur) {
+      padState.duration = dur;
+      document.querySelectorAll('[data-dur]').forEach(btn => {
+        btn.classList.toggle('active', parseFloat(btn.dataset.dur) === dur);
+      });
+      const trk = getActiveTrack();
+      if (selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length) {
+        pushUndoSnapshot();
+        const ev = trk.notes[selectedNoteIdx];
+        ev.duration = padState.dotted ? dur * 1.5 : dur;
+        renderSheetMusic();
+        updateTimelineUI(getCurrentPlaybackSec());
+      }
+      if (isTabKeypadOpen) renderTabFretKeypad();
+    }
+
+    function toggleModifier(key) {
+      const trk = getActiveTrack();
+      if (selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length) {
+        pushUndoSnapshot();
+        const ev = trk.notes[selectedNoteIdx];
+        ev[key] = !ev[key];
+        padState[key] = ev[key];
+        if (key === 'dotted') {
+          const baseDur = ev.dotted ? (ev.duration / 1.5) : ev.duration;
+          ev.duration = ev.dotted ? baseDur * 1.5 : baseDur;
+        }
+        updateModifierButtonsUI();
+        renderSheetMusic();
+      } else {
+        padState[key] = !padState[key];
+        updateModifierButtonsUI();
+      }
+    }
+
+    function cycleStrumModifier() {
+      const order = ['', 'down', 'up'];
+      const trk = getActiveTrack();
+      const target = (selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length) ? trk.notes[selectedNoteIdx] : padState;
+      if (target !== padState) pushUndoSnapshot();
+      const next = order[(order.indexOf(target.strum || '') + 1) % order.length];
+      target.strum = next;
+      padState.strum = next;
+      updateModifierButtonsUI();
+      renderSheetMusic();
+    }
+
+    function cycleBendModifier() {
+      const seq = [
+        { bend: 0,   bendType: 'bend' },
+        { bend: 0.5, bendType: 'bend' },
+        { bend: 1,   bendType: 'bend' },
+        { bend: 1.5, bendType: 'bend' },
+        { bend: 1,   bendType: 'bend_release' }
+      ];
+      const trk = getActiveTrack();
+      const target = (selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length) ? trk.notes[selectedNoteIdx] : padState;
+      if (target !== padState) pushUndoSnapshot();
+
+      const curIdx = seq.findIndex(item => item.bend === (target.bend || 0) && (target.bendType || 'bend') === item.bendType);
+      const next = seq[(curIdx + 1) % seq.length];
+      target.bend = next.bend;
+      target.bendType = next.bendType;
+      padState.bend = next.bend;
+      padState.bendType = next.bendType;
+      updateModifierButtonsUI();
+      renderSheetMusic();
+      if (isTabKeypadOpen) renderTabFretKeypad();
+    }
+
+    function cycleSlideModifier() {
+      const order = ['', 'legato', 'shift', 'in_below', 'out_down'];
+      const trk = getActiveTrack();
+      const target = (selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length) ? trk.notes[selectedNoteIdx] : padState;
+      if (target !== padState) pushUndoSnapshot();
+      const next = order[(order.indexOf(target.slide || '') + 1) % order.length];
+      target.slide = next;
+      padState.slide = next;
+      updateModifierButtonsUI();
+      renderSheetMusic();
+      if (isTabKeypadOpen) renderTabFretKeypad();
+    }
+
+    function toggleGuitarTech(techKey) {
+      const trk = getActiveTrack();
+      if (selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length) {
+        pushUndoSnapshot();
+        const ev = trk.notes[selectedNoteIdx];
+        ev[techKey] = !ev[techKey];
+        padState[techKey] = ev[techKey];
+        updateModifierButtonsUI();
+        renderSheetMusic();
+        if (isTabKeypadOpen) renderTabFretKeypad();
+      } else {
+        padState[techKey] = !padState[techKey];
+        updateModifierButtonsUI();
+      }
+    }
+
+    function cyclePickStrokeModifier() {
+      const order = ['', 'down', 'up'];
+      const trk = getActiveTrack();
+      const target = (selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length) ? trk.notes[selectedNoteIdx] : padState;
+      if (target !== padState) pushUndoSnapshot();
+      const next = order[(order.indexOf(target.pickStroke || '') + 1) % order.length];
+      target.pickStroke = next;
+      padState.pickStroke = next;
+      updateModifierButtonsUI();
+      renderSheetMusic();
+    }
+
+    function clearSelectedNoteTechniques() {
+      const trk = getActiveTrack();
+      const techKeys = ['bend', 'slide', 'legato', 'vibrato', 'palmMute', 'letRing', 'harmonic', 'tap', 'accent', 'staccato', 'trill', 'pickStroke', 'ghost', 'strum'];
+      if (selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length) {
+        pushUndoSnapshot();
+        const ev = trk.notes[selectedNoteIdx];
+        techKeys.forEach(k => { ev[k] = (k === 'bend') ? 0 : (typeof ev[k] === 'string' ? '' : false); });
+      }
+      techKeys.forEach(k => { padState[k] = (k === 'bend') ? 0 : (typeof padState[k] === 'string' ? '' : false); });
+      updateModifierButtonsUI();
+      renderSheetMusic();
+      if (isTabKeypadOpen) renderTabFretKeypad();
+      showToast('已清除技巧符號', 'info');
+    }
+
+    function updateModifierButtonsUI() {
+      const trk = getActiveTrack();
+      const src = (selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length) ? trk.notes[selectedNoteIdx] : padState;
+
+      document.getElementById('btnModDot')?.classList.toggle('active', !!src.dotted);
+      document.getElementById('btnModTriplet')?.classList.toggle('active', !!src.triplet);
+      document.getElementById('btnModTie')?.classList.toggle('active', !!src.tie);
+      document.getElementById('btnModGhost')?.classList.toggle('active', !!src.ghost);
+
+      const strumBtn = document.getElementById('btnModStrum');
+      if (strumBtn) {
+        strumBtn.classList.toggle('active-sky', !!src.strum);
+        strumBtn.textContent = src.strum === 'down' ? '↑ 下刷' : (src.strum === 'up' ? '↓ 上刷' : '↑↓ 刷弦');
+      }
+
+      const bendBtn = document.getElementById('btnTechBend');
+      const bendLbl = document.getElementById('lblTechBend');
+      if (bendBtn && bendLbl) {
+        bendBtn.classList.toggle('active-amber', (src.bend || 0) > 0);
+        if ((src.bend || 0) === 0) bendLbl.textContent = '推弦';
+        else if (src.bendType === 'bend_release') bendLbl.textContent = '推放';
+        else bendLbl.textContent = src.bend === 1 ? 'Full推' : (src.bend === 0.5 ? '½推' : '1½推');
+      }
+
+      const slideBtn = document.getElementById('btnTechSlide');
+      const slideLbl = document.getElementById('lblTechSlide');
+      if (slideBtn && slideLbl) {
+        slideBtn.classList.toggle('active', !!src.slide);
+        const sMap = { legato: '圓滑滑音', shift: '換把滑音', in_below: '低音滑入', out_down: '向下滑出' };
+        slideLbl.textContent = sMap[src.slide] || '滑音';
+      }
+
+      document.getElementById('btnTechLegato')?.classList.toggle('active', !!src.legato);
+      document.getElementById('btnTechVibrato')?.classList.toggle('active-purple', !!src.vibrato);
+      document.getElementById('btnTechPM')?.classList.toggle('active-amber', !!src.palmMute);
+      document.getElementById('btnTechLetRing')?.classList.toggle('active', !!src.letRing);
+      document.getElementById('btnTechHarm')?.classList.toggle('active-purple', !!src.harmonic);
+      document.getElementById('btnTechTap')?.classList.toggle('active', !!src.tap);
+      document.getElementById('btnTechAccent')?.classList.toggle('active-amber', !!src.accent);
+      document.getElementById('btnTechStaccato')?.classList.toggle('active', !!src.staccato);
+      document.getElementById('btnTechTrill')?.classList.toggle('active', !!src.trill);
+
+      const pickBtn = document.getElementById('btnTechPick');
+      const pickLbl = document.getElementById('lblTechPick');
+      if (pickBtn && pickLbl) {
+        pickBtn.classList.toggle('active', !!src.pickStroke);
+        pickLbl.textContent = src.pickStroke === 'down' ? '∏ 下撥' : (src.pickStroke === 'up' ? 'V 上撥' : '撥片方向');
+      }
+    }
+
+    function buildNoteEventFromPad(midis, isRest = false) {
+      const dur = padState.dotted ? padState.duration * 1.5 : padState.duration;
+      return {
+        isRest,
+        midi: isRest ? 60 : Math.max(...midis),
+        chordMidis: isRest ? [] : [...midis].sort((a, b) => a - b),
+        chordFrets: [],
+        duration: dur,
+        dotted: !!padState.dotted,
+        triplet: !!padState.triplet,
+        tie: !!padState.tie,
+        ghost: !!padState.ghost,
+        strum: padState.strum || '',
+        bend: padState.bend || 0,
+        bendType: padState.bendType || 'bend',
+        slide: padState.slide || '',
+        legato: !!padState.legato,
+        vibrato: !!padState.vibrato,
+        palmMute: !!padState.palmMute,
+        letRing: !!padState.letRing,
+        harmonic: !!padState.harmonic,
+        tap: !!padState.tap,
+        accent: !!padState.accent,
+        staccato: !!padState.staccato,
+        trill: !!padState.trill,
+        pickStroke: padState.pickStroke || '',
+        manual: false
+      };
+    }
+
+    function applyEventToActiveTrack(ev) {
+      pushUndoSnapshot();
+      const trk = getActiveTrack();
+      const mode = padState.editMode;
+
+      if (mode === 'stack' && !ev.isRest && selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length && !trk.notes[selectedNoteIdx].isRest) {
+        const target = trk.notes[selectedNoteIdx];
+        const merged = [...new Set([...(target.chordMidis || [target.midi]), ...(ev.chordMidis || [ev.midi])])].sort((a, b) => a - b);
+        target.chordMidis = merged;
+        target.midi = merged[merged.length - 1];
+        target.manual = false;
+      } else if (mode === 'insert' && selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length) {
+        trk.notes.splice(selectedNoteIdx, 0, ev);
+      } else if (mode === 'replace' && selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length) {
+        trk.notes[selectedNoteIdx] = ev;
+      } else {
+        trk.notes.push(ev);
+        selectedNoteIdx = trk.notes.length - 1;
+      }
+
+      recalculateTrackFingering(trk);
+      updateSelectedUI();
+      renderTrackBar();
+      renderSheetMusic();
+      updateTimelineUI(getCurrentPlaybackSec());
+
+      if (!ev.isRest) {
+        (ev.chordMidis || [ev.midi]).forEach(m => playPluckedNote(m, 0.35, 0.25, trk.tone, trk.id, ev));
+      }
+    }
+
+    function quickEnterDegree(deg) {
+      if (deg === 0) {
+        applyEventToActiveTrack(buildNoteEventFromPad([], true));
+        return;
+      }
+      const keyObj = KEY_DEFS[scoreIR.keySignature] || KEY_DEFS['C'];
+      const scaleOffsets = [0, 2, 4, 5, 7, 9, 11];
+      let midi = keyObj.tonicMidi + scaleOffsets[deg - 1] + (padState.octave * 12);
+      if (padState.accidental === '#') midi += 1;
+      if (padState.accidental === 'b') midi -= 1;
+      midi = Math.max(36, Math.min(96, midi));
+      applyEventToActiveTrack(buildNoteEventFromPad([midi], false));
+    }
+
+    function insertPresetGuitarChord(chordName) {
+      const preset = GUITAR_CHORD_PRESETS[chordName];
+      if (!preset) return;
+      const ev = buildNoteEventFromPad(preset.midis, false);
+      ev.chordFrets = JSON.parse(JSON.stringify(preset.frets));
+      ev.manual = true;
+      ev.strum = ev.strum || 'down';
+      applyEventToActiveTrack(ev);
+    }
+
+    function insertRestSpaceAtCursor() {
+      applyEventToActiveTrack(buildNoteEventFromPad([], true));
+    }
+
+    function prolongSelectedOrLastNote() {
+      const trk = getActiveTrack();
+      if (trk.notes.length === 0) return;
+      pushUndoSnapshot();
+      const idx = (selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length) ? selectedNoteIdx : (trk.notes.length - 1);
+      trk.notes[idx].duration = (trk.notes[idx].duration || 1) + 1;
+      renderSheetMusic();
+      updateTimelineUI(getCurrentPlaybackSec());
+    }
+
+    function clearActiveTrackNotes() {
+      const trk = getActiveTrack();
+      if (trk.notes.length === 0) return;
+      pushUndoSnapshot();
+      trk.notes = [];
+      selectedNoteIdx = -1;
+      updateSelectedUI();
+      renderTrackBar();
+      renderSheetMusic();
+      updateTimelineUI(0);
+      showToast('已清空目前音軌音符', 'info');
+    }
+
+    function deleteSelectedNote() {
+      const trk = getActiveTrack();
+      if (selectedNoteIdx < 0 || selectedNoteIdx >= trk.notes.length) return;
+      pushUndoSnapshot();
+      trk.notes.splice(selectedNoteIdx, 1);
+      if (selectedNoteIdx >= trk.notes.length) selectedNoteIdx = trk.notes.length - 1;
+      updateSelectedUI();
+      renderTrackBar();
+      renderSheetMusic();
+      updateTimelineUI(getCurrentPlaybackSec());
+    }
+
+    function updateSelectedUI() {
+      const trk = getActiveTrack();
+      const badge = document.getElementById('selectedBadge');
+      const delBtn = document.getElementById('btnDeleteSelected');
+      const cursorStatus = document.getElementById('tabCursorStatus');
+
+      const hasSel = selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length;
+      if (delBtn) delBtn.disabled = !hasSel;
+
+      if (hasSel) {
+        const ev = trk.notes[selectedNoteIdx];
+        if (badge) badge.textContent = `已選第 ${selectedNoteIdx + 1} 拍`;
+        if (cursorStatus) {
+          cursorStatus.textContent = `TAB 游標：第 ${selectedNoteIdx + 1}/${trk.notes.length} 拍 · 第 ${activeTabString} 弦 ${ev.isRest ? '(休止符)' : ''}`;
+        }
+      } else {
+        if (badge) badge.textContent = '尾端追加';
+        if (cursorStatus) {
+          cursorStatus.textContent = 'TAB 游標：點擊六線譜任意琴弦格子可直接輸入格數 0~22，並套用推弦／滑音';
+        }
+      }
+      updateModifierButtonsUI();
+    }
+
+    function selectBeatAndString(noteIdx, stringNum, openKeypad = false) {
+      selectedNoteIdx = noteIdx;
+      activeTabString = stringNum;
+      fretInputBuffer = '';
+      updateSelectedUI();
+      renderSheetMusic();
+      if (openKeypad || window.innerWidth <= 860) {
+        openTabFretKeypad();
+      }
+    }
+
+    function createNoteAtEmptyTabSlot(slotIdx, stringNum) {
+      pushUndoSnapshot();
+      const trk = getActiveTrack();
+      const tuningArr = getTrackTuningArray(trk);
+      const sIdx = 6 - stringNum;
+      const openMidi = (tuningArr[sIdx] || STANDARD_TUNING[sIdx]) + (scoreIR.capo || 0);
+
+      while (trk.notes.length <= slotIdx) {
+        trk.notes.push(buildNoteEventFromPad([], true));
+      }
+      const ev = buildNoteEventFromPad([openMidi], false);
+      ev.chordFrets = [{ string: stringNum, fret: 0, midi: openMidi }];
+      ev.manual = true;
+      trk.notes[slotIdx] = ev;
+
+      selectedNoteIdx = slotIdx;
+      activeTabString = stringNum;
+      updateSelectedUI();
+      renderTrackBar();
+      renderSheetMusic();
+      playPluckedNote(openMidi, 0.35, 0.25, trk.tone, trk.id, ev);
+      openTabFretKeypad();
+    }
+
+    function setFretOnSelectedCell(fretVal) {
+      const trk = getActiveTrack();
+      if (selectedNoteIdx < 0 || selectedNoteIdx >= trk.notes.length) return;
+      pushUndoSnapshot();
+
+      const ev = trk.notes[selectedNoteIdx];
+      const tuningArr = getTrackTuningArray(trk);
+      const sIdx = 6 - activeTabString;
+      const openMidi = (tuningArr[sIdx] || STANDARD_TUNING[sIdx]) + (scoreIR.capo || 0);
+
+      if (fretVal === null) {
+        // Clear this string from chord
+        if (!ev.isRest && Array.isArray(ev.chordFrets)) {
+          ev.chordFrets = ev.chordFrets.filter(f => f.string !== activeTabString);
+          if (ev.chordFrets.length === 0) {
+            ev.isRest = true;
+            ev.chordMidis = [];
+          } else {
+            ev.chordMidis = ev.chordFrets.map(f => f.midi).sort((a, b) => a - b);
+            ev.midi = ev.chordMidis[ev.chordMidis.length - 1];
+          }
+        }
+      } else {
+        const clampedFret = Math.max(0, Math.min(MAX_FRETS, fretVal));
+        const newMidi = openMidi + clampedFret;
+        if (ev.isRest) {
+          ev.isRest = false;
+          ev.chordFrets = [{ string: activeTabString, fret: clampedFret, midi: newMidi }];
+        } else {
+          const existing = (ev.chordFrets || []).filter(f => f.string !== activeTabString);
+          existing.push({ string: activeTabString, fret: clampedFret, midi: newMidi });
+          ev.chordFrets = existing.sort((a, b) => b.string - a.string);
+        }
+        ev.chordMidis = ev.chordFrets.map(f => f.midi).sort((a, b) => a - b);
+        ev.midi = ev.chordMidis[ev.chordMidis.length - 1];
+        ev.manual = true;
+        playPluckedNote(newMidi, 0.35, 0.25, trk.tone, trk.id, ev);
+      }
+
+      renderTrackBar();
+      renderSheetMusic();
+      if (isTabKeypadOpen) renderTabFretKeypad();
+    }
+
+    function openTabFretKeypad() {
+      const trk = getActiveTrack();
+      if (trk.notes.length === 0) {
+        createNoteAtEmptyTabSlot(0, activeTabString || 1);
+        return;
+      }
+      if (selectedNoteIdx < 0 || selectedNoteIdx >= trk.notes.length) {
+        selectedNoteIdx = 0;
+      }
+      isTabKeypadOpen = true;
+      document.getElementById('tabKeypadDrawer')?.classList.remove('hidden');
+      renderTabFretKeypad();
+    }
+
+    function closeTabFretKeypad() {
+      isTabKeypadOpen = false;
+      document.getElementById('tabKeypadDrawer')?.classList.add('hidden');
+    }
+
+    function moveTabKeypadBeat(delta) {
+      const trk = getActiveTrack();
+      if (trk.notes.length === 0) return;
+      selectedNoteIdx = Math.max(0, Math.min(trk.notes.length - 1, selectedNoteIdx + delta));
+      updateSelectedUI();
+      renderSheetMusic();
+      renderTabFretKeypad();
+    }
+
+    function insertBeatAfterSelected() {
+      pushUndoSnapshot();
+      const trk = getActiveTrack();
+      const tuningArr = getTrackTuningArray(trk);
+      const sIdx = 6 - activeTabString;
+      const openMidi = (tuningArr[sIdx] || STANDARD_TUNING[sIdx]) + (scoreIR.capo || 0);
+      const ev = buildNoteEventFromPad([openMidi], false);
+      ev.chordFrets = [{ string: activeTabString, fret: 0, midi: openMidi }];
+      ev.manual = true;
+      const insertPos = selectedNoteIdx >= 0 ? selectedNoteIdx + 1 : trk.notes.length;
+      trk.notes.splice(insertPos, 0, ev);
+      selectedNoteIdx = insertPos;
+      updateSelectedUI();
+      renderTrackBar();
+      renderSheetMusic();
+      renderTabFretKeypad();
+    }
+
+    function insertRestBeatAfterSelected() {
+      pushUndoSnapshot();
+      const trk = getActiveTrack();
+      const ev = buildNoteEventFromPad([], true);
+      const insertPos = selectedNoteIdx >= 0 ? selectedNoteIdx + 1 : trk.notes.length;
+      trk.notes.splice(insertPos, 0, ev);
+      selectedNoteIdx = insertPos;
+      updateSelectedUI();
+      renderTrackBar();
+      renderSheetMusic();
+      renderTabFretKeypad();
+    }
+
+    function convertSelectedBeatToRest() {
+      const trk = getActiveTrack();
+      if (selectedNoteIdx < 0 || selectedNoteIdx >= trk.notes.length) return;
+      pushUndoSnapshot();
+      const ev = trk.notes[selectedNoteIdx];
+      ev.isRest = true;
+      ev.chordMidis = [];
+      ev.chordFrets = [];
+      renderTrackBar();
+      renderSheetMusic();
+      renderTabFretKeypad();
+    }
+
+    function renderTabFretKeypad() {
+      const trk = getActiveTrack();
+      const ev = trk.notes[selectedNoteIdx];
+      const titleEl = document.getElementById('tabKeypadTitle');
+      if (titleEl) {
+        titleEl.textContent = `🎸 第 ${selectedNoteIdx + 1}/${trk.notes.length} 拍 · 第 ${activeTabString} 弦`;
+      }
+
+      // Techniques Row
+      const techHost = document.getElementById('tabKeypadTechniques');
+      if (techHost && ev) {
+        techHost.innerHTML = `
+          <button type="button" class="tab-dur-pill ${(ev.bend || 0) > 0 ? 'active' : ''}" onclick="cycleBendModifier()">⤴ 推弦</button>
+          <button type="button" class="tab-dur-pill ${ev.slide ? 'active-sky' : ''}" onclick="cycleSlideModifier()">／ 滑音</button>
+          <button type="button" class="tab-dur-pill ${ev.legato ? 'active-sky' : ''}" onclick="toggleGuitarTech('legato')">⌒ H/P</button>
+          <button type="button" class="tab-dur-pill ${ev.vibrato ? 'active' : ''}" onclick="toggleGuitarTech('vibrato')">〰 揉弦</button>
+          <button type="button" class="tab-dur-pill ${ev.palmMute ? 'active' : ''}" onclick="toggleGuitarTech('palmMute')">P.M.</button>
+        `;
+      }
+
+      // Durations Row
+      const durHost = document.getElementById('tabKeypadDurations');
+      if (durHost && ev) {
+        const durs = [
+          { label: '全音', val: 4 },
+          { label: '二分', val: 2 },
+          { label: '四分', val: 1 },
+          { label: '八分', val: 0.5 },
+          { label: '十六分', val: 0.25 }
+        ];
+        durHost.innerHTML = durs.map(d =>
+          `<button type="button" class="tab-dur-pill ${Math.abs((ev.duration || 1) - d.val) < 0.05 ? 'active' : ''}" onclick="setPadDuration(${d.val})">${d.label}</button>`
+        ).join('');
+      }
+
+      // 6 Strings Row
+      const strHost = document.getElementById('tabKeypadStrings');
+      if (strHost) {
+        const strNames = ['1弦(E)', '2弦(B)', '3弦(G)', '4弦(D)', '5弦(A)', '6弦(E)'];
+        strHost.innerHTML = [1, 2, 3, 4, 5, 6].map((s, i) =>
+          `<button type="button" class="tab-str-pill ${activeTabString === s ? 'active' : ''}" onclick="selectBeatAndString(${selectedNoteIdx}, ${s}, true)">${strNames[i]}</button>`
+        ).join('');
+      }
+
+      // Frets 0~22 + Clear Button
+      const fretHost = document.getElementById('tabKeypadFrets');
+      if (fretHost) {
+        const curFretObj = (ev && !ev.isRest && ev.chordFrets) ? ev.chordFrets.find(f => f.string === activeTabString) : null;
+        const curFret = curFretObj ? curFretObj.fret : null;
+        let html = '';
+        for (let f = 0; f <= 22; f++) {
+          html += `<button type="button" class="tab-fret-key ${curFret === f ? 'current-fret' : ''}" onclick="setFretOnSelectedCell(${f})">${f}</button>`;
+        }
+        html += `<button type="button" class="tab-fret-key clear-key" onclick="setFretOnSelectedCell(null)">清除弦</button>`;
+        fretHost.innerHTML = html;
+      }
+    }
+
+    // Keyboard Shortcuts for Desktop Users
+    window.addEventListener('keydown', (e) => {
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        if (e.shiftKey) redoHistoryStep();
+        else undoHistoryStep();
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+        e.preventDefault();
+        redoHistoryStep();
+        return;
+      }
+      if (e.code === 'Space') {
+        e.preventDefault();
+        togglePlay();
+        return;
+      }
+
+      const trk = getActiveTrack();
+      if (selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length) {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          selectBeatAndString(Math.max(0, selectedNoteIdx - 1), activeTabString, false);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          selectBeatAndString(Math.min(trk.notes.length - 1, selectedNoteIdx + 1), activeTabString, false);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          selectBeatAndString(selectedNoteIdx, Math.max(1, activeTabString - 1), false);
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          selectBeatAndString(selectedNoteIdx, Math.min(6, activeTabString + 1), false);
+        } else if (e.key === 'Delete' || e.key === 'Backspace') {
+          e.preventDefault();
+          deleteSelectedNote();
+        } else if (e.key.toLowerCase() === 'b') {
+          e.preventDefault();
+          cycleBendModifier();
+        } else if (e.key.toLowerCase() === 's') {
+          e.preventDefault();
+          cycleSlideModifier();
+        } else if (e.key.toLowerCase() === 'v') {
+          e.preventDefault();
+          toggleGuitarTech('vibrato');
+        } else if (/^[0-9]$/.test(e.key)) {
+          e.preventDefault();
+          fretInputBuffer += e.key;
+          clearTimeout(fretBufferTimer);
+          const numVal = parseInt(fretInputBuffer, 10);
+          if (numVal > 2) {
+            setFretOnSelectedCell(Math.min(22, numVal));
+            fretInputBuffer = '';
+          } else {
+            setFretOnSelectedCell(numVal);
+            fretBufferTimer = setTimeout(() => { fretInputBuffer = ''; }, 550);
+          }
+        }
+      }
+    });
+
+    /**
+     * 7. MIDI FILE UPLOAD, DRAG & DROP & BUILT-IN SAMPLE SONGS
      */
     const dropZoneEl = document.getElementById('dropZone');
     if (dropZoneEl) {
@@ -3201,1372 +3452,218 @@
         e.preventDefault();
         dropZoneEl.classList.add('dragover');
       });
-      dropZoneEl.addEventListener('dragleave', () => {
-        dropZoneEl.classList.remove('dragover');
-      });
+      dropZoneEl.addEventListener('dragleave', () => dropZoneEl.classList.remove('dragover'));
       dropZoneEl.addEventListener('drop', (e) => {
         e.preventDefault();
         dropZoneEl.classList.remove('dragover');
-        const files = e.dataTransfer && e.dataTransfer.files;
-        if (files && files.length > 0) {
-          processUploadedMidiFile(files[0]);
-        }
+        const file = e.dataTransfer?.files?.[0];
+        if (file) processUploadedMidiFile(file);
       });
     }
 
     function handleFileInput(e) {
-      const file = e.target.files && e.target.files[0];
-      if (file) {
-        processUploadedMidiFile(file);
-      }
+      const file = e.target?.files?.[0];
+      if (file) processUploadedMidiFile(file);
       e.target.value = '';
     }
 
     async function processUploadedMidiFile(file) {
-      const lowerName = file.name.toLowerCase();
-      if (!lowerName.endsWith('.mid') && !lowerName.endsWith('.midi')) {
-        showToast('本上傳框僅支援標準 MIDI 檔案（.mid / .midi）！若為 MP3/WAV 請先使用下方工具轉換。', 'error');
+      const name = file.name || 'uploaded.mid';
+      if (!/\.(mid|midi)$/i.test(name)) {
+        showToast('請選擇標準 MIDI 檔案 (.mid 或 .midi)', 'error');
         return;
       }
-
       try {
-        stopPlayback();
-        const arrayBuf = await file.arrayBuffer();
-        const bytes = new Uint8Array(arrayBuf);
-        let parsedTracks = [];
-        let detectedBpm = 110;
-        let detectedTimeSig = [4, 4];
-
+        const buf = await file.arrayBuffer();
         if (typeof Midi === 'function') {
-          const midiObj = new Midi(arrayBuf);
-          if (midiObj.header && midiObj.header.tempos && midiObj.header.tempos.length > 0) {
-            detectedBpm = Math.round(midiObj.header.tempos[0].bpm) || 110;
-          }
-          if (midiObj.header && midiObj.header.timeSignatures && midiObj.header.timeSignatures.length > 0) {
-            const ts = midiObj.header.timeSignatures[0].timeSignature;
-            if (Array.isArray(ts) && ts.length >= 2) detectedTimeSig = [ts[0], ts[1]];
-          }
-          const ppq = (midiObj.header && midiObj.header.ppq) || 480;
-
-          midiObj.tracks.forEach((t, idx) => {
-            if (!t.notes || t.notes.length === 0) return;
-            const isDrum = t.channel === 9 || (t.instrument && t.instrument.percussion) || /drum|perc/i.test(t.name || '');
-            const rawNotes = t.notes.map(n => ({
-              midi: n.midi,
-              startBeats: n.ticks / ppq,
-              durationBeats: Math.max(0.25, n.durationTicks / ppq)
-            }));
-            parsedTracks.push({
-              name: (t.name && t.name.trim()) ? t.name.trim() : `MIDI 音軌 ${idx + 1}`,
-              isDrum,
-              notes: rawNotes
-            });
-          });
+          const midiData = new Midi(buf);
+          importToneJsMidiObject(midiData, name.replace(/\.(mid|midi)$/i, ''));
         } else {
-          const fallback = parseSmfBinaryFallback(bytes);
-          parsedTracks = fallback.tracks;
-          detectedBpm = fallback.bpm;
-          detectedTimeSig = fallback.timeSig;
+          showToast('MIDI 解析模組載入中，請稍候再試', 'error');
         }
-
-        if (parsedTracks.length === 0) {
-          showToast('此 MIDI 檔案中未偵測到有效音符！', 'error');
-          return;
-        }
-
-        pushUndoSnapshot();
-        const prevTrackCount = scoreIR.tracks.length;
-        const hasExistingNotes = scoreIR.tracks.some(t => t.notes && t.notes.length > 0);
-        const cleanFileTitle = file.name.replace(/\.(mid|midi)$/i, '');
-
-        if (!hasExistingNotes) {
-          scoreIR.title = cleanFileTitle;
-          scoreIR.tempo = Math.max(40, Math.min(240, detectedBpm));
-          scoreIR.timeSignature = detectedTimeSig;
-        } else if (scoreIR.title === SAMPLE_SONGS.guitar_scale.title) {
-          scoreIR.title = `${cleanFileTitle} (多軌合輯)`;
-        }
-
-        const activeTimeSig = hasExistingNotes ? scoreIR.timeSignature : detectedTimeSig;
-        const measureCapacity = (activeTimeSig[0] || 4) * (4 / (activeTimeSig[1] || 4));
-        let maxSongBeats = 0;
-        parsedTracks.forEach(pt => {
-          (pt.notes || []).forEach(n => {
-            const endB = (n.startBeats || 0) + (n.durationBeats || 0);
-            if (endB > maxSongBeats) maxSongBeats = endB;
-          });
-        });
-
-        const appendedTracks = parsedTracks.map((pt, idx) => {
-          const trackNumber = prevTrackCount + idx + 1;
-          const tone = pt.isDrum ? 'drums' : (idx === 0 ? 'acoustic' : (idx === 1 ? 'bass' : 'piano'));
-          const trk = createEmptyTrack(`音軌 ${trackNumber} · ${pt.name}`, tone, 'standard');
-          trk.notes = convertRawMidiNotesToIrEvents(pt.notes, measureCapacity, maxSongBeats);
-          return trk;
-        });
-
-        scoreIR.tracks.push(...appendedTracks);
-        scoreIR.activeTrackIdx = prevTrackCount;
-        selectedNoteIdx = -1;
-        captureBaselineAudioPitchTempo();
-        recalculateAllTracksFingering();
-        syncAllControlUI();
-        renderTrackBar();
-        renderSheetMusic();
-        updateTimelineUI(0);
-
-        const totalNewNotes = appendedTracks.reduce((acc, t) => acc + t.notes.length, 0);
-        showToast(`已追加匯入 ${appendedTracks.length} 條 MIDI 音軌（共 ${totalNewNotes} 拍，已保留原有音軌）`, 'success');
       } catch (err) {
         console.error(err);
-        showToast('MIDI 檔案解析失敗，請確認檔案格式是否正確。', 'error');
+        showToast('MIDI 檔案解析失敗，請確認檔案格式是否完整', 'error');
       }
     }
 
-    function emitExactRestBeats(irEvents, startBeat, targetBeat, measureCapacity = 4) {
-      let cursor = Math.round(startBeat * 4) / 4;
-      const target = Math.round(targetBeat * 4) / 4;
-      const cap = Math.max(0.5, Math.round(measureCapacity * 4) / 4);
-      let remaining = Math.round((target - cursor) * 4) / 4;
-      if (remaining < 0.25) return cursor;
-
-      const subSteps = [4, 3, 2, 1.5, 1, 0.75, 0.5, 0.25];
-      const pushSubRests = (beatsToFill) => {
-        let rem = Math.round(beatsToFill * 4) / 4;
-        while (rem >= 0.25 - 0.001) {
-          const step = subSteps.find(s => s <= rem + 0.001) || 0.25;
-          irEvents.push({ isRest: true, duration: step, chordMidis: [] });
-          rem = Math.round((rem - step) * 4) / 4;
-        }
-      };
-
-      const posInMeasure = Math.round((((cursor % cap) + cap) % cap) * 4) / 4;
-      if (posInMeasure > 0.001) {
-        const toBarline = Math.round((cap - posInMeasure) * 4) / 4;
-        if (remaining >= toBarline - 0.001) {
-          pushSubRests(toBarline);
-          cursor = Math.round((cursor + toBarline) * 4) / 4;
-          remaining = Math.round((target - cursor) * 4) / 4;
-        }
-      }
-
-      while (remaining >= cap - 0.001) {
-        irEvents.push({ isRest: true, duration: cap, chordMidis: [] });
-        cursor = Math.round((cursor + cap) * 4) / 4;
-        remaining = Math.round((target - cursor) * 4) / 4;
-      }
-
-      if (remaining >= 0.25 - 0.001) {
-        pushSubRests(remaining);
-        cursor = Math.round((cursor + remaining) * 4) / 4;
-      }
-
-      return cursor;
-    }
-
-    function convertRawMidiNotesToIrEvents(rawNotes, measureCapacity = 4, totalSongBeats = 0) {
-      if (!rawNotes || rawNotes.length === 0) return [];
-      const sorted = [...rawNotes].sort((a, b) => a.startBeats - b.startBeats || a.midi - b.midi);
-
-      const chordClusters = [];
-      sorted.forEach(n => {
-        const last = chordClusters[chordClusters.length - 1];
-        if (last && Math.abs(n.startBeats - last.startBeats) <= 0.08) {
-          last.midis.push(n.midi);
-          last.durationBeats = Math.max(last.durationBeats, n.durationBeats);
-        } else {
-          chordClusters.push({
-            startBeats: n.startBeats,
-            durationBeats: n.durationBeats,
-            midis: [n.midi]
-          });
-        }
-      });
-
-      const irEvents = [];
-      let cursorBeat = 0;
-
-      chordClusters.forEach((cl, i) => {
-        const qStart = Math.max(cursorBeat, Math.round(cl.startBeats * 4) / 4);
-        const gap = Math.round((qStart - cursorBeat) * 4) / 4;
-        if (gap >= 0.25 - 0.001) {
-          cursorBeat = emitExactRestBeats(irEvents, cursorBeat, qStart, measureCapacity);
-        }
-
-        const nextCl = chordClusters[i + 1];
-        let rawEnd = cl.startBeats + cl.durationBeats;
-        if (nextCl && nextCl.startBeats > cl.startBeats) {
-          rawEnd = Math.min(rawEnd, nextCl.startBeats);
-        }
-        const qEnd = Math.max(cursorBeat + 0.25, Math.round(rawEnd * 4) / 4);
-        let remainingNoteBeats = Math.round((qEnd - cursorBeat) * 4) / 4;
-        const uniqMidis = [...new Set(cl.midis)].sort((a, b) => a - b);
-
-        const noteSteps = [4, 3, 2, 1.5, 1, 0.75, 0.5, 0.25];
-        let partIndex = 0;
-        while (remainingNoteBeats >= 0.25 - 0.001) {
-          const dur = noteSteps.find(s => s <= remainingNoteBeats + 0.001) || 0.25;
-          const nextRem = Math.round((remainingNoteBeats - dur) * 4) / 4;
-          const hasMoreTie = nextRem >= 0.25 - 0.001;
-
-          irEvents.push({
-            midi: uniqMidis[uniqMidis.length - 1],
-            chordMidis: uniqMidis,
-            duration: dur,
-            tie: hasMoreTie,
-            strum: (partIndex === 0 && uniqMidis.length >= 3) ? 'down' : ''
-          });
-
-          cursorBeat = Math.round((cursorBeat + dur) * 4) / 4;
-          remainingNoteBeats = nextRem;
-          partIndex++;
-        }
-      });
-
-      const targetTotalMeasures = Math.ceil(totalSongBeats / Math.max(0.5, measureCapacity));
-      const alignedTotalBeats = targetTotalMeasures * measureCapacity;
-      if (alignedTotalBeats - cursorBeat >= 0.25 - 0.001) {
-        emitExactRestBeats(irEvents, cursorBeat, alignedTotalBeats, measureCapacity);
-      }
-
-      return irEvents;
-    }
-
-    function snapDuration(rawBeats) {
-      const steps = [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4];
-      let best = 1;
-      let minDiff = Infinity;
-      for (const s of steps) {
-        const diff = Math.abs(rawBeats - s);
-        if (diff < minDiff) {
-          minDiff = diff;
-          best = s;
-        }
-      }
-      return best;
-    }
-
-    function parseSmfBinaryFallback(bytes) {
-      let pos = 0;
-      const readStr = (len) => {
-        let s = '';
-        for (let i = 0; i < len && pos < bytes.length; i++) s += String.fromCharCode(bytes[pos++]);
-        return s;
-      };
-      const readU32 = () => ((bytes[pos++] << 24) | (bytes[pos++] << 16) | (bytes[pos++] << 8) | bytes[pos++]) >>> 0;
-      const readU16 = () => ((bytes[pos++] << 8) | bytes[pos++]) >>> 0;
-      const readVarLen = () => {
-        let val = 0, b = 0;
-        do { b = bytes[pos++]; val = (val << 7) | (b & 0x7f); } while ((b & 0x80) && pos < bytes.length);
-        return val;
-      };
-
-      if (readStr(4) !== 'MThd') throw new Error('Invalid MIDI Header');
-      const headerLen = readU32();
-      readU16();
-      const numTracks = readU16();
-      const division = readU16();
-      pos = 8 + headerLen;
-
-      let bpm = 110;
-      let timeSig = [4, 4];
-      const tracks = [];
-
-      for (let t = 0; t < numTracks && pos < bytes.length; t++) {
-        const chunkType = readStr(4);
-        const chunkLen = readU32();
-        const chunkEnd = pos + chunkLen;
-        if (chunkType !== 'MTrk') { pos = chunkEnd; continue; }
-
-        let ticks = 0;
-        let runningStatus = 0;
-        let trackName = `MIDI 音軌 ${t + 1}`;
-        let isDrum = false;
-        const activeNotes = new Map();
-        const completed = [];
-
-        while (pos < chunkEnd) {
-          ticks += readVarLen();
-          let status = bytes[pos];
-          if (status < 0x80) status = runningStatus;
-          else { pos++; runningStatus = status; }
-
-          const type = status & 0xf0;
-          const ch = status & 0x0f;
-          if (ch === 9 && (type === 0x90 || type === 0x80)) isDrum = true;
-          if (type === 0x90 || type === 0x80) {
-            const note = bytes[pos++];
-            const vel = bytes[pos++];
-            if (type === 0x90 && vel > 0) {
-              activeNotes.set(note, ticks);
-            } else if (activeNotes.has(note)) {
-              const startTick = activeNotes.get(note);
-              activeNotes.delete(note);
-              completed.push({
-                midi: note,
-                startBeats: startTick / division,
-                durationBeats: Math.max(0.25, (ticks - startTick) / division)
-              });
-            }
-          } else if (type === 0xa0 || type === 0xb0 || type === 0xe0) {
-            pos += 2;
-          } else if (type === 0xc0 || type === 0xd0) {
-            pos += 1;
-          } else if (status === 0xff) {
-            const metaType = bytes[pos++];
-            const metaLen = readVarLen();
-            if (metaType === 0x03) {
-              let nm = '';
-              for (let k = 0; k < metaLen; k++) nm += String.fromCharCode(bytes[pos + k]);
-              if (nm.trim()) trackName = nm.trim();
-            } else if (metaType === 0x51 && metaLen === 3) {
-              const usPerBeat = (bytes[pos] << 16) | (bytes[pos + 1] << 8) | bytes[pos + 2];
-              if (usPerBeat > 0) bpm = Math.round(60000000 / usPerBeat);
-            } else if (metaType === 0x58 && metaLen >= 2) {
-              timeSig = [bytes[pos], Math.pow(2, bytes[pos + 1])];
-            }
-            pos += metaLen;
-          } else if (status === 0xf0 || status === 0xf7) {
-            pos += readVarLen();
-          }
-        }
-        if (completed.length > 0) tracks.push({ name: trackName, isDrum, notes: completed });
-        pos = chunkEnd;
-      }
-      return { tracks, bpm, timeSig };
-    }
-
-    /**
-     * 6. CHORD, JIANPU, GUITAR TECHNIQUES (BEND/SLIDE/HP/VIBRATO) & DIRECT TAB FRET EDITING
-     */
-    function setPadEditMode(mode) {
-      padState.editMode = mode;
-      document.querySelectorAll('[data-editmode]').forEach(b => b.classList.toggle('active', b.dataset.editmode === mode));
-      updateSelectedUI();
-    }
-
-    function setPadOctave(oct) {
-      padState.octave = oct;
-      document.querySelectorAll('[data-oct]').forEach(b => b.classList.toggle('active', parseInt(b.dataset.oct, 10) === oct));
-    }
-
-    function setPadAccidental(acc) {
-      padState.accidental = acc;
-      document.querySelectorAll('[data-acc]').forEach(b => b.classList.toggle('active', b.dataset.acc === acc));
-    }
-
-    function setPadDuration(dur) {
-      padState.duration = dur;
-      document.querySelectorAll('[data-dur]').forEach(b => b.classList.toggle('active', parseFloat(b.dataset.dur) === dur));
-      const trk = getActiveTrack();
-      if (selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length) {
-        pushUndoSnapshot();
-        const factor = padState.dotted ? 1.5 : 1;
-        trk.notes[selectedNoteIdx].duration = dur * factor;
-        renderSheetMusic();
-      }
-      if (isTabKeypadOpen) renderTabFretKeypad();
-    }
-
-    function updateModifierButtonsUI() {
-      const btnDot = document.getElementById('btnModDot');
-      const btnTrip = document.getElementById('btnModTriplet');
-      const btnTie = document.getElementById('btnModTie');
-      const btnGhost = document.getElementById('btnModGhost');
-      const btnStrum = document.getElementById('btnModStrum');
-
-      if (btnDot) btnDot.classList.toggle('active', !!padState.dotted);
-      if (btnTrip) btnTrip.classList.toggle('active', !!padState.triplet);
-      if (btnTie) btnTie.classList.toggle('active', !!padState.tie);
-      if (btnGhost) btnGhost.classList.toggle('active', !!padState.ghost);
-      if (btnStrum) {
-        btnStrum.classList.toggle('active-amber', !!padState.strum);
-        btnStrum.textContent = padState.strum === 'down' ? '↑ 下刷' : (padState.strum === 'up' ? '↓ 上刷' : '↑↓ 刷弦');
-      }
-
-      // Guitar Technique Palette Buttons
-      const btnBend = document.getElementById('btnTechBend');
-      const lblBend = document.getElementById('lblTechBend');
-      if (btnBend && lblBend) {
-        const hasBend = (padState.bend || 0) > 0;
-        btnBend.classList.toggle('active-amber', hasBend);
-        const bendMap = {
-          '0_bend': '推弦',
-          '0.5_bend': '½ 半音推',
-          '1_bend': 'Full 全音',
-          '1.5_bend': '1½ 推弦',
-          '1_bend_release': '推弦再放'
-        };
-        lblBend.textContent = bendMap[`${padState.bend || 0}_${padState.bendType || 'bend'}`] || '推弦';
-      }
-
-      const btnSlide = document.getElementById('btnTechSlide');
-      const lblSlide = document.getElementById('lblTechSlide');
-      if (btnSlide && lblSlide) {
-        btnSlide.classList.toggle('active', !!padState.slide);
-        const slideMap = {
-          '': '滑音',
-          'legato': '圓滑滑音',
-          'shift': '換把滑音',
-          'in_below': '低音滑入',
-          'out_down': '向下滑出'
-        };
-        lblSlide.textContent = slideMap[padState.slide || ''] || '滑音';
-      }
-
-      const techToggleIds = [
-        ['btnTechLegato', 'legato', 'active'],
-        ['btnTechVibrato', 'vibrato', 'active-purple'],
-        ['btnTechPM', 'palmMute', 'active'],
-        ['btnTechLetRing', 'letRing', 'active'],
-        ['btnTechHarm', 'harmonic', 'active-amber'],
-        ['btnTechTap', 'tap', 'active-purple'],
-        ['btnTechAccent', 'accent', 'active-amber'],
-        ['btnTechStaccato', 'staccato', 'active'],
-        ['btnTechTrill', 'trill', 'active-purple']
-      ];
-      techToggleIds.forEach(([id, key, cls]) => {
-        const el = document.getElementById(id);
-        if (el) el.classList.toggle(cls, !!padState[key]);
-      });
-
-      const btnPick = document.getElementById('btnTechPick');
-      const lblPick = document.getElementById('lblTechPick');
-      if (btnPick && lblPick) {
-        btnPick.classList.toggle('active', !!padState.pickStroke);
-        lblPick.textContent = padState.pickStroke === 'down' ? '下撥 ∏' : (padState.pickStroke === 'up' ? '上撥 V' : '撥片方向');
-      }
-    }
-
-    function syncPadStateFromEvent(ev) {
-      if (!ev || ev.isRest) return;
-      padState.dotted = !!ev.dotted;
-      padState.triplet = !!ev.triplet;
-      padState.tie = !!ev.tie;
-      padState.ghost = !!ev.ghost;
-      padState.strum = ev.strum || '';
-      padState.bend = ev.bend || 0;
-      padState.bendType = ev.bendType || 'bend';
-      padState.slide = ev.slide || '';
-      padState.legato = !!ev.legato;
-      padState.vibrato = !!ev.vibrato;
-      padState.palmMute = !!ev.palmMute;
-      padState.letRing = !!ev.letRing;
-      padState.harmonic = !!ev.harmonic;
-      padState.tap = !!ev.tap;
-      padState.accent = !!ev.accent;
-      padState.staccato = !!ev.staccato;
-      padState.trill = !!ev.trill;
-      padState.pickStroke = ev.pickStroke || '';
-      updateModifierButtonsUI();
-    }
-
-    function toggleModifier(modKey) {
-      padState[modKey] = !padState[modKey];
-      updateModifierButtonsUI();
-
-      const trk = getActiveTrack();
-      if (selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length) {
-        pushUndoSnapshot();
-        const ev = trk.notes[selectedNoteIdx];
-        ev[modKey] = padState[modKey];
-        if (modKey === 'dotted') {
-          ev.duration = padState.duration * (padState.dotted ? 1.5 : 1);
-        }
-        renderSheetMusic();
-      }
-    }
-
-    function cycleStrumModifier() {
-      const order = ['', 'down', 'up'];
-      const nextIdx = (order.indexOf(padState.strum || '') + 1) % order.length;
-      padState.strum = order[nextIdx];
-      updateModifierButtonsUI();
-
-      const trk = getActiveTrack();
-      if (selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length) {
-        pushUndoSnapshot();
-        trk.notes[selectedNoteIdx].strum = padState.strum;
-        renderSheetMusic();
-      }
-    }
-
-    function toggleGuitarTech(techKey) {
-      padState[techKey] = !padState[techKey];
-      updateModifierButtonsUI();
-
-      const trk = getActiveTrack();
-      if (selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length && !trk.notes[selectedNoteIdx].isRest) {
-        pushUndoSnapshot();
-        const ev = trk.notes[selectedNoteIdx];
-        ev[techKey] = padState[techKey];
-        renderSheetMusic();
-        if (isTabKeypadOpen) renderTabFretKeypad();
-        const topMidi = (ev.chordMidis && ev.chordMidis.length) ? ev.chordMidis[ev.chordMidis.length - 1] : ev.midi;
-        playPluckedNote(topMidi, 0.6, 0.28, trk.tone, trk.id, ev);
-      }
-    }
-
-    function cycleBendModifier() {
-      const states = [
-        { bend: 0,   bendType: 'bend',         toast: '已取消推弦' },
-        { bend: 0.5, bendType: 'bend',         toast: '⤴ 半音推弦 (½ Bend)' },
-        { bend: 1,   bendType: 'bend',         toast: '⤴ 全音推弦 (Full Bend)' },
-        { bend: 1.5, bendType: 'bend',         toast: '⤴ 1½ 音推弦 (1½ Bend)' },
-        { bend: 1,   bendType: 'bend_release', toast: '⤴⤵ 推弦再釋放 (Bend & Release)' }
-      ];
-      const curIdx = states.findIndex(s => s.bend === (padState.bend || 0) && s.bendType === (padState.bendType || 'bend'));
-      const next = states[(curIdx + 1) % states.length];
-      padState.bend = next.bend;
-      padState.bendType = next.bendType;
-      updateModifierButtonsUI();
-
-      const trk = getActiveTrack();
-      if (selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length && !trk.notes[selectedNoteIdx].isRest) {
-        pushUndoSnapshot();
-        const ev = trk.notes[selectedNoteIdx];
-        ev.bend = padState.bend;
-        ev.bendType = padState.bendType;
-        renderSheetMusic();
-        if (isTabKeypadOpen) renderTabFretKeypad();
-        const topMidi = (ev.chordMidis && ev.chordMidis.length) ? ev.chordMidis[ev.chordMidis.length - 1] : ev.midi;
-        playPluckedNote(topMidi, 0.72, 0.28, trk.tone, trk.id, ev);
-        showToast(next.toast, 'info');
-      }
-    }
-
-    function cycleSlideModifier() {
-      const order = ['', 'legato', 'shift', 'in_below', 'out_down'];
-      const labels = {
-        '': '已取消滑音',
-        'legato': '⌒／ 圓滑滑音 (Legato Slide)',
-        'shift': '／ 換把滑音 (Shift Slide)',
-        'in_below': '／4 低音滑入 (Slide In)',
-        'out_down': '4＼ 向下滑出 (Slide Out)'
-      };
-      const nextIdx = (order.indexOf(padState.slide || '') + 1) % order.length;
-      padState.slide = order[nextIdx];
-      updateModifierButtonsUI();
-
-      const trk = getActiveTrack();
-      if (selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length && !trk.notes[selectedNoteIdx].isRest) {
-        pushUndoSnapshot();
-        const ev = trk.notes[selectedNoteIdx];
-        ev.slide = padState.slide;
-        renderSheetMusic();
-        if (isTabKeypadOpen) renderTabFretKeypad();
-        const topMidi = (ev.chordMidis && ev.chordMidis.length) ? ev.chordMidis[ev.chordMidis.length - 1] : ev.midi;
-        playPluckedNote(topMidi, 0.65, 0.28, trk.tone, trk.id, ev);
-        showToast(labels[padState.slide], 'info');
-      }
-    }
-
-    function cyclePickStrokeModifier() {
-      const order = ['', 'down', 'up'];
-      const nextIdx = (order.indexOf(padState.pickStroke || '') + 1) % order.length;
-      padState.pickStroke = order[nextIdx];
-      updateModifierButtonsUI();
-
-      const trk = getActiveTrack();
-      if (selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length && !trk.notes[selectedNoteIdx].isRest) {
-        pushUndoSnapshot();
-        trk.notes[selectedNoteIdx].pickStroke = padState.pickStroke;
-        renderSheetMusic();
-      }
-    }
-
-    function clearSelectedNoteTechniques() {
-      padState.bend = 0;
-      padState.bendType = 'bend';
-      padState.slide = '';
-      padState.legato = false;
-      padState.vibrato = false;
-      padState.palmMute = false;
-      padState.letRing = false;
-      padState.harmonic = false;
-      padState.tap = false;
-      padState.accent = false;
-      padState.staccato = false;
-      padState.trill = false;
-      padState.pickStroke = '';
-      updateModifierButtonsUI();
-
-      const trk = getActiveTrack();
-      if (selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length && !trk.notes[selectedNoteIdx].isRest) {
-        pushUndoSnapshot();
-        const ev = trk.notes[selectedNoteIdx];
-        ev.bend = 0;
-        ev.bendType = 'bend';
-        ev.slide = '';
-        ev.legato = false;
-        ev.vibrato = false;
-        ev.palmMute = false;
-        ev.letRing = false;
-        ev.harmonic = false;
-        ev.tap = false;
-        ev.accent = false;
-        ev.staccato = false;
-        ev.trill = false;
-        ev.pickStroke = '';
-        renderSheetMusic();
-        if (isTabKeypadOpen) renderTabFretKeypad();
-        showToast('已清除選取拍的所有吉他技巧符號', 'info');
-      }
-    }
-
-    function quickEnterDegree(degree) {
-      if (degree === 0) {
-        insertRestSpaceAtCursor();
-        return;
-      }
-      const trk = getActiveTrack();
-      const keyObj = KEY_DEFS[scoreIR.keySignature] || KEY_DEFS['C'];
-      const scaleIndex = Math.max(0, Math.min(6, degree - 1));
-      const baseTonic = keyObj.tonicMidi;
-      const semitoneOffset = (keyObj.scalePCs[scaleIndex] - (baseTonic % 12) + 12) % 12;
-      const accOffset = padState.accidental === '#' ? 1 : (padState.accidental === 'b' ? -1 : 0);
-      const midi = Math.max(24, Math.min(108, baseTonic + semitoneOffset + padState.octave * 12 + accOffset));
-      const effectiveDur = padState.duration * (padState.dotted ? 1.5 : 1);
-
-      pushUndoSnapshot();
-
-      let targetEventForPreview = null;
-
-      if (padState.editMode === 'stack' && selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length && !trk.notes[selectedNoteIdx].isRest) {
-        const ev = trk.notes[selectedNoteIdx];
-        const midis = new Set(ev.chordMidis || [ev.midi]);
-        midis.add(midi);
-        ev.chordMidis = [...midis].sort((a, b) => a - b);
-        ev.midi = ev.chordMidis[ev.chordMidis.length - 1];
-        ev.manual = false;
-        targetEventForPreview = ev;
-      } else {
-        const newEvent = {
-          isRest: false,
-          midi,
-          chordMidis: [midi],
-          duration: effectiveDur,
-          dotted: !!padState.dotted,
-          triplet: !!padState.triplet,
-          tie: !!padState.tie,
-          ghost: !!padState.ghost,
-          strum: padState.strum || '',
-          bend: padState.bend || 0,
-          bendType: padState.bendType || 'bend',
-          slide: padState.slide || '',
-          legato: !!padState.legato,
-          vibrato: !!padState.vibrato,
-          palmMute: !!padState.palmMute,
-          letRing: !!padState.letRing,
-          harmonic: !!padState.harmonic,
-          tap: !!padState.tap,
-          accent: !!padState.accent,
-          staccato: !!padState.staccato,
-          trill: !!padState.trill,
-          pickStroke: padState.pickStroke || ''
-        };
-        if (padState.editMode === 'replace' && selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length) {
-          trk.notes[selectedNoteIdx] = newEvent;
-        } else if (padState.editMode === 'insert' && selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length) {
-          trk.notes.splice(selectedNoteIdx, 0, newEvent);
-          selectedNoteIdx++;
-        } else {
-          trk.notes.push(newEvent);
-          selectedNoteIdx = trk.notes.length - 1;
-        }
-        targetEventForPreview = newEvent;
-      }
-
-      assignFingeringToEvents(trk.notes, scoreIR.capo, scoreIR.strategy, getTrackTuningArray(trk));
-      playPluckedNote(midi, 0.5, 0.25, trk.tone, trk.id, targetEventForPreview);
-      updateSelectedUI();
-      renderTrackBar();
-      renderSheetMusic();
-    }
-
-    function insertPresetGuitarChord(chordName) {
-      const preset = GUITAR_CHORD_PRESETS[chordName];
-      if (!preset) return;
-      const trk = getActiveTrack();
-      const effectiveDur = padState.duration * (padState.dotted ? 1.5 : 1);
-      const tuningArr = getTrackTuningArray(trk);
-
-      const mappedFrets = preset.frets.map(f => {
-        const midi = tuningArr[6 - f.string] + scoreIR.capo + f.fret;
-        return { string: f.string, fret: f.fret, midi };
-      }).sort((a, b) => b.string - a.string);
-
-      const mappedMidis = mappedFrets.map(f => f.midi).sort((a, b) => a - b);
-      const top = mappedFrets[mappedFrets.length - 1];
-
-      pushUndoSnapshot();
-      const chordEvent = {
-        isRest: false,
-        midi: mappedMidis[mappedMidis.length - 1],
-        chordMidis: mappedMidis,
-        chordFrets: mappedFrets,
-        string: top.string,
-        fret: top.fret,
-        duration: effectiveDur,
-        dotted: !!padState.dotted,
-        strum: padState.strum || 'down',
-        palmMute: !!padState.palmMute,
-        letRing: !!padState.letRing,
-        vibrato: !!padState.vibrato,
-        accent: !!padState.accent,
-        manual: true
-      };
-
-      if (padState.editMode === 'replace' && selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length) {
-        trk.notes[selectedNoteIdx] = chordEvent;
-      } else if (padState.editMode === 'insert' && selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length) {
-        trk.notes.splice(selectedNoteIdx, 0, chordEvent);
-        selectedNoteIdx++;
-      } else {
-        trk.notes.push(chordEvent);
-        selectedNoteIdx = trk.notes.length - 1;
-      }
-
-      mappedMidis.forEach((m, i) => setTimeout(() => playPluckedNote(m, 0.55, 0.22, trk.tone, trk.id, chordEvent), i * 18));
-      updateSelectedUI();
-      renderTrackBar();
-      renderSheetMusic();
-      showToast(`已輸入多弦和弦：${preset.label}`, 'success');
-    }
-
-    function setFretOnActiveString(beatIdx, stringNum, fretVal) {
-      const trk = getActiveTrack();
-      if (!trk || beatIdx < 0 || beatIdx >= trk.notes.length) return;
-      if (stringNum < 1 || stringNum > 6) return;
-      const clampedFret = Math.max(0, Math.min(MAX_FRETS, Math.round(fretVal)));
-      const tuningArr = getTrackTuningArray(trk);
-      const midi = tuningArr[6 - stringNum] + scoreIR.capo + clampedFret;
-
-      pushUndoSnapshot();
-      const ev = trk.notes[beatIdx];
-      ev.isRest = false;
-
-      if (!Array.isArray(ev.chordFrets) || ev.chordFrets.length === 0) {
-        if (Array.isArray(ev.chordMidis) && ev.chordMidis.length > 0) {
-          ev.chordFrets = solveChordFrets(ev.chordMidis, scoreIR.capo, scoreIR.strategy, clampedFret, tuningArr);
-        } else {
-          ev.chordFrets = [];
-        }
-      }
-
-      const filtered = ev.chordFrets.filter(f => f.string !== stringNum);
-      filtered.push({ string: stringNum, fret: clampedFret, midi });
-      filtered.sort((a, b) => b.string - a.string);
-
-      ev.chordFrets = filtered;
-      ev.chordMidis = filtered.map(f => f.midi).sort((a, b) => a - b);
-      ev.midi = ev.chordMidis[ev.chordMidis.length - 1];
-      const top = filtered[filtered.length - 1];
-      ev.string = top.string;
-      ev.fret = top.fret;
-      ev.manual = true;
-
-      playPluckedNote(midi, 0.5, 0.25, trk.tone, trk.id, ev);
-      updateSelectedUI();
-      renderSheetMusic();
-      if (isTabKeypadOpen) renderTabFretKeypad();
-    }
-
-    function updateSelectedUI() {
-      const trk = getActiveTrack();
-      const notes = (trk && trk.notes) ? trk.notes : [];
-      if (selectedNoteIdx >= notes.length) {
-        selectedNoteIdx = -1;
-      }
-
-      const modeLabels = {
-        append: '尾端追加',
-        insert: '前方插入',
-        stack: '＋疊加和弦',
-        replace: '替換模式'
-      };
-
-      const badgeEl = document.getElementById('selectedBadge');
-      if (badgeEl) {
-        if (selectedNoteIdx >= 0 && selectedNoteIdx < notes.length) {
-          badgeEl.textContent = `第 ${selectedNoteIdx + 1} 拍 · ${activeTabString}弦`;
-        } else {
-          badgeEl.textContent = modeLabels[padState.editMode] || '尾端追加';
-        }
-      }
-
-      const delBtn = document.getElementById('btnDeleteSelected');
-      if (delBtn) {
-        delBtn.disabled = !(selectedNoteIdx >= 0 && selectedNoteIdx < notes.length);
-      }
-
-      const statusEl = document.getElementById('tabCursorStatus');
-      if (statusEl) {
-        if (selectedNoteIdx >= 0 && selectedNoteIdx < notes.length) {
-          const ev = notes[selectedNoteIdx];
-          const fretObj = (ev && ev.chordFrets) ? ev.chordFrets.find(f => f.string === activeTabString) : null;
-          const fretDesc = ev && ev.isRest ? '休止符' : (fretObj ? `第 ${fretObj.fret} 格` : '未按弦');
-          const techTags = [];
-          if ((ev.bend || 0) > 0) techTags.push(ev.bendType === 'bend_release' ? '推放' : `推弦${ev.bend === 1 ? 'Full' : ev.bend}`);
-          if (ev.slide) techTags.push('滑音');
-          if (ev.legato) techTags.push('H/P');
-          if (ev.vibrato) techTags.push('揉弦');
-          if (ev.palmMute) techTags.push('P.M.');
-          if (ev.harmonic) techTags.push('泛音');
-          const techSummary = techTags.length > 0 ? ` [${techTags.join('+')}]` : '';
-          statusEl.textContent = `TAB 游標：第 ${selectedNoteIdx + 1}/${notes.length} 拍 · 第 ${activeTabString} 弦 (${fretDesc})${techSummary}`;
-        } else {
-          statusEl.textContent = 'TAB 游標：點擊六線譜任意琴弦格子（含空白拍格）可直接輸入格數 0~22，並套用推弦／滑音';
-        }
-      }
-    }
-
-    function insertRestSpaceAtCursor() {
-      const trk = getActiveTrack();
-      const effectiveDur = padState.duration * (padState.dotted ? 1.5 : 1);
-      pushUndoSnapshot();
-      const restEvent = { isRest: true, chordMidis: [], duration: effectiveDur };
-
-      if (padState.editMode === 'replace' && selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length) {
-        trk.notes[selectedNoteIdx] = restEvent;
-      } else if (padState.editMode === 'insert' && selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length) {
-        trk.notes.splice(selectedNoteIdx, 0, restEvent);
-        selectedNoteIdx++;
-      } else {
-        trk.notes.push(restEvent);
-        selectedNoteIdx = trk.notes.length - 1;
-      }
-
-      updateSelectedUI();
-      renderTrackBar();
-      renderSheetMusic();
-      showToast('已插入空格（休止停頓）', 'info');
-    }
-
-    function prolongSelectedOrLastNote() {
-      const trk = getActiveTrack();
-      if (!trk.notes || trk.notes.length === 0) {
-        showToast('目前音軌沒有可延長的音符', 'info');
-        return;
-      }
-      const targetIdx = (selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length)
-        ? selectedNoteIdx
-        : (trk.notes.length - 1);
-
-      pushUndoSnapshot();
-      const ev = trk.notes[targetIdx];
-      ev.duration = Math.min(8, (ev.duration || 1) + 1);
-      selectedNoteIdx = targetIdx;
-
-      updateSelectedUI();
-      renderSheetMusic();
-      showToast(`已將第 ${targetIdx + 1} 拍延長 1 拍（目前共 ${ev.duration} 拍）`, 'success');
-    }
-
-    function clearActiveTrackNotes() {
-      const trk = getActiveTrack();
-      if (!trk.notes || trk.notes.length === 0) {
-        showToast('目前音軌已經是空的，可直接點擊六線譜格子新增音符', 'info');
-        return;
-      }
-      pushUndoSnapshot();
+    function importToneJsMidiObject(midiData, cleanTitle) {
       stopPlayback();
-      trk.notes = [];
-      selectedNoteIdx = -1;
-      closeTabFretKeypad();
-      updateSelectedUI();
+      const ppq = midiData.header?.ppq || 480;
+      const bpm = Math.round(midiData.header?.tempos?.[0]?.bpm || 120);
+      const ts = midiData.header?.timeSignatures?.[0]?.timeSignature || [4, 4];
+
+      const importedTracks = [];
+      (midiData.tracks || []).forEach((t, idx) => {
+        if (!t.notes || t.notes.length === 0) return;
+        const isDrum = t.channel === 9 || /drum|percussion/i.test(t.name || '');
+        const isBass = !isDrum && (/bass/i.test(t.name || '') || (t.instrument?.family === 'bass'));
+        const tone = isDrum ? 'drums' : (isBass ? 'bass' : (idx === 0 ? 'acoustic' : 'clean'));
+
+        const trk = createEmptyTrack(t.name || `音軌 ${importedTracks.length + 1}`, tone, 'standard');
+
+        // Quantize notes onto 16th-note grid (0.25 beat) and group simultaneous chords
+        const sorted = [...t.notes].sort((a, b) => a.ticks - b.ticks);
+        const groups = new Map();
+        sorted.forEach(n => {
+          const stepTick = Math.round(n.ticks / (ppq / 4)) * (ppq / 4);
+          if (!groups.has(stepTick)) groups.set(stepTick, []);
+          groups.get(stepTick).push(n);
+        });
+
+        const sortedTicks = [...groups.keys()].sort((a, b) => a - b);
+        let cursorTick = 0;
+
+        sortedTicks.forEach((tick, gIdx) => {
+          if (tick > cursorTick + ppq / 8) {
+            const restBeats = Math.round(((tick - cursorTick) / ppq) * 4) / 4;
+            if (restBeats >= 0.25) {
+              trk.notes.push(buildNoteEventFromPad([], true));
+              trk.notes[trk.notes.length - 1].duration = Math.min(4, restBeats);
+            }
+          }
+          const chordNotes = groups.get(tick);
+          const nextTick = sortedTicks[gIdx + 1];
+          const rawBeats = nextTick
+            ? ((nextTick - tick) / ppq)
+            : (Math.max(...chordNotes.map(n => n.durationTicks)) / ppq);
+          const quantDur = Math.max(0.25, Math.min(4, Math.round(rawBeats * 4) / 4));
+
+          const midis = chordNotes.map(n => n.midi);
+          const ev = buildNoteEventFromPad(midis, false);
+          ev.duration = quantDur;
+          trk.notes.push(ev);
+          cursorTick = tick + Math.round(quantDur * ppq);
+        });
+
+        if (trk.notes.length > 0) importedTracks.push(trk);
+      });
+
+      if (importedTracks.length === 0) {
+        showToast('此 MIDI 檔案中沒有可讀取的音符資料', 'error');
+        return;
+      }
+
+      scoreIR.title = cleanTitle || '匯入的 MIDI 樂譜';
+      scoreIR.tempo = Math.max(40, Math.min(240, bpm));
+      scoreIR.timeSignature = [ts[0] || 4, ts[1] || 4];
+      scoreIR.keySignature = 'C';
+      scoreIR.capo = 0;
+      scoreIR.activeTrackIdx = 0;
+      scoreIR.tracks = importedTracks;
+      selectedNoteIdx = 0;
+      undoStack = [];
+      redoStack = [];
+      updateUndoRedoButtons();
+      captureBaselineAudioPitchTempo();
+      recalculateAllTracksFingering();
+      syncAllControlUI();
       renderTrackBar();
       renderSheetMusic();
       updateTimelineUI(0);
-      showToast(`已清空「${trk.name}」的所有音符`, 'info');
+      showToast(`成功匯入 ${importedTracks.length} 個獨立音軌！`, 'success');
     }
 
-    function deleteSelectedNote() {
-      const trk = getActiveTrack();
-      if (selectedNoteIdx < 0 || selectedNoteIdx >= trk.notes.length) {
-        showToast('請先點選要刪除的拍子', 'info');
-        return;
+    const SAMPLE_SONGS = {
+      guitar_scale: {
+        title: '吉他全音階與推弦滑音示範曲 (Do Re Mi Fa Sol La Si Do)',
+        keySignature: 'C',
+        timeSignature: [4, 4],
+        tempo: 104,
+        tracks: [
+          {
+            name: '木吉他主奏 (含推弦/滑音/揉弦)',
+            tone: 'acoustic',
+            tuning: 'standard',
+            notes: [
+              { isRest: false, midi: 60, chordMidis: [60], duration: 1 },
+              { isRest: false, midi: 62, chordMidis: [62], duration: 1, slide: 'legato' },
+              { isRest: false, midi: 64, chordMidis: [64], duration: 1 },
+              { isRest: false, midi: 65, chordMidis: [65], duration: 1 },
+              { isRest: false, midi: 67, chordMidis: [67], duration: 1, bend: 1, bendType: 'bend' },
+              { isRest: false, midi: 69, chordMidis: [69], duration: 1 },
+              { isRest: false, midi: 71, chordMidis: [71], duration: 1, legato: true },
+              { isRest: false, midi: 72, chordMidis: [72], duration: 1, vibrato: true },
+              { isRest: false, midi: 72, chordMidis: [72], duration: 1 },
+              { isRest: false, midi: 71, chordMidis: [71], duration: 1 },
+              { isRest: false, midi: 69, chordMidis: [69], duration: 1, slide: 'shift' },
+              { isRest: false, midi: 67, chordMidis: [67], duration: 1 },
+              { isRest: false, midi: 65, chordMidis: [65], duration: 1 },
+              { isRest: false, midi: 64, chordMidis: [64], duration: 1 },
+              { isRest: false, midi: 62, chordMidis: [62], duration: 1 },
+              { isRest: false, midi: 60, chordMidis: [60], duration: 1, vibrato: true }
+            ]
+          }
+        ]
+      },
+      twinkle: {
+        title: '《小星星》雙軌主旋律與分解和弦伴奏',
+        keySignature: 'C',
+        timeSignature: [4, 4],
+        tempo: 100,
+        tracks: [
+          {
+            name: '主旋律 (清音吉他)',
+            tone: 'clean',
+            tuning: 'standard',
+            notes: [60,60,67,67,69,69,67,65,65,64,64,62,62,60].map((m, i) => ({
+              isRest: false, midi: m, chordMidis: [m], duration: (i === 6 || i === 13) ? 2 : 1
+            }))
+          },
+          {
+            name: '低音伴奏 (電貝斯)',
+            tone: 'bass',
+            tuning: 'standard',
+            notes: [48,48,53,48,41,48,43,48].map(m => ({
+              isRest: false, midi: m, chordMidis: [m], duration: 2
+            }))
+          }
+        ]
+      },
+      canon: {
+        title: '《卡農旋律》D 大調經典進行',
+        keySignature: 'D',
+        timeSignature: [4, 4],
+        tempo: 92,
+        tracks: [
+          {
+            name: '主奏吉他 (D 大調)',
+            tone: 'acoustic',
+            tuning: 'standard',
+            notes: [66,64,62,61,59,57,59,61].map(m => ({
+              isRest: false, midi: m, chordMidis: [m], duration: 2, vibrato: true
+            }))
+          }
+        ]
+      },
+      jpop: {
+        title: '《J-Pop 強力五度和弦與悶音推進》',
+        keySignature: 'C',
+        timeSignature: [4, 4],
+        tempo: 138,
+        tracks: [
+          {
+            name: '節奏失真吉他 (Power Chords)',
+            tone: 'distortion',
+            tuning: 'standard',
+            notes: [
+              { isRest: false, midi: 53, chordMidis: [41,48,53], duration: 0.5, strum: 'down' },
+              { isRest: true,  midi: 60, chordMidis: [],         duration: 0.5 },
+              { isRest: false, midi: 53, chordMidis: [41,48,53], duration: 0.5, strum: 'down' },
+              { isRest: true,  midi: 60, chordMidis: [],         duration: 0.5 },
+              { isRest: false, midi: 53, chordMidis: [41,48,53], duration: 1,   strum: 'down' },
+              { isRest: false, midi: 53, chordMidis: [41,48,53], duration: 0.5, palmMute: true },
+              { isRest: false, midi: 53, chordMidis: [41,48,53], duration: 0.5, strum: 'down' },
+              { isRest: false, midi: 55, chordMidis: [43,50,55], duration: 1,   strum: 'down' },
+              { isRest: false, midi: 55, chordMidis: [43,50,55], duration: 1,   palmMute: true },
+              { isRest: false, midi: 57, chordMidis: [45,52,57], duration: 2,   strum: 'down', vibrato: true }
+            ]
+          }
+        ]
       }
-      pushUndoSnapshot();
-      trk.notes.splice(selectedNoteIdx, 1);
-      selectedNoteIdx = trk.notes.length === 0 ? -1 : Math.min(selectedNoteIdx, trk.notes.length - 1);
-
-      updateSelectedUI();
-      renderTrackBar();
-      renderSheetMusic();
-      updateTimelineUI(getCurrentPlaybackSec());
-      if (isTabKeypadOpen) renderTabFretKeypad();
-      showToast('已刪除選取的拍子', 'info');
-    }
-
-    function selectBeatAndString(beatIdx, stringNum, openedFromTabCell = false) {
-      if (openedFromTabCell) {
-        selectedNoteIdx = beatIdx;
-      } else {
-        selectedNoteIdx = (selectedNoteIdx === beatIdx && activeTabString === stringNum) ? -1 : beatIdx;
-      }
-      if (stringNum >= 1 && stringNum <= 6) {
-        activeTabString = stringNum;
-      }
-      fretInputBuffer = '';
-      if (selectedNoteIdx >= 0) {
-        const ev = getActiveTrack().notes[selectedNoteIdx];
-        if (ev) syncPadStateFromEvent(ev);
-      }
-      updateSelectedUI();
-      renderSheetMusic();
-
-      if (openedFromTabCell && selectedNoteIdx >= 0) {
-        const isTouchOrMobile = window.innerWidth <= 980 || ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-        if (isTouchOrMobile || isTabKeypadOpen) {
-          openTabFretKeypad();
-        }
-      } else if (isTabKeypadOpen) {
-        renderTabFretKeypad();
-      }
-
-      if (selectedNoteIdx >= 0) {
-        const noteEl = document.querySelector(`.note-group[data-note-idx="${selectedNoteIdx}"]`);
-        if (noteEl && isTabKeypadOpen) {
-          scrollToFollowNoteElement(noteEl, true);
-        }
-      }
-    }
-
-    function syncTabKeypadViewportClearance() {
-      const drawer = document.getElementById('tabKeypadDrawer');
-      if (isTabKeypadOpen && drawer && !drawer.classList.contains('hidden')) {
-        const drawerH = drawer.offsetHeight || 340;
-        document.body.style.paddingBottom = `${drawerH + 44}px`;
-      } else {
-        document.body.style.paddingBottom = '';
-      }
-    }
-
-    function openTabFretKeypad() {
-      const trk = getActiveTrack();
-      if (!trk) return;
-      if (!trk.notes || trk.notes.length === 0) {
-        createNoteAtEmptyTabSlot(0, activeTabString || 1);
-        return;
-      }
-      if (selectedNoteIdx < 0 || selectedNoteIdx >= trk.notes.length) {
-        selectedNoteIdx = 0;
-        updateSelectedUI();
-        renderSheetMusic();
-      }
-      isTabKeypadOpen = true;
-      const drawer = document.getElementById('tabKeypadDrawer');
-      if (drawer) drawer.classList.remove('hidden');
-      renderTabFretKeypad();
-      syncTabKeypadViewportClearance();
-
-      requestAnimationFrame(() => {
-        syncTabKeypadViewportClearance();
-        const noteEl = document.querySelector(`.note-group[data-note-idx="${selectedNoteIdx}"]`);
-        if (noteEl) scrollToFollowNoteElement(noteEl, true);
-      });
-    }
-
-    function createNoteAtEmptyTabSlot(emptySlotOffset = 0, stringNum = 1) {
-      const trk = getActiveTrack();
-      if (!trk) return;
-      const targetStr = (stringNum >= 1 && stringNum <= 6) ? stringNum : 1;
-      const tuningArr = getTrackTuningArray(trk);
-      const openPitch = tuningArr[6 - targetStr] + scoreIR.capo;
-      const effectiveDur = padState.duration * (padState.dotted ? 1.5 : 1);
-
-      pushUndoSnapshot();
-
-      if (trk.notes.length === 0 && emptySlotOffset > 0) {
-        for (let i = 0; i < emptySlotOffset; i++) {
-          trk.notes.push({ isRest: true, chordMidis: [], chordFrets: [], duration: effectiveDur });
-        }
-      }
-
-      const newEv = {
-        isRest: false,
-        midi: openPitch,
-        chordMidis: [openPitch],
-        chordFrets: [{ string: targetStr, fret: 0, midi: openPitch }],
-        string: targetStr,
-        fret: 0,
-        duration: effectiveDur,
-        manual: true
-      };
-      trk.notes.push(newEv);
-
-      selectedNoteIdx = trk.notes.length - 1;
-      activeTabString = targetStr;
-      fretInputBuffer = '';
-
-      playPluckedNote(openPitch, 0.45, 0.25, trk.tone, trk.id, newEv);
-      updateSelectedUI();
-      renderTrackBar();
-      renderSheetMusic();
-
-      isTabKeypadOpen = true;
-      const drawer = document.getElementById('tabKeypadDrawer');
-      if (drawer) drawer.classList.remove('hidden');
-      renderTabFretKeypad();
-      syncTabKeypadViewportClearance();
-      requestAnimationFrame(() => {
-        syncTabKeypadViewportClearance();
-        const noteEl = document.querySelector(`.note-group[data-note-idx="${selectedNoteIdx}"]`);
-        if (noteEl) scrollToFollowNoteElement(noteEl, true);
-      });
-      showToast(`已在第 ${selectedNoteIdx + 1} 拍 · 第 ${targetStr} 弦新增音符，可直接點選格數 0~22`, 'success');
-    }
-
-    function insertBeatAfterSelected() {
-      const trk = getActiveTrack();
-      if (!trk) return;
-      if (!trk.notes || trk.notes.length === 0) {
-        createNoteAtEmptyTabSlot(0, activeTabString || 1);
-        return;
-      }
-
-      const targetStr = (activeTabString >= 1 && activeTabString <= 6) ? activeTabString : 1;
-      const tuningArr = getTrackTuningArray(trk);
-      const openPitch = tuningArr[6 - targetStr] + scoreIR.capo;
-      const effectiveDur = padState.duration * (padState.dotted ? 1.5 : 1);
-      const insertIdx = (selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length)
-        ? (selectedNoteIdx + 1)
-        : trk.notes.length;
-
-      pushUndoSnapshot();
-      const newEv = {
-        isRest: false,
-        midi: openPitch,
-        chordMidis: [openPitch],
-        chordFrets: [{ string: targetStr, fret: 0, midi: openPitch }],
-        string: targetStr,
-        fret: 0,
-        duration: effectiveDur,
-        manual: true
-      };
-      trk.notes.splice(insertIdx, 0, newEv);
-
-      selectedNoteIdx = insertIdx;
-      activeTabString = targetStr;
-      fretInputBuffer = '';
-
-      playPluckedNote(openPitch, 0.45, 0.25, trk.tone, trk.id, newEv);
-      updateSelectedUI();
-      renderTrackBar();
-      renderSheetMusic();
-      if (isTabKeypadOpen) renderTabFretKeypad();
-
-      const noteEl = document.querySelector(`.note-group[data-note-idx="${selectedNoteIdx}"]`);
-      if (noteEl) scrollToFollowNoteElement(noteEl, true);
-      showToast(`已在第 ${insertIdx + 1} 拍插入新音符（第 ${targetStr} 弦）`, 'success');
-    }
-
-    function insertRestBeatAfterSelected() {
-      const trk = getActiveTrack();
-      if (!trk) return;
-      const effectiveDur = padState.duration * (padState.dotted ? 1.5 : 1);
-      const insertIdx = (selectedNoteIdx >= 0 && selectedNoteIdx < trk.notes.length)
-        ? (selectedNoteIdx + 1)
-        : trk.notes.length;
-
-      pushUndoSnapshot();
-      trk.notes.splice(insertIdx, 0, {
-        isRest: true,
-        chordMidis: [],
-        chordFrets: [],
-        duration: effectiveDur
-      });
-
-      selectedNoteIdx = insertIdx;
-      fretInputBuffer = '';
-
-      updateSelectedUI();
-      renderTrackBar();
-      renderSheetMusic();
-      if (isTabKeypadOpen) renderTabFretKeypad();
-
-      const noteEl = document.querySelector(`.note-group[data-note-idx="${selectedNoteIdx}"]`);
-      if (noteEl) scrollToFollowNoteElement(noteEl, true);
-      showToast(`已在第 ${insertIdx + 1} 拍插入空拍（休止符）`, 'info');
-    }
-
-    function convertSelectedBeatToRest() {
-      const trk = getActiveTrack();
-      if (!trk || selectedNoteIdx < 0 || selectedNoteIdx >= trk.notes.length) return;
-      const ev = trk.notes[selectedNoteIdx];
-      if (ev.isRest) {
-        showToast('此拍已經是空拍（休止符）', 'info');
-        return;
-      }
-
-      pushUndoSnapshot();
-      ev.isRest = true;
-      ev.chordFrets = [];
-      ev.chordMidis = [];
-      ev.string = null;
-      ev.fret = null;
-      fretInputBuffer = '';
-
-      updateSelectedUI();
-      renderSheetMusic();
-      if (isTabKeypadOpen) renderTabFretKeypad();
-      showToast(`已將第 ${selectedNoteIdx + 1} 拍設為空拍（休止符）`, 'info');
-    }
-
-    function closeTabFretKeypad() {
-      isTabKeypadOpen = false;
-      const drawer = document.getElementById('tabKeypadDrawer');
-      if (drawer) drawer.classList.add('hidden');
-      syncTabKeypadViewportClearance();
-    }
-
-    function moveTabKeypadBeat(delta) {
-      const trk = getActiveTrack();
-      if (!trk || !trk.notes || trk.notes.length === 0) return;
-      const baseIdx = selectedNoteIdx >= 0 ? selectedNoteIdx : 0;
-      selectedNoteIdx = Math.max(0, Math.min(trk.notes.length - 1, baseIdx + delta));
-      const ev = trk.notes[selectedNoteIdx];
-      if (ev) syncPadStateFromEvent(ev);
-      updateSelectedUI();
-      renderSheetMusic();
-      renderTabFretKeypad();
-      const noteEl = document.querySelector(`.note-group[data-note-idx="${selectedNoteIdx}"]`);
-      if (noteEl) scrollToFollowNoteElement(noteEl, true);
-    }
-
-    function clearActiveStringOnBeat() {
-      const trk = getActiveTrack();
-      if (!trk || selectedNoteIdx < 0 || selectedNoteIdx >= trk.notes.length) return;
-      const ev = trk.notes[selectedNoteIdx];
-      const frets = Array.isArray(ev.chordFrets) ? ev.chordFrets : [];
-      const hasThisString = frets.some(f => f.string === activeTabString);
-
-      if (!ev.isRest && hasThisString && frets.length > 1) {
-        pushUndoSnapshot();
-        ev.chordFrets = frets.filter(f => f.string !== activeTabString);
-        ev.chordMidis = ev.chordFrets.map(f => f.midi).sort((a, b) => a - b);
-        ev.midi = ev.chordMidis[ev.chordMidis.length - 1];
-        const top = ev.chordFrets[ev.chordFrets.length - 1];
-        ev.string = top.string;
-        ev.fret = top.fret;
-        ev.manual = true;
-        updateSelectedUI();
-        renderSheetMusic();
-        if (isTabKeypadOpen) renderTabFretKeypad();
-        showToast(`已清除第 ${activeTabString} 弦音符（保留和弦其餘弦）`, 'info');
-        return;
-      }
-
-      pushUndoSnapshot();
-      const deletedNum = selectedNoteIdx + 1;
-      trk.notes.splice(selectedNoteIdx, 1);
-      selectedNoteIdx = trk.notes.length === 0 ? -1 : Math.min(selectedNoteIdx, trk.notes.length - 1);
-      fretInputBuffer = '';
-
-      updateSelectedUI();
-      renderTrackBar();
-      renderSheetMusic();
-      updateTimelineUI(getCurrentPlaybackSec());
-      if (isTabKeypadOpen) renderTabFretKeypad();
-      showToast(`已徹底刪除第 ${deletedNum} 拍`, 'info');
-    }
-
-    function renderTabFretKeypad() {
-      const drawer = document.getElementById('tabKeypadDrawer');
-      if (!drawer || !isTabKeypadOpen) return;
-
-      const trk = getActiveTrack();
-      if (!trk || !trk.notes || trk.notes.length === 0) {
-        closeTabFretKeypad();
-        return;
-      }
-      if (selectedNoteIdx < 0 || selectedNoteIdx >= trk.notes.length) {
-        selectedNoteIdx = 0;
-      }
-
-      const ev = trk.notes[selectedNoteIdx];
-      const fretOnStr = (ev.chordFrets || []).find(f => f.string === activeTabString);
-      const curFret = fretOnStr ? fretOnStr.fret : null;
-
-      const titleEl = document.getElementById('tabKeypadTitle');
-      if (titleEl) {
-        const statusTxt = curFret !== null ? `目前：第 ${curFret} 格` : '空弦未按';
-        titleEl.textContent = `🎸 第 ${selectedNoteIdx + 1}/${trk.notes.length} 拍 · 第 ${activeTabString} 弦 (${statusTxt})`;
-      }
-
-      // Quick Technique Row inside Drawer (Bend / Slide / H-P / Vibrato / P.M.)
-      const techRow = document.getElementById('tabKeypadTechniques');
-      if (techRow) {
-        techRow.innerHTML = '';
-        const techBtns = [
-          { label: (ev.bend || 0) > 0 ? `⤴ 推弦(${ev.bend})` : '⤴ 推弦', active: (ev.bend || 0) > 0, fn: () => cycleBendModifier() },
-          { label: ev.slide ? '／ 滑音✓' : '／ 滑音', active: !!ev.slide, fn: () => cycleSlideModifier() },
-          { label: '⌒ H/P', active: !!ev.legato, fn: () => toggleGuitarTech('legato') },
-          { label: '〰 揉弦', active: !!ev.vibrato, fn: () => toggleGuitarTech('vibrato') },
-          { label: 'P.M.', active: !!ev.palmMute, fn: () => toggleGuitarTech('palmMute') }
-        ];
-        techBtns.forEach(tb => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'tab-dur-pill' + (tb.active ? ' active-sky' : '');
-          btn.textContent = tb.label;
-          btn.onclick = tb.fn;
-          techRow.appendChild(btn);
-        });
-      }
-
-      const durRow = document.getElementById('tabKeypadDurations');
-      if (durRow) {
-        durRow.innerHTML = '';
-        const baseDur = ev.dotted ? (ev.duration / 1.5) : (ev.duration || padState.duration);
-        const durOptions = [
-          { val: 4, label: '全音' },
-          { val: 2, label: '二分' },
-          { val: 1, label: '四分' },
-          { val: 0.5, label: '八分(密)' },
-          { val: 0.25, label: '十六分' }
-        ];
-        durOptions.forEach(opt => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          const isAct = Math.abs(baseDur - opt.val) < 0.02;
-          btn.className = 'tab-dur-pill' + (isAct ? ' active' : '');
-          btn.textContent = opt.label;
-          btn.onclick = () => setPadDuration(opt.val);
-          durRow.appendChild(btn);
-        });
-      }
-
-      const strRow = document.getElementById('tabKeypadStrings');
-      if (strRow) {
-        strRow.innerHTML = '';
-        const strNames = ['1弦(高E)', '2弦(B)', '3弦(G)', '4弦(D)', '5弦(A)', '6弦(低E)'];
-        for (let s = 1; s <= 6; s++) {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'tab-str-pill' + (activeTabString === s ? ' active' : '');
-          btn.textContent = strNames[s - 1];
-          btn.onclick = () => {
-            activeTabString = s;
-            updateSelectedUI();
-            renderSheetMusic();
-            renderTabFretKeypad();
-          };
-          strRow.appendChild(btn);
-        }
-      }
-
-      const fretGrid = document.getElementById('tabKeypadFrets');
-      if (fretGrid) {
-        fretGrid.innerHTML = '';
-        for (let f = 0; f <= MAX_FRETS; f++) {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'tab-fret-key' + (curFret === f ? ' current-fret' : '');
-          btn.textContent = f === 0 ? '0空' : String(f);
-          btn.onclick = () => {
-            setFretOnActiveString(selectedNoteIdx, activeTabString, f);
-          };
-          fretGrid.appendChild(btn);
-        }
-
-        const clrBtn = document.createElement('button');
-        clrBtn.type = 'button';
-        clrBtn.className = 'tab-fret-key clear-key';
-        clrBtn.textContent = '⌫ 清除';
-        clrBtn.onclick = () => clearActiveStringOnBeat();
-        fretGrid.appendChild(clrBtn);
-      }
-    }
-
-    function scrollToTopMobile() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // Keyboard Shortcuts: Direct Fret Typing (0-22), Bend (B), Slide (S), Arrow Navigation & Delete
-    document.addEventListener('keydown', (e) => {
-      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
-      const trk = getActiveTrack();
-      if (selectedNoteIdx < 0 || selectedNoteIdx >= trk.notes.length) return;
-
-      if (e.key === 'b' || e.key === 'B') {
-        e.preventDefault();
-        cycleBendModifier();
-        return;
-      }
-      if (e.key === 's' || e.key === 'S') {
-        e.preventDefault();
-        cycleSlideModifier();
-        return;
-      }
-      if (e.key === 'v' || e.key === 'V') {
-        e.preventDefault();
-        toggleGuitarTech('vibrato');
-        return;
-      }
-
-      if (e.key >= '0' && e.key <= '9') {
-        e.preventDefault();
-        fretInputBuffer += e.key;
-        let num = parseInt(fretInputBuffer, 10);
-        if (num > MAX_FRETS) {
-          fretInputBuffer = e.key;
-          num = parseInt(fretInputBuffer, 10);
-        }
-        setFretOnActiveString(selectedNoteIdx, activeTabString, num);
-        clearTimeout(fretBufferTimer);
-        fretBufferTimer = setTimeout(() => { fretInputBuffer = ''; }, 750);
-        return;
-      }
-
-      if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        selectedNoteIdx = Math.min(trk.notes.length - 1, selectedNoteIdx + 1);
-        fretInputBuffer = '';
-        const ev = trk.notes[selectedNoteIdx];
-        if (ev) syncPadStateFromEvent(ev);
-        updateSelectedUI();
-        renderSheetMusic();
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        selectedNoteIdx = Math.max(0, selectedNoteIdx - 1);
-        fretInputBuffer = '';
-        const ev = trk.notes[selectedNoteIdx];
-        if (ev) syncPadStateFromEvent(ev);
-        updateSelectedUI();
-        renderSheetMusic();
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        activeTabString = Math.max(1, activeTabString - 1);
-        fretInputBuffer = '';
-        updateSelectedUI();
-        renderSheetMusic();
-      } else if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        activeTabString = Math.min(6, activeTabString + 1);
-        fretInputBuffer = '';
-        updateSelectedUI();
-        renderSheetMusic();
-      } else if (e.key === 'Backspace' || e.key === 'Delete') {
-        e.preventDefault();
-        const ev = trk.notes[selectedNoteIdx];
-        const hasThisString = (ev.chordFrets || []).some(f => f.string === activeTabString);
-        if (hasThisString && ev.chordFrets.length > 1) {
-          pushUndoSnapshot();
-          ev.chordFrets = ev.chordFrets.filter(f => f.string !== activeTabString);
-          ev.chordMidis = ev.chordFrets.map(f => f.midi).sort((a, b) => a - b);
-          ev.midi = ev.chordMidis[ev.chordMidis.length - 1];
-          ev.manual = true;
-          updateSelectedUI();
-          renderSheetMusic();
-        } else {
-          deleteSelectedNote();
-        }
-      }
-    });
-    /**
-     * 7. METADATA CONTROLS, SAMPLE LOADER & UI SYNC
+    };
+/**
+     * 8. METADATA CONTROLS, SAMPLE LOADER & UI SYNC
      */
     function onKeySignatureChange(newKey) {
       if (!KEY_DEFS[newKey]) return;
@@ -4676,11 +3773,12 @@
       renderTrackBar();
       renderSheetMusic();
       updateTimelineUI(0);
+      syncStickyLayoutOffsets();
       showToast(`已載入示範曲：${tpl.title}`, 'success');
     }
 
     /**
-     * 8. SVG MULTI-SYSTEM SHEET MUSIC RENDERER (STAFF + JIANPU + TAB + TECHNIQUES)
+     * 9. SVG MULTI-SYSTEM SHEET MUSIC RENDERER (DYNAMIC COLLISION-FREE SPACING)
      */
     function svgEl(tag, attrs = {}, textContent = null) {
       const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
@@ -4788,32 +3886,78 @@
       const measuresPerRow = 2;
       const usableRowWidth = baseWidth - marginX * 2;
       const measureWidth = usableRowWidth / measuresPerRow;
-
-      const staffHeight = showStaff ? 66 : 0;
-      const jianpuHeight = showJianpu ? 48 : 0;
-      const tabLineGap = 11;
-      const tabHeight = showTab ? (tabLineGap * 5 + 34) : 0;
-      const systemTopPad = 28;
-      const systemBottomPad = 24;
-      const systemHeight = Math.max(96, systemTopPad + staffHeight + jianpuHeight + tabHeight + systemBottomPad);
+      const tabLineGap = 11.5;
 
       const totalRows = Math.ceil(measures.length / measuresPerRow);
-      const totalHeight = Math.max(240, totalRows * systemHeight + 30);
-
-      svg.setAttribute('width', Math.round(baseWidth * scale));
-      svg.setAttribute('height', Math.round(totalHeight * scale));
-      svg.setAttribute('viewBox', `0 0 ${baseWidth} ${totalHeight}`);
+      let currentSysY = 16;
 
       for (let row = 0; row < totalRows; row++) {
-        const sysY = 16 + row * systemHeight;
+        // Dynamic vertical collision analysis for this row (prevents low ledger lines from covering Jianpu)
+        let extraTopStaffPad = 0;
+        let maxStaffBottomExtent = 42; // Base height of 5 staff lines (0..36 + padding)
+        let hasLowJianpuDots = false;
+        let hasHighJianpuDots = false;
+        let hasTopTabTechniques = false;
+
+        for (let mCol = 0; mCol < measuresPerRow; mCol++) {
+          const mIdx = row * measuresPerRow + mCol;
+          if (mIdx >= measures.length) break;
+          measures[mIdx].items.forEach(ev => {
+            if (!ev || ev.isRest) return;
+            const midis = ev.chordMidis || [ev.midi];
+            let minRelY = Infinity;
+            let maxRelY = -Infinity;
+            midis.forEach(m => {
+              const st = midiToStaffStep(m, keyObj.preferFlat);
+              const relY = 36 - (st.absStep - 2) * 4.5; // relative to staffTopY
+              minRelY = Math.min(minRelY, relY);
+              maxRelY = Math.max(maxRelY, relY);
+            });
+
+            if (isFinite(minRelY)) {
+              const w = Math.max(0.25, ev.duration || 1);
+              const stemUp = minRelY > 18;
+              const topExtent = (w < 4 && stemUp) ? (minRelY - 24) : (minRelY - 7);
+              const botExtent = (w < 4 && !stemUp) ? (maxRelY + 24) : (maxRelY + 8);
+              if (topExtent < -14) {
+                extraTopStaffPad = Math.max(extraTopStaffPad, Math.ceil(-14 - topExtent));
+              }
+              if (botExtent > maxStaffBottomExtent) {
+                maxStaffBottomExtent = Math.ceil(botExtent);
+              }
+            }
+
+            const topMidi = midis[midis.length - 1];
+            const jp = midiToJianpuInfo(topMidi, keyObj);
+            if (jp.octShift > 0) hasHighJianpuDots = true;
+            if (jp.octShift < 0) hasLowJianpuDots = true;
+
+            if ((ev.bend || 0) > 0 || ev.vibrato || ev.palmMute || ev.letRing || ev.tap || ev.trill || ev.pickStroke) {
+              hasTopTabTechniques = true;
+            }
+          });
+        }
+
+        const sysY = currentSysY;
         const sysGroup = svgEl('g', { class: 'score-system', 'data-system-idx': row });
 
-        let cursorY = sysY + systemTopPad;
+        let cursorY = sysY + 24 + extraTopStaffPad;
         const staffTopY = cursorY;
-        if (showStaff) cursorY += staffHeight;
-        const jianpuY = cursorY + 20;
-        if (showJianpu) cursorY += jianpuHeight;
-        const tabTopY = cursorY + 12;
+
+        if (showStaff) {
+          // Reserve exact clearance below lowest ledger line / downward stem so Jianpu is never touched
+          cursorY += maxStaffBottomExtent + (hasHighJianpuDots ? 24 : 18);
+        }
+
+        const jianpuY = cursorY + 14;
+        if (showJianpu) {
+          cursorY = jianpuY + (hasLowJianpuDots ? 22 : 15);
+        }
+
+        const tabTopY = cursorY + (hasTopTabTechniques ? 24 : 14);
+        const tabHeight = showTab ? (tabLineGap * 5 + 28) : 0;
+        const rowTotalHeight = Math.max(100, (tabTopY - sysY) + tabHeight + 16);
+        currentSysY += rowTotalHeight;
 
         // Left System Bracket Line
         const firstLineY = showStaff ? staffTopY : (showJianpu ? jianpuY - 12 : tabTopY);
@@ -4860,7 +4004,7 @@
           // TAB vertical label
           ['T', 'A', 'B'].forEach((ch, idx) => {
             sysGroup.appendChild(svgEl('text', {
-              x: marginX + 12, y: tabTopY + 13 + idx * 16,
+              x: marginX + 12, y: tabTopY + 14 + idx * 17,
               'text-anchor': 'middle', 'font-family': 'sans-serif',
               'font-weight': '800', 'font-size': '12', fill: '#0284c7'
             }, ch));
@@ -5012,7 +4156,7 @@
               }
             }
 
-            // B. JIANPU RENDERING
+            // B. JIANPU RENDERING (CLEAR OF STAFF LEDGER LINES)
             if (showJianpu) {
               if (ev.isRest) {
                 noteGroup.appendChild(svgEl('text', {
@@ -5052,7 +4196,7 @@
             if (showTab) {
               if (ev.isRest) {
                 noteGroup.appendChild(svgEl('text', {
-                  x: noteX, y: tabTopY + 31, 'text-anchor': 'middle',
+                  x: noteX, y: tabTopY + 32, 'text-anchor': 'middle',
                   'font-family': 'sans-serif', 'font-size': '12', 'font-weight': 'bold', fill: '#94a3b8'
                 }, '𝄽'));
               } else {
@@ -5060,7 +4204,6 @@
                 const fretByString = new Map();
                 chordFrets.forEach(cf => fretByString.set(cf.string, cf.fret));
 
-                // Draw clickable string hitboxes for all 6 strings on this beat
                 for (let s = 1; s <= 6; s++) {
                   const sy = tabTopY + (s - 1) * tabLineGap;
                   const hasFret = fretByString.has(s);
@@ -5122,16 +4265,16 @@
                   }));
                 }
 
-                // GUITAR TECHNIQUES SVG VECTOR RENDERER (Bend, Slide, H/P, Vibrato, P.M., Let Ring, Tap, Trill, Accent, Staccato, Pick)
+                // GUITAR TECHNIQUES VECTOR RENDERER
                 if (chordFrets.length > 0) {
                   const nextEv = notes[ev.originalIndex + 1];
                   const topFretObj = chordFrets[chordFrets.length - 1];
                   const topStrY = tabTopY + (topFretObj.string - 1) * tabLineGap;
-                  let topLabelOffsetY = tabTopY - 11;
+                  let topLabelOffsetY = tabTopY - 10;
 
-                  // 1) 推弦弧線與箭頭 (Bend & Bend-Release)
+                  // 1) Bend & Bend-Release
                   if ((ev.bend || 0) > 0) {
-                    const bendTopY = tabTopY - 17;
+                    const bendTopY = tabTopY - 16;
                     const bendEndX = noteX + 14;
                     noteGroup.appendChild(svgEl('path', {
                       d: `M ${noteX + 6} ${topStrY - 1} Q ${bendEndX} ${topStrY - 1} ${bendEndX} ${bendTopY}`,
@@ -5161,7 +4304,7 @@
                     topLabelOffsetY -= 12;
                   }
 
-                  // 2) 滑音斜線 (Slide: legato / shift / in_below / out_down)
+                  // 2) Slide
                   if (ev.slide) {
                     if (ev.slide === 'in_below') {
                       noteGroup.appendChild(svgEl('line', {
@@ -5195,7 +4338,7 @@
                     }
                   }
 
-                  // 3) 垂勾弦圓滑線 (Hammer-On / Pull-Off)
+                  // 3) Hammer-On / Pull-Off
                   if (ev.legato && nextEv && !nextEv.isRest && nextEv.chordFrets) {
                     const nextSameStr = nextEv.chordFrets.find(f => f.string === topFretObj.string);
                     const x2 = Math.min(mEndX - 6, nextNoteX - 5);
@@ -5211,7 +4354,7 @@
                     }, hpLabel));
                   }
 
-                  // 4) 揉弦波浪線 (Vibrato ~~~)
+                  // 4) Vibrato
                   if (ev.vibrato) {
                     let zigPath = `M ${noteX - 6} ${topLabelOffsetY}`;
                     for (let vx = 0; vx < 24; vx += 6) {
@@ -5223,7 +4366,7 @@
                     topLabelOffsetY -= 9;
                   }
 
-                  // 5) 文字型技巧標記 (P.M. / let ring / TAP / tr)
+                  // 5) P.M. / let ring / TAP / tr
                   const topTags = [];
                   if (ev.palmMute) topTags.push('P.M.');
                   if (ev.letRing) topTags.push('let ring');
@@ -5238,7 +4381,7 @@
                     topLabelOffsetY -= 10;
                   }
 
-                  // 6) 重音 (>) / 斷奏 (•) / 撥片方向 (∏ / V)
+                  // 6) Accent / Staccato / Pick Stroke
                   const bottomY = tabTopY + tabLineGap * 5 + 11;
                   if (ev.accent) {
                     noteGroup.appendChild(svgEl('text', {
@@ -5288,6 +4431,11 @@
 
         svg.appendChild(sysGroup);
       }
+
+      const totalHeight = Math.max(240, currentSysY + 24);
+      svg.setAttribute('width', Math.round(baseWidth * scale));
+      svg.setAttribute('height', Math.round(totalHeight * scale));
+      svg.setAttribute('viewBox', `0 0 ${baseWidth} ${totalHeight}`);
     }
 
     function scrollToFollowNoteElement(noteEl, forceCenter = false) {
@@ -5295,7 +4443,7 @@
       const sysEl = noteEl.closest('.score-system') || noteEl;
       const rect = sysEl.getBoundingClientRect();
       const topbarH = document.getElementById('mainTopbar')?.offsetHeight || 96;
-      const stickyH = document.getElementById('rightStickyHeader')?.offsetHeight || 120;
+      const stickyH = document.getElementById('rightStickyHeader')?.offsetHeight || 56;
       const drawerH = (isTabKeypadOpen && !document.getElementById('tabKeypadDrawer')?.classList.contains('hidden'))
         ? (document.getElementById('tabKeypadDrawer')?.offsetHeight || 320)
         : 64;
@@ -5310,7 +4458,7 @@
     }
 
     /**
-     * 9. WEB AUDIO MULTI-TIMBRAL SYNTHESIZER (WITH BEND, SLIDE, VIBRATO & PALM MUTE)
+     * 10. WEB AUDIO MULTI-TIMBRAL SYNTHESIZER (WITH BEND, SLIDE, VIBRATO & PALM MUTE)
      */
     function ensureAudioContext() {
       if (!audioCtx) {
@@ -5415,7 +4563,6 @@
 
       const baseFreq = 440 * Math.pow(2, (playMidi - 69) / 12);
 
-      // Helper to apply Bend / Slide / Vibrato pitch envelopes to AudioParam (playbackRate or frequency)
       const applyPitchTechniques = (param, baseVal) => {
         param.setValueAtTime(baseVal, now);
         if (!noteEv) return;
@@ -5467,7 +4614,6 @@
         src.buffer = buffer;
         applyPitchTechniques(src.playbackRate, 1.0);
 
-        // Vibrato LFO on playbackRate
         let lfo = null;
         if (noteEv && noteEv.vibrato) {
           lfo = ctx.createOscillator();
@@ -5498,7 +4644,6 @@
           if (lfo) { try { lfo.stop(); } catch (_) {} }
         });
       } else {
-        // Distortion Guitar & Piano Oscillator Synth
         const osc1 = ctx.createOscillator();
         const osc2 = ctx.createOscillator();
         osc1.type = tone === 'distortion' ? 'sawtooth' : 'triangle';
@@ -5560,7 +4705,6 @@
     function playDrumHit(ctx, destNode, midi, velocity) {
       const now = ctx.currentTime;
       if (midi === 35 || midi === 36) {
-        // Kick Drum
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
@@ -5573,7 +4717,6 @@
         osc.start(now);
         osc.stop(now + 0.24);
       } else if (midi === 38 || midi === 40) {
-        // Snare Drum
         const bufSize = Math.floor(ctx.sampleRate * 0.18);
         const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
         const d = buf.getChannelData(0);
@@ -5591,7 +4734,6 @@
         gain.connect(destNode);
         noise.start(now);
       } else {
-        // Hi-Hat / Crash Cymbal
         const dur = (midi === 49 || midi === 51) ? 0.55 : 0.08;
         const bufSize = Math.floor(ctx.sampleRate * dur);
         const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
@@ -5613,7 +4755,7 @@
     }
 
     /**
-     * 10. TRANSPORT PLAYBACK SCHEDULER, TIMELINE SCRUBBING & MP3 BACKING TRACK
+     * 11. TRANSPORT PLAYBACK SCHEDULER, TIMELINE SCRUBBING & MP3 BACKING TRACK
      */
     function getSongTotalDurationSec() {
       const secPerBeat = 60 / (scoreIR.tempo || 104);
@@ -5730,7 +4872,6 @@
       const secPerBeat = 60 / (scoreIR.tempo || 104);
       const activeIdx = scoreIR.activeTrackIdx;
 
-      // Sync MP3 Backing Track
       if (mp3State.audioEl) {
         const mp3Target = playbackOffsetSec - mp3State.offsetSec;
         if (mp3Target >= 0) {
@@ -5748,7 +4889,6 @@
         }
       }
 
-      // Schedule All Tracks
       scoreIR.tracks.forEach((trk, tIdx) => {
         let cursorBeat = 0;
         (trk.notes || []).forEach((ev, nIdx) => {
@@ -5768,7 +4908,6 @@
           const timerId = setTimeout(() => {
             if (!isPlaying) return;
 
-            // Visual Playhead Highlight on Active Track
             if (tIdx === activeIdx) {
               document.querySelectorAll('.note-group.playing').forEach(el => el.classList.remove('playing'));
               const noteEl = document.querySelector(`.note-group[data-note-idx="${nIdx}"]`);
@@ -5894,7 +5033,7 @@
     }
 
     /**
-     * 11. EXPORT FUNCTIONS (MusicXML, Standard Multi-Track MIDI, Print PDF)
+     * 12. EXPORT FUNCTIONS (MusicXML, Standard Multi-Track MIDI, Print PDF)
      */
     function triggerBlobDownload(blob, filename) {
       const url = URL.createObjectURL(blob);
@@ -5960,7 +5099,6 @@
       };
 
       const trackChunks = [];
-      // Conductor Track
       const condEvents = [
         0x00, 0xff, 0x51, 0x03, (tempoUs >> 16) & 0xff, (tempoUs >> 8) & 0xff, tempoUs & 0xff,
         0x00, 0xff, 0x2f, 0x00
@@ -6024,7 +5162,7 @@
     }
 
     /**
-     * 12. TOAST NOTIFICATIONS & APP INITIALIZATION
+     * 13. TOAST NOTIFICATIONS & APP INITIALIZATION
      */
     function showToast(message, type = 'info') {
       const container = document.getElementById('toastContainer');
@@ -6042,7 +5180,7 @@
 
     window.addEventListener('resize', syncStickyLayoutOffsets);
 
-    // Boot Application with Guitar Scale + Bend/Slide/H-P/Vibrato Demo
+    // Boot Application
     loadSample('guitar_scale');
   </script>
 </body>
