@@ -1194,6 +1194,43 @@
       body.drawer-open .workspace-body { grid-template-rows: 1fr; }
     }
 
+
+    /* =====================================================================
+       MOBILE LAYOUT: 精簡頂欄 + 可收合工具列 + 設定面板切換
+    ===================================================================== */
+    .mobile-bar { display: none; }
+    @media (max-width: 860px), (max-height: 520px) and (pointer: coarse) {
+      .mobile-bar {
+        display: flex; align-items: center; gap: 6px; flex: 0 0 auto; z-index: 31;
+        padding: calc(6px + env(safe-area-inset-top, 0px)) 8px 6px;
+        background: var(--bg-topbar); border-bottom: 1px solid var(--border);
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+      }
+      .mb-btn {
+        flex: 0 0 auto; min-width: 40px; height: 36px; padding: 0 10px; border-radius: 9px;
+        border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
+        font-size: 15px; font-weight: 800; white-space: nowrap;
+        touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      }
+      .mb-btn.on { background: #0284c7; border-color: #38bdf8; color: #fff; }
+      .mb-btn.mb-play { background: #059669; border-color: #34d399; color: #fff; }
+      .mb-btn.mb-edit { font-size: 13px; }
+      .mb-badge { flex: 1 1 auto; min-width: 0; text-align: center; font-size: 11.5px; font-weight: 800; color: var(--accent-hover); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+      #mainTopbar { display: none; }
+      body.topbar-open #mainTopbar { display: flex; max-height: 58vh; overflow-y: auto; overscroll-behavior: contain; }
+
+      .workspace-body { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+      .left-panel { display: none; border-right: none; }
+      body.show-left .left-panel { display: flex; }
+      body.show-left .right-panel { display: none; }
+      body.drawer-open .right-sticky-header { display: none; }
+    }
+    @media (max-height: 520px) and (pointer: coarse) {
+      .tp-key { min-height: 34px; font-size: 17px; }
+      .tp-key .tp-sub { display: none; }
+    }
+
     @media print {
       html, body, .app-shell, .workspace-body, .right-panel, #scoreScrollContainer {
         height: auto !important;
@@ -1218,6 +1255,16 @@
 </head>
 <body>
   <div class="app-shell">
+    <!-- ==================== MOBILE COMPACT BAR (手機專用，桌面隱藏) ==================== -->
+    <div class="mobile-bar" id="mobileBar">
+      <button type="button" class="mb-btn" id="mbMenu" onclick="toggleMobileTopbar()" aria-label="展開／收合工具列">☰</button>
+      <button type="button" class="mb-btn mb-play" id="mbPlay" onclick="togglePlay()" aria-label="播放／暫停">▶</button>
+      <button type="button" class="mb-btn" onclick="stopPlayback()" aria-label="停止">■</button>
+      <button type="button" class="mb-btn" onclick="undoLast()" aria-label="復原">↶</button>
+      <span class="mb-badge" id="mbMeasure">小節 1 / 1</span>
+      <button type="button" class="mb-btn mb-edit" id="mbEdit" onclick="toggleMobileEditor()">✏ 編輯</button>
+      <button type="button" class="mb-btn" id="mbSettings" onclick="toggleMobileLeftPanel()" aria-label="設定面板">⚙</button>
+    </div>
     <!-- ==================== FIXED TOPBAR (z-index: 30) ==================== -->
     <header id="mainTopbar">
       <!-- Row 1: Brand & Export / External Tools -->
@@ -2063,6 +2110,8 @@
       if (jpD  && !jpD.classList.contains('hidden'))  h = Math.max(h, jpD.offsetHeight);
       document.documentElement.style.setProperty('--drawer-h', `${h}px`);
       document.body.classList.toggle('drawer-open', h > 0);
+      if (h > 0) document.body.classList.remove('show-left', 'topbar-open');
+      if (typeof syncMobileBar === 'function') syncMobileBar();
     }
 
     function toggleTheme() {
@@ -5839,6 +5888,8 @@
       const totalM = Math.max(1, Math.ceil(totalBeats / state.beatsPerMeasure));
       const currM = Math.min(totalM, Math.floor(playbackCursorBeat / state.beatsPerMeasure) + 1);
       document.getElementById('timelineMeasureBadge').textContent = `小節 ${currM} / ${totalM}`;
+      const mbMeasure = document.getElementById('mbMeasure');
+      if (mbMeasure) mbMeasure.textContent = `小節 ${currM} / ${totalM}`;
     }
 
     function scrubTimeline(val) {
@@ -6291,6 +6342,68 @@
       else if (e.key === 'Escape') { closeTabKeypad(); closeJianpuEditor(); }
       else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); deleteSelectedNote(); }
       else if (/^[0-7]$/.test(e.key)) { e.preventDefault(); inputDegree(Number(e.key)); }
+    });
+
+    /* ---- 手機版：精簡頂欄、工具列收合、設定面板切換 ---- */
+    function isMobileLayout() {
+      return window.matchMedia('(max-width: 860px), (max-height: 520px) and (pointer: coarse)').matches;
+    }
+
+    function syncMobileBar() {
+      const cl = document.body.classList;
+      const menu = document.getElementById('mbMenu');
+      const set  = document.getElementById('mbSettings');
+      const edit = document.getElementById('mbEdit');
+      if (menu) { menu.textContent = cl.contains('topbar-open') ? '✕' : '☰'; menu.classList.toggle('on', cl.contains('topbar-open')); }
+      if (set)  set.classList.toggle('on', cl.contains('show-left'));
+      if (edit) {
+        const editing = cl.contains('drawer-open');
+        edit.textContent = editing ? '⌨ 收起' : '✏ 編輯';
+        edit.classList.toggle('on', editing);
+      }
+    }
+
+    function toggleMobileTopbar(force) {
+      const open = typeof force === 'boolean' ? force : !document.body.classList.contains('topbar-open');
+      document.body.classList.toggle('topbar-open', open);
+      syncMobileBar();
+    }
+
+    function toggleMobileLeftPanel() {
+      const on = !document.body.classList.contains('show-left');
+      if (on) {
+        closeTabKeypad();
+        closeJianpuEditor();
+        document.body.classList.remove('topbar-open');
+      }
+      document.body.classList.toggle('show-left', on);
+      syncMobileBar();
+      if (!on) renderScore();
+    }
+
+    function toggleMobileEditor() {
+      const tabOpen = !document.getElementById('tabKeypadDrawer').classList.contains('hidden');
+      const jpOpen  = !document.getElementById('jianpuEditorDrawer').classList.contains('hidden');
+      if (tabOpen || jpOpen) { closeTabKeypad(); closeJianpuEditor(); syncMobileBar(); return; }
+      const tr = getActiveTrack();
+      if (!tr || !tr.beats.length) return;
+      document.body.classList.remove('show-left', 'topbar-open');
+      const b = tr.beats[state.selectedBeatIndex];
+      openJianpuEditor(false, state.selectedBeatIndex, b && b.notes.length ? jpVoiceOrder(b)[0] : -1);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const btnPlay = document.getElementById('btnPlay');
+      const mbPlay  = document.getElementById('mbPlay');
+      if (btnPlay && mbPlay) {
+        const syncPlay = () => {
+          const ic = document.getElementById('playIcon');
+          if (ic) mbPlay.textContent = ic.textContent.trim() || '▶';
+        };
+        new MutationObserver(syncPlay).observe(btnPlay, { childList: true, characterData: true, subtree: true });
+        syncPlay();
+      }
+      syncMobileBar();
     });
 
     let resizeDeb = null;
