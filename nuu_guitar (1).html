@@ -288,12 +288,87 @@
     .btn-danger:hover { background: rgba(239, 68, 68, 0.28); color: #fff; }
     body.light-theme .btn-danger { color: #b91c1c; }
 
-    .btn-follow-on {
-      background: rgba(14, 165, 233, 0.18);
-      border-color: #38bdf8;
-      color: #7dd3fc;
+    .btn-toggle {
+      gap: 7px;
+      padding: 5px 8px 5px 10px;
+      background: var(--bg-card-alt);
+      border-color: var(--border);
+      color: var(--text-muted);
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
     }
-    body.light-theme .btn-follow-on { color: #0369a1; }
+    .btn-toggle:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .btn-toggle .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 30px;
+      height: 16px;
+      border-radius: 999px;
+      background: #334155;
+      border: 1px solid #475569;
+      flex-shrink: 0;
+      transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-toggle .toggle-thumb {
+      position: absolute;
+      top: 1px;
+      left: 1px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #94a3b8;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.25);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .btn-toggle.is-on {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: #34d399;
+      color: #ecfdf5;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.28);
+    }
+    .btn-toggle.is-on:hover {
+      background: rgba(16, 185, 129, 0.28);
+      border-color: #6ee7b7;
+    }
+    .btn-toggle.is-on .toggle-switch {
+      background: #10b981;
+      border-color: #34d399;
+      box-shadow: 0 0 6px rgba(16, 185, 129, 0.45);
+    }
+    .btn-toggle.is-on .toggle-thumb {
+      transform: translateX(14px);
+      background: #ffffff;
+    }
+    body.light-theme .btn-toggle {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #64748b;
+    }
+    body.light-theme .btn-toggle .toggle-switch {
+      background: #cbd5e1;
+      border-color: #94a3b8;
+    }
+    body.light-theme .btn-toggle .toggle-thumb {
+      background: #ffffff;
+    }
+    body.light-theme .btn-toggle.is-on {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: #059669;
+      color: #065f46;
+      box-shadow: none;
+    }
+    body.light-theme .btn-toggle.is-on:hover {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: #047857;
+    }
+    body.light-theme .btn-toggle.is-on .toggle-switch {
+      background: #059669;
+      border-color: #047857;
+      box-shadow: none;
+    }
 
     .field-label {
       display: block;
@@ -806,6 +881,9 @@
       stroke-dasharray: 2, 2;
     }
     .note-group:hover .jp-plus-hint, .note-group.selected .jp-plus-hint { opacity: 1; }
+    .jp-sel-box { fill: rgba(14, 165, 233, 0.18); stroke: #0284c7; stroke-width: 1.4; pointer-events: none; }
+    .jp-empty-box.jp-empty-sel { fill: rgba(16, 185, 129, 0.2); stroke: #059669; stroke-width: 1.4; stroke-dasharray: 2, 2; }
+    .jp-plus-hint.jp-empty-sel { opacity: 1; }
 
     /* =====================================================================
        7. FLOATING FAB (z-index: 40) & FULL-WIDTH FRETBOARD WIDGET (z-index: 50)
@@ -1113,10 +1191,22 @@
           </button>
           <button type="button" class="btn btn-primary" id="btnPlayFromSel" onclick="playFromSelectedBeat()">▶ 此處起播</button>
           <button type="button" class="btn" id="btnStop" onclick="stopPlayback()">■ 停止</button>
-          <button type="button" class="btn" id="btnMetro" onclick="toggleMetronome()">🥁 節拍器：關</button>
-          <button type="button" class="btn" id="btnCountIn" onclick="toggleCountIn()">預備拍：關</button>
-          <button type="button" class="btn" id="btnLoop" onclick="toggleLoopSong()">🔁 循環：關</button>
-          <button type="button" class="btn btn-follow-on" id="btnAutoFollow" onclick="toggleAutoFollow()">🎯 樂譜跟隨：開</button>
+         <button type="button" class="btn btn-toggle" id="btnMetro" role="switch" aria-checked="false" onclick="toggleMetronome()">
+            <span>🥁 節拍器</span>
+            <span class="toggle-switch" aria-hidden="true"><span class="toggle-thumb"></span></span>
+          </button>
+          <button type="button" class="btn btn-toggle" id="btnCountIn" role="switch" aria-checked="false" onclick="toggleCountIn()">
+            <span>預備拍</span>
+            <span class="toggle-switch" aria-hidden="true"><span class="toggle-thumb"></span></span>
+          </button>
+          <button type="button" class="btn btn-toggle" id="btnLoop" role="switch" aria-checked="false" onclick="toggleLoopSong()">
+            <span>🔁 循環</span>
+            <span class="toggle-switch" aria-hidden="true"><span class="toggle-thumb"></span></span>
+          </button>
+          <button type="button" class="btn btn-toggle is-on" id="btnAutoFollow" role="switch" aria-checked="true" onclick="toggleAutoFollow()">
+            <span>🎯 樂譜跟隨</span>
+            <span class="toggle-switch" aria-hidden="true"><span class="toggle-thumb"></span></span>
+          </button>
 
           <div class="bpm-control" title="調整播放速度 (BPM)">
             <span>BPM</span>
@@ -1596,6 +1686,7 @@
       <div class="drawer-actions">
         <button type="button" class="btn btn-xs" onclick="moveJianpuEditorBeat(-1)">◀ 上一拍</button>
         <button type="button" class="btn btn-xs" onclick="moveJianpuEditorBeat(1)">下一拍 ▶</button>
+        <button type="button" class="btn btn-primary btn-xs" onclick="insertJianpuBeatBefore()">＋ 前插一拍</button>
         <button type="button" class="btn btn-primary btn-xs" onclick="insertJianpuBeatAfter()">＋ 後插一拍</button>
         <button type="button" class="btn btn-warning btn-xs" onclick="inputJianpuEditorDeadNote()">✕ 消音叉</button>
         <button type="button" class="btn btn-danger btn-xs" onclick="removeSelectedJianpuVoice()">刪此聲部</button>
@@ -1632,6 +1723,7 @@
       <button type="button" class="tab-fret-key" onclick="inputJianpuEditorDegree(7)">7 Si</button>
       <button type="button" class="tab-fret-key clear-key" onclick="inputJianpuEditorDegree(0)">0 休止</button>
     </div>
+    <div style="font-size:11px;color:#94a3b8;line-height:1.6;">⌨ 快捷鍵：0–7 輸入音／休止 · ← → 換拍 · ↑ ↓ 換聲部（最底再按 ↓＝新增音符）· 8 降 9 升（單按換八度、連按兩下半音）· ＋後插 －前插 · ＊時值加大 ／時值減小 · . 附點 · T 三連音 · Enter 播放 · Tab 切換六線譜 · Backspace 刪聲部 · Esc 關閉</div>
   </section>
 
   <!-- ==================== TOAST HOST (z-index: 100) ==================== -->
@@ -1903,8 +1995,8 @@
       state.autoFollow = !state.autoFollow;
       const btn = document.getElementById('btnAutoFollow');
       if (btn) {
-        btn.textContent = state.autoFollow ? '🎯 樂譜跟隨：開' : '🎯 樂譜跟隨：關';
-        btn.classList.toggle('btn-follow-on', state.autoFollow);
+        btn.classList.toggle('is-on', state.autoFollow);
+        btn.setAttribute('aria-checked', state.autoFollow ? 'true' : 'false');
       }
       showToast(state.autoFollow ? '播放時僅捲動曲譜區自動跟隨' : '已關閉自動跟隨');
     }
@@ -3881,6 +3973,7 @@
       const showTab   = document.getElementById('chkTab').checked;
       const showChord = document.getElementById('chkChord').checked;
       const showTech  = document.getElementById('chkTech').checked;
+      const jpDrawerOpen = !document.getElementById('jianpuEditorDrawer').classList.contains('hidden');
 
       const isDrum = tr.tone === 'drums' || tr.clef === 'percussion';
       const clefKey = isDrum ? 'percussion' : (tr.clef || 'treble');
@@ -4205,6 +4298,7 @@
             // ---------- 2. POLYPHONIC JIANPU ----------
             if (showJp) {
               if (isRest) {
+                if (jpDrawerOpen && isSelected) svg += `<rect class="jp-sel-box" x="${cx - 10}" y="${yJpBase - 10}" width="20" height="18" rx="3"/>`;
                 svg += `<text x="${cx}" y="${yJpBase + 4}" font-size="14" font-weight="700" fill="#64748b" text-anchor="middle" font-family="monospace">0</text>`;
                 if (rm.isHalf) svg += `<text x="${cx + 12}" y="${yJpBase + 3}" font-size="12" fill="#64748b" text-anchor="middle">-</text>`;
                 if (rm.isWhole) svg += `<text x="${cx + 18}" y="${yJpBase + 3}" font-size="11" fill="#64748b" text-anchor="middle">- - -</text>`;
@@ -4222,6 +4316,7 @@
                   const jy = yJpBase + vIdx * jpLineH;
                   svg += `<g class="jianpu-note-btn" style="cursor:pointer;" onclick="event.stopPropagation(); openJianpuEditor(true, ${bIdx}, ${origIdx});">`;
                   svg += `<rect class="jp-hover-bg" x="${cx - 10}" y="${jy - 12}" width="20" height="17" rx="3" fill="transparent"/>`;
+                  if (jpDrawerOpen && isSelected && origIdx === jpEditorState.selectedVoiceIdx) svg += `<rect class="jp-sel-box" x="${cx - 10}" y="${jy - 12}" width="20" height="17" rx="3"/>`;
                   if (di.acc) {
                     svg += `<text x="${cx - 7.5}" y="${jy - 3}" font-size="8.5" font-weight="800" fill="#0f172a" text-anchor="middle">${di.acc === '#' ? '♯' : '♭'}</text>`;
                   }
@@ -4247,8 +4342,9 @@
                 if (sortedVoices.length < 4) {
                   const slotY = yJpBase + sortedVoices.length * jpLineH - 11;
                   svg += `<g class="jianpu-empty-slot" style="cursor:pointer;" onclick="event.stopPropagation(); openJianpuEditor(true, ${bIdx}, -1);">`;
-                  svg += `<rect class="jp-empty-box" x="${cx - 9}" y="${slotY}" width="18" height="14" rx="3"/>`;
-                  svg += `<text class="jp-plus-hint" x="${cx}" y="${slotY + 10.5}" font-size="10" font-weight="800" fill="#059669" text-anchor="middle">+</text>`;
+                  const slotSel = jpDrawerOpen && isSelected && jpEditorState.selectedVoiceIdx === -1 ? ' jp-empty-sel' : '';
+                  svg += `<rect class="jp-empty-box${slotSel}" x="${cx - 9}" y="${slotY}" width="18" height="14" rx="3"/>`;
+                  svg += `<text class="jp-plus-hint${slotSel}" x="${cx}" y="${slotY + 10.5}" font-size="10" font-weight="800" fill="#059669" text-anchor="middle">+</text>`;
                   svg += `</g>`;
                 }
               }
@@ -4449,8 +4545,19 @@
     }
 
     function switchDrawerToJianpu() {
+      const tr = getActiveTrack();
+      const b = tr && tr.beats[state.selectedBeatIndex];
+      let v = 0;
+      if (b) {
+        const order = jpVoiceOrder(b);
+        if (!order.length) v = -1;
+        else {
+          const m = b.notes.findIndex(n => n.string === activeTabDrawerString);
+          v = m >= 0 ? m : order[0];
+        }
+      }
       closeTabKeypad();
-      openJianpuEditor(false, state.selectedBeatIndex, 0);
+      openJianpuEditor(false, state.selectedBeatIndex, v);
     }
 
     function moveTabDrawerBeat(dir) {
@@ -4662,22 +4769,134 @@
     }
 
     function switchDrawerToTab() {
+      const b = getActiveBeats()[state.selectedBeatIndex];
+      const n = b && b.notes[jpEditorState.selectedVoiceIdx];
+      if (n && typeof n.string === 'number') activeTabDrawerString = n.string;
       closeJianpuEditor();
       openTabKeypadForCurrent(state.selectedBeatIndex, activeTabDrawerString);
     }
 
+    /* ---- 簡譜快捷鍵輔助 ---- */
+    // 依畫面由上到下（音高由高到低）回傳 b.notes 的原始索引
+    function jpVoiceOrder(b) {
+      return (b.notes || []).map((n, i) => ({ n, i })).sort((a, z) => z.n.midi - a.n.midi).map(x => x.i);
+    }
+
+    function jpNormalizeSelection() {
+      const b = getActiveBeats()[state.selectedBeatIndex];
+      if (!b) return;
+      const s = jpEditorState.selectedVoiceIdx;
+      if (s >= 0 && !b.notes[s]) jpEditorState.selectedVoiceIdx = b.notes.length ? jpVoiceOrder(b)[0] : -1;
+    }
+
+    // 左右換拍時保持在同一「列」（第幾個聲部）；超出則落在「新增音符」位
     function moveJianpuEditorBeat(dir) {
       const beats = getActiveBeats();
       if (!beats.length) return;
+      jpNormalizeSelection();
+      const cur = beats[state.selectedBeatIndex];
+      let row = 0;
+      if (cur) {
+        const order = jpVoiceOrder(cur);
+        const sel = jpEditorState.selectedVoiceIdx;
+        row = (sel === -1 && order.length > 0) ? Infinity : Math.max(0, order.indexOf(sel));
+      }
       state.selectedBeatIndex = Math.max(0, Math.min(beats.length - 1, state.selectedBeatIndex + dir));
-      jpEditorState.selectedVoiceIdx = 0;
+      const nb = beats[state.selectedBeatIndex];
+      const no = nb ? jpVoiceOrder(nb) : [];
+      jpEditorState.selectedVoiceIdx = (row >= no.length) ? -1 : no[row];
       renderScore();
       scrollScoreToBeat(state.selectedBeatIndex, true);
     }
 
+    // ↑ ↓ 在同一拍的聲部間移動；已在最底時再按 ↓ 進入「新增音符」位
+    function moveJianpuVoice(dir) {
+      const b = getActiveBeats()[state.selectedBeatIndex];
+      if (!b) return;
+      jpNormalizeSelection();
+      const order = jpVoiceOrder(b);
+      const sel = jpEditorState.selectedVoiceIdx;
+      let row = (sel === -1) ? order.length : Math.max(0, order.indexOf(sel));
+      if (dir < 0) {
+        row = Math.max(0, row - 1);
+      } else if (row < order.length - 1) {
+        row += 1;
+      } else if (row === order.length - 1 && order.length > 0) {
+        if (order.length >= 6) { showToast('一拍最多 6 個聲部（六條弦）'); return; }
+        row = order.length;
+        showToast('新增音符：直接按 1–7 輸入音高');
+      } else {
+        return;
+      }
+      jpEditorState.selectedVoiceIdx = row >= order.length ? -1 : order[row];
+      renderScore();
+    }
+
     function insertJianpuBeatAfter() {
+      jpEditorState.selectedVoiceIdx = -1;
       insertTabBeatAfter();
-      jpEditorState.selectedVoiceIdx = 0;
+    }
+
+    function insertJianpuBeatBefore() {
+      jpEditorState.selectedVoiceIdx = -1;
+      insertTabBeatBefore();
+    }
+
+    function playJianpuBeatOnce() {
+      const tr = getActiveTrack();
+      const b = tr && tr.beats[state.selectedBeatIndex];
+      if (!b) return;
+      playNotePreview(b.notes, tr.tone, b.tech);
+    }
+
+    // 8 降 / 9 升：單按＝降／升一個八度（中音⇔高音），0.35 秒內連按兩下＝改為半音
+    let jpPitchTap = null;
+    function jpDiatonicStep(midi, dir) {
+      const ks = KEY_SIGNATURES[state.keySig] || KEY_SIGNATURES.C;
+      const root = 60 + ks.rootPc;
+      const offs = [0, 2, 4, 5, 7, 9, 11];
+      const rel = midi - root;
+      const oct = Math.floor(rel / 12);
+      const pc = ((rel % 12) + 12) % 12;
+      let target;
+      if (dir > 0) {
+        const o = offs.find(x => x > pc);
+        target = o !== undefined ? oct * 12 + o : (oct + 1) * 12;
+      } else {
+        let o = -1;
+        offs.forEach(x => { if (x < pc) o = x; });
+        target = o >= 0 ? oct * 12 + o : (oct - 1) * 12 + 11;
+      }
+      return root + target;
+    }
+
+    function shiftJianpuPitch(dir, isRepeat) {
+      const tr = getActiveTrack();
+      const b = tr && tr.beats[state.selectedBeatIndex];
+      if (!b) return;
+      jpNormalizeSelection();
+      const idx = jpEditorState.selectedVoiceIdx;
+      if (idx < 0 || !b.notes[idx]) { showToast('請先用 ↑ ↓ 選取要調整的音'); return; }
+      const now = Date.now();
+      const tap = jpPitchTap;
+      let newMidi;
+      if (!isRepeat && tap && tap.dir === dir && tap.beat === state.selectedBeatIndex && tap.idx === idx && now - tap.t < 350) {
+        newMidi = tap.base + dir;          // 連按兩下：改為半音（不再多存一次復原點）
+        jpPitchTap = null;
+      } else {
+        const base = b.notes[idx].midi;
+        newMidi = base + dir * 12;
+        pushUndo();
+        jpPitchTap = isRepeat ? null : { dir, beat: state.selectedBeatIndex, idx, base, t: now };
+      }
+      newMidi = Math.max(24, Math.min(96, newMidi));
+      const used = new Set(b.notes.filter((_, k) => k !== idx).map(n => n.string));
+      const sf = assignStringFretForMidi(newMidi, used);
+      b.notes[idx] = { ...b.notes[idx], midi: newMidi, ...sf };
+      const oct = Math.max(-2, Math.min(2, midiToDegreeInfo(newMidi).oct));
+      setJianpuEditorOctave(oct);
+      playNotePreview(b.notes, tr.tone);
+      renderScore();
     }
 
     function setJianpuEditorOctave(oct) {
@@ -4717,7 +4936,7 @@
       if (!tr || !tr.beats[state.selectedBeatIndex]) return;
       const b = tr.beats[state.selectedBeatIndex];
       pushUndo();
-      if (deg === 0) { b.notes = []; renderScore(); return; }
+      if (deg === 0) { b.notes = []; jpEditorState.selectedVoiceIdx = -1; renderScore(); return; }
       const midi = degreeToMidi(deg, jpEditorState.octave, jpEditorState.acc);
       if (jpEditorState.selectedVoiceIdx === -1 || b.notes.length === 0) {
         const used = new Set(b.notes.map(n => n.string));
@@ -4741,7 +4960,7 @@
       if (!b || !b.notes.length || jpEditorState.selectedVoiceIdx < 0) return;
       pushUndo();
       b.notes.splice(jpEditorState.selectedVoiceIdx, 1);
-      jpEditorState.selectedVoiceIdx = Math.max(0, b.notes.length - 1);
+      jpEditorState.selectedVoiceIdx = b.notes.length ? Math.max(0, Math.min(b.notes.length - 1, jpEditorState.selectedVoiceIdx)) : -1;
       renderScore();
     }
 
@@ -5316,9 +5535,16 @@
     }
 
     function refreshPracticeButtons() {
-      document.getElementById('btnMetro').textContent = `🥁 節拍器：${state.metronome ? '開' : '關'}`;
-      document.getElementById('btnCountIn').textContent = `預備拍：${state.countIn ? '開' : '關'}`;
-      document.getElementById('btnLoop').textContent = `🔁 循環：${state.loopSong ? '開' : '關'}`;
+      [
+        ['btnMetro', !!state.metronome],
+        ['btnCountIn', !!state.countIn],
+        ['btnLoop', !!state.loopSong]
+      ].forEach(([id, on]) => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        btn.classList.toggle('is-on', on);
+        btn.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
     }
     function toggleMetronome() { state.metronome = !state.metronome; refreshPracticeButtons(); }
     function toggleCountIn() { state.countIn = !state.countIn; refreshPracticeButtons(); }
@@ -5770,7 +5996,7 @@
     ===================================================================== */
     function getDigitFromKeyEvent(e) {
       if (/^[0-9]$/.test(e.key)) return e.key;
-      if (/^Digit[0-9]$/.test(e.code)) return e.code.slice(5);
+      if (/^Digit[0-9]$/.test(e.code) && !e.shiftKey) return e.code.slice(5);
       if (/^Numpad[0-9]$/.test(e.code)) return e.code.slice(6);
       return '';
     }
@@ -5779,17 +6005,26 @@
       const tag = (e.target.tagName || '').toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
 
-      if ((e.key === 'F2' || (e.key === 'Tab' && !e.shiftKey)) && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        e.preventDefault();
-        toggleTabQuickEdit();
+      const noMod = !e.ctrlKey && !e.metaKey && !e.altKey;
+      const tabOpen = !document.getElementById('tabKeypadDrawer').classList.contains('hidden');
+      const jpOpen  = !document.getElementById('jianpuEditorDrawer').classList.contains('hidden');
+      const blurBtn = () => { if (tag === 'button' && e.target.blur) e.target.blur(); };
+
+      // Tab：六線譜 ⇔ 簡譜 來回切換（兩者都沒開時先開六線譜）；F2：開關六線譜快編
+      if (noMod && e.key === 'Tab' && !e.shiftKey) {
+        e.preventDefault(); blurBtn();
+        if (tabOpen) switchDrawerToJianpu();
+        else if (jpOpen) switchDrawerToTab();
+        else toggleTabQuickEdit();
         return;
       }
+      if (noMod && e.key === 'F2') { e.preventDefault(); toggleTabQuickEdit(); return; }
 
-      const tabOpen = !document.getElementById('tabKeypadDrawer').classList.contains('hidden');
-      if (tabOpen && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      // ---------- 六線譜專用 ----------
+      if (tabOpen && noMod) {
         if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)) {
           e.preventDefault();
-          if (tag === 'button' && e.target.blur) e.target.blur();
+          blurBtn();
           flushTabFretBuffer();
           if (e.key === 'ArrowLeft') moveTabDrawerBeat(-1);
           else if (e.key === 'ArrowRight') moveTabDrawerBeat(1);
@@ -5804,7 +6039,7 @@
         const digit = getDigitFromKeyEvent(e);
         if (digit !== '') {
           e.preventDefault();
-          if (tag === 'button' && e.target.blur) e.target.blur();
+          blurBtn();
           if (tabFretBufferTimer) { clearTimeout(tabFretBufferTimer); tabFretBufferTimer = null; }
           if (tabFretBuffer === '') {
             // Only 1 (10-19) and 2 (20-24) can start a valid 2-digit fret; 0 and 3-9 apply immediately!
@@ -5829,14 +6064,67 @@
           flushTabFretBuffer();
           return;
         }
+        if (e.key === 'Backspace') {
+          e.preventDefault();
+          flushTabFretBuffer();
+          const curBeat = getActiveBeats()[state.selectedBeatIndex];
+          if (curBeat && curBeat.notes && curBeat.notes.some(n => n.string === activeTabDrawerString)) {
+            setTabFretOnActiveString(-1);
+          } else {
+            deleteSelectedNote();
+          }
+          return;
+        }
+      }
+
+      // ---------- 簡譜專用 ----------
+      if (jpOpen && !tabOpen && noMod) {
+        if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)) {
+          e.preventDefault();
+          blurBtn();
+          if (e.key === 'ArrowLeft') moveJianpuEditorBeat(-1);
+          else if (e.key === 'ArrowRight') moveJianpuEditorBeat(1);
+          else moveJianpuVoice(e.key === 'ArrowUp' ? -1 : 1);
+          return;
+        }
+
+        const jd = getDigitFromKeyEvent(e);
+        if (jd !== '') {
+          e.preventDefault();
+          blurBtn();
+          jpNormalizeSelection();
+          if (jd === '8') shiftJianpuPitch(-1, e.repeat);       // 8 降
+          else if (jd === '9') shiftJianpuPitch(1, e.repeat);   // 9 升
+          else inputJianpuEditorDegree(Number(jd));             // 0–7
+          return;
+        }
+
+        if (e.key === 'Enter' || e.code === 'NumpadEnter') {
+          e.preventDefault();
+          blurBtn();
+          playJianpuBeatOnce();
+          return;
+        }
+        if (e.key === 'Backspace') {
+          e.preventDefault();
+          jpNormalizeSelection();
+          const curBeat = getActiveBeats()[state.selectedBeatIndex];
+          if (curBeat && jpEditorState.selectedVoiceIdx >= 0 && curBeat.notes[jpEditorState.selectedVoiceIdx]) removeSelectedJianpuVoice();
+          else deleteSelectedNote();
+          return;
+        }
+      }
+
+      // ---------- 六線譜／簡譜共用：＋ － ＊ ／ . T ----------
+      if ((tabOpen || jpOpen) && noMod) {
         if (e.key === '+' || e.key === '=' || e.code === 'NumpadAdd' || (e.shiftKey && e.code === 'Equal')) {
           e.preventDefault();
-          insertTabBeatAfter();
+          if (jpOpen && !tabOpen) insertJianpuBeatAfter(); else insertTabBeatAfter();
           return;
         }
         if (e.key === '-' || e.code === 'NumpadSubtract' || (!e.shiftKey && e.code === 'Minus')) {
           e.preventDefault();
-          insertTabBeatBefore();
+          if (jpOpen && !tabOpen) insertJianpuBeatBefore(); else insertTabBeatBefore();
           return;
         }
         if (e.key === '*' || e.code === 'NumpadMultiply' || (e.shiftKey && e.code === 'Digit8')) {
@@ -5861,17 +6149,6 @@
           toggleCurrentBeatFlag('triplet');
           return;
         }
-        if (e.key === 'Backspace') {
-          e.preventDefault();
-          flushTabFretBuffer();
-          const curBeat = getActiveBeats()[state.selectedBeatIndex];
-          if (curBeat && curBeat.notes && curBeat.notes.some(n => n.string === activeTabDrawerString)) {
-            setTabFretOnActiveString(-1);
-          } else {
-            deleteSelectedNote();
-          }
-          return;
-        }
       }
 
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undoLast(); return; }
@@ -5879,10 +6156,10 @@
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'v') { e.preventDefault(); pasteToSelectedBeat(); return; }
 
       if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
-      else if (e.key === 'ArrowLeft' && !tabOpen) { e.preventDefault(); moveTabDrawerBeat(-1); }
-      else if (e.key === 'ArrowRight' && !tabOpen) { e.preventDefault(); moveTabDrawerBeat(1); }
-      else if (!tabOpen && (e.key === '.' || e.code === 'Period' || e.code === 'NumpadDecimal')) { e.preventDefault(); toggleCurrentBeatFlag('dotted'); }
-      else if (!tabOpen && (e.key.toLowerCase() === 't' || e.code === 'KeyT')) { e.preventDefault(); toggleCurrentBeatFlag('triplet'); }
+      else if (e.key === 'ArrowLeft' && !tabOpen && !jpOpen) { e.preventDefault(); moveTabDrawerBeat(-1); }
+      else if (e.key === 'ArrowRight' && !tabOpen && !jpOpen) { e.preventDefault(); moveTabDrawerBeat(1); }
+      else if (!tabOpen && !jpOpen && (e.key === '.' || e.code === 'Period' || e.code === 'NumpadDecimal')) { e.preventDefault(); toggleCurrentBeatFlag('dotted'); }
+      else if (!tabOpen && !jpOpen && (e.key.toLowerCase() === 't' || e.code === 'KeyT')) { e.preventDefault(); toggleCurrentBeatFlag('triplet'); }
       else if (e.key.toLowerCase() === 'x') { e.preventDefault(); toggleGuitarTech('deadNote'); }
       else if (e.key === 'Escape') { closeTabKeypad(); closeJianpuEditor(); }
       else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); deleteSelectedNote(); }
